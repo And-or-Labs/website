@@ -915,3 +915,8 @@ body { background: var(--paper); }
 @media (min-width: 1024px) { .index .home-menu { margin-top: auto; padding-top: 24px; } }
 .index .proof-top > .proof-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .index .proof-top .grants { gap: 8px 14px; }
+/* Tall desktops (2560x1440 left ~630px between the logos and the services): split the spare height
+   so half sits above the headline and half above the services. Services stay pinned to the footer. */
+@media (min-width: 1024px) and (min-height: 1000px) { .index .pane > .display { margin-top: auto; } }
+/* Touch: no sticky hover tint on a service row after a tap (the booking link opens in a new tab, so the tapped row stayed lit on return). */
+@media (hover: none) { .menu a:hover:not(:focus-visible) { background: none; } }
