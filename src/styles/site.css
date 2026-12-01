@@ -910,3 +910,7 @@ body { background: var(--paper); }
 /* One fold: brand, site-map and newsletter columns are gone, so the footer is just the base bar. */
 .site-footer, .site-footer:is(*) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "base"; gap: 0; padding-top: 0; }
 .site-footer .foot-base { border-top: 0; }
+/* VJ 2026-12-01: services sit at the bottom of the fold, just above the footer; Supported by reads as one tight row from the left. */
+@media (min-width: 1024px) { .index .home-menu { margin-top: auto; padding-top: 24px; } }
+.index .proof-top > .proof-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.index .proof-top .grants { gap: 8px 14px; }
