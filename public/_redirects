@@ -6,14 +6,14 @@
 /admin/*      /           301
 /work         /           301
 /work/*       /           301
-/blog/rss.xml /rss.xml 301
+/blog/rss.xml / 301
 # Workers' asset router lets /blog/* below win over the line above, sending the
 # old feed to /notes/rss.xml; this catches that hop.
-/notes/rss.xml /rss.xml 301
+/notes/rss.xml / 301
 # October 2026 drawing-sheet rebuild: the blog is now Notes, Mainline demo pages are gone.
-/blog          /notes/         301
-/blog/         /notes/         301
-/blog/*        /notes/:splat   301
+/blog          /         301
+/blog/         /         301
+/blog/*        /   301
 /about         /               301
 /contact       /               301
 /faq           /               301
@@ -22,16 +22,26 @@
 /signup        /               301
 /privacy       /               301
 # October 2026: Lab and Field notes merged into Lab notes at /notes.
-/lab           /notes/        301
-/lab/          /notes/        301
-/experiments   /notes/        301
-/experiments/  /notes/        301
-/published     /record/       301
-/published/    /record/       301
+/lab           /        301
+/lab/          /        301
+/experiments   /        301
+/experiments/  /        301
+/published     /       301
+/published/    /       301
 # October 2026: GTM Packages became Forward deployed marketer, Writing split into Field notes and On record.
-/gtm           /fdm/          301
-/gtm/          /fdm/          301
+/gtm           /          301
+/gtm/          /          301
 # November 2026: MediaContext left the site; the consulting practice is the front door.
-/mediacontext   /fdm/          301
-/mediacontext/  /fdm/          301
-/mediacontext/* /fdm/          301
+/mediacontext   /          301
+/mediacontext/  /          301
+/mediacontext/* /          301
+# December 2026: folded back to one page. Consulting, Transmissions and On the record are gone.
+/fdm          /   301
+/fdm/         /   301
+/fdm/*        /   301
+/notes        /   301
+/notes/       /   301
+/notes/*      /   301
+/record       /   301
+/record/      /   301
+/rss.xml      /   301

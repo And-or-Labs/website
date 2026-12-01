@@ -6,8 +6,7 @@ import "../styles/consent.css";
 import Cta from "../components/Cta.astro";
 import CopyDiffer from "../components/CopyDiffer.astro";
 import Icon from "../components/Icon.astro";
-import Subscribe from "../components/Subscribe.astro";
-import { book, FDM, HOME, MENU, SITE, SOCIALS, tone, type Color, type Fig } from "../data/site";
+import { book, HOME, SITE, SOCIALS, tone, type Color, type Fig } from "../data/site";
 import { RoutingCat } from "routingcat/astro/components";
 
 interface Props {
@@ -41,7 +40,6 @@ const notFound = title === "404";
   <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon/favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
-  <link rel="alternate" type="application/rss+xml" title="And/or Labs Transmissions" href="/rss.xml" />
   <link rel="preload" href="/fonts/paper-mono/PaperMono.woff2" as="font" type="font/woff2" crossorigin />
   <meta property="og:type" content={type} />
   <meta property="og:site_name" content={SITE.name} />
@@ -64,9 +62,6 @@ const notFound = title === "404";
           <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" /><path d="M20.75 8 L11.25 24" stroke="#fff" stroke-width="3.25" stroke-linecap="round" /></svg>
           <span class="brand-name">And/or Labs</span>
         </a>
-        <nav class="topnav" aria-label="Lines of work">
-          {MENU.map(m => <a href={m.href} data-menu-key={m.n} aria-current={Astro.url.pathname.startsWith(m.href) ? "page" : undefined}>{m.label}</a>)}
-        </nav>
         <Cta href={book("top-bar")} label="Book a call" meta="30 min" external />
       </header>
       <main id="main" class="pane" tabindex="-1" data-fig={fig} style={tone(color)}>
@@ -89,33 +84,6 @@ const notFound = title === "404";
           <p class="foot-line">{HOME.title}.</p>
           <Cta href={book("footer")} label="Book a call" meta="30 min" external />
         </div>
-        <nav class="foot-cols" aria-label="Site map">
-          <div>
-            <p class="label">Consulting</p>
-            <ul>
-              {FDM.pillars.map(p => <li><a href={`/fdm/#${p.id}`}>{p.name}</a></li>)}
-            </ul>
-          </div>
-          <div>
-            <p class="label">Transmissions</p>
-            <ul>
-              <li><a href="/notes/">All transmissions</a></li>
-              <li><a href="/notes/#experiments">Experiments</a></li>
-              <li><a href="https://sliceofadtech.buzzsprout.com/2043731/episodes" target="_blank" rel="noopener" aria-label="Slice of AdTech, opens in a new tab">Slice of AdTech</a></li>
-              <li><a href="/rss.xml">RSS</a></li>
-            </ul>
-          </div>
-          <div>
-            <p class="label">On the record</p>
-            <ul>
-              <li><a href="/record/#bylines">Bylines</a></li>
-              <li><a href="/record/#earned">Coverage</a></li>
-              <li><a href="/record/#citations">Citations</a></li>
-              <li><a href="/record/#podcast">Podcast</a></li>
-            </ul>
-          </div>
-        </nav>
-        <div class="foot-sub"><Subscribe source="footer" /></div>
         <div class="foot-base">
           <span class="label">© {new Date().getFullYear()} And/or Labs Inc. HQ, Calgary, AB.</span>
           <nav class="elsewhere" aria-label="Elsewhere">
