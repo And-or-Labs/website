@@ -3,7 +3,7 @@
 @font-face { font-family: "Departure Mono"; src: url("/fonts/departure-mono/DepartureMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
-  --paper: #f5f7fa; --white: #ffffff; --ink: #0b1533; --dim: #5a6482; --faint: #69738e;
+  --paper: #f5f7fa; --white: #ffffff; --ink: #0b1533; --dim: #5a6482; --faint: #636d89;
   --blue: #1b4dff; --blue-ink: #1238c4; --coral: #f0764f; --coral-ink: #c2410c; --green: #19b37a; --green-ink: #0e7a52;
   --lilac: #7c5cff; --lilac-ink: #5840bb; --butter: #f2b705; --butter-ink: #8a6500;
   --hair: #1b4dff2e; --rule: #0b15331a; --sky: #eef3ff;
@@ -400,7 +400,8 @@ html[data-home] .viz .ao { visibility: hidden; }
 @media (max-width: 860px) { .frame { grid-template-rows: auto auto 220px auto; } }
 .commercial-menu .t { flex-wrap: nowrap; white-space: nowrap; } .commercial-menu .hint { font-size: 12px; overflow: hidden; text-overflow: ellipsis; } @media (max-width: 860px) { .commercial-menu .t { flex-wrap: wrap; white-space: normal; } }
 /* Round 5: closer to the Paper specimen. Quiet chrome, blueprint guides, tabular menu. */
-:root { --guide: #1b4dff1f; --guide-2: #1b4dff38; --label: #5b7fe0; }
+/* --label and --faint colour small mono text (10-13px), so both hold 4.5:1 on every paper surface. */
+:root { --guide: #1b4dff1f; --guide-2: #1b4dff38; --label: #4466d0; }
 body { background: var(--paper); }
 .sheet { padding: 0; max-width: none; }
 .frame { min-height: 100svh; border: 0; border-inline: 1px solid var(--guide-2); max-width: 1320px; margin-inline: auto; background: var(--paper); }
@@ -537,7 +538,7 @@ body { background: var(--paper); }
 /* Coordinate ruler on the pane's 120px guides, as on the specimen. */
 .ruler { display: none; }
 @media (min-width: 1024px) {
-  .ruler { position: absolute; top: 6px; left: 0; right: 0; display: flex; overflow: hidden; pointer-events: none; font: 10px/1 var(--mono); color: var(--label); opacity: .75; font-variant-numeric: tabular-nums; }
+  .ruler { position: absolute; top: 6px; left: 0; right: 0; display: flex; overflow: hidden; pointer-events: none; font: 10px/1 var(--mono); color: var(--label); font-variant-numeric: tabular-nums; }
   .ruler span { flex: 0 0 120px; padding-left: 4px; }
 }
 
