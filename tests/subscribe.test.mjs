@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, mock, test } from "node:test";
 
-import { onRequestPost } from "../functions/api/subscribe.ts";
+import { env } from "cloudflare:workers";
+import { POST } from "../src/pages/api/subscribe.ts";
 
 afterEach(() => mock.restoreAll());
 
@@ -10,7 +11,11 @@ const request = body => new Request("https://andorlabs.ca/api/subscribe", {
   headers: { "content-type": "application/json" },
   body: typeof body === "string" ? body : JSON.stringify(body),
 });
-const submit = (body, env = { LOOPS_API_KEY: "test-key" }) => onRequestPost({ request: request(body), env });
+const submit = (body, vars = { LOOPS_API_KEY: "test-key" }) => {
+  for (const key of Object.keys(env)) delete env[key];
+  Object.assign(env, vars);
+  return POST({ request: request(body) });
+};
 const address = "reader@example.invalid";
 
 test("rejects malformed and invalid addresses before contacting the provider", async () => {
@@ -23,6 +28,9 @@ test("rejects malformed and invalid addresses before contacting the provider", a
 
 test("reports unavailable configuration without logging the submitted address", async () => {
   const log = mock.method(console, "error", () => {});
+  // Without the key the route forwards to the old Pages deployment; an
+  // unreachable fallback must still end as a 503, not a fake success.
+  mock.method(globalThis, "fetch", async () => { throw new TypeError("fetch failed"); });
   const response = await submit({ email: address }, {});
   assert.equal(response.status, 503);
   assert.equal(JSON.stringify(log.mock.calls).includes(address), false);

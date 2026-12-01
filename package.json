@@ -9,7 +9,7 @@
     "build:staging": "PUBLIC_STAGE=staging npm run build && cp -R .scratch/briefing/fixtures dist/brief-fixtures",
     "preview": "astro preview",
     "deploy": "npm run build && wrangler deploy",
-    "test:subscribe": "node --experimental-strip-types --test tests/subscribe.test.mjs",
+    "test:subscribe": "node --experimental-strip-types --import ./tests/stubs/register.mjs --test tests/subscribe.test.mjs",
     "astro": "astro",
     "lint": "eslint . --fix",
     "format": "prettier -w .",
