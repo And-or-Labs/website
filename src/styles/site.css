@@ -552,7 +552,7 @@ body { background: var(--paper); }
 .pane, .index .pane { padding: 24px var(--pad) 40px; }
 .document:not(.reading) .pane > *:not(.pane-head) { margin-inline: 0; max-width: none; }
 .document:not(.reading) .pane-head { padding-inline: 0; }
-.document .title { font-size: clamp(28px, 2.4vw, 38px); line-height: 1.12; max-width: 22ch; }
+.document .title { font-size: clamp(28px, 2.4vw, 38px); line-height: 1.12; max-width: 28ch; }
 .document .doc-head .lede { max-width: var(--measure); }
 .document .body { margin-top: 56px; }
 .document .frame { display: flex; flex-direction: column; }
@@ -868,3 +868,9 @@ body { background: var(--paper); }
   .note-preview:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--blue); }
   .foot-cols a:hover { background-size: 100% 1px; }
 }
+
+/* WebKit (every iOS browser) applies text-wrap: pretty to the whole paragraph
+   and breaks lines early on a narrow measure, so headings look squashed off the
+   right edge. Reset the style only, never the shorthand: the shorthand also sets
+   text-wrap-mode and would wrap white-space: pre blocks. */
+@media (max-width: 699px) { * { text-wrap-style: auto !important; } }
