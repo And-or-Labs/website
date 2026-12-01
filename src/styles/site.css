@@ -31,7 +31,7 @@ button, input { font: inherit; color: inherit; }
 ::selection { background: var(--blue); color: #fff; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-.skip { position: absolute; left: 12px; top: -60px; z-index: 10; background: var(--ink); color: #fff; padding: 10px 14px; font: 12px var(--mono); text-decoration: none; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 10; min-height: 40px; display: inline-flex; align-items: center; background: var(--ink); color: #fff; padding: 10px 14px; font: 12px var(--mono); text-decoration: none; }
 .skip:focus { top: 12px; }
 
 .sheet { min-height: 100svh; max-width: 1488px; margin-inline: auto; padding: clamp(10px, 2vw, 24px); padding-bottom: max(clamp(10px, 2vw, 24px), env(safe-area-inset-bottom)); }
@@ -758,7 +758,8 @@ body { background: var(--paper); }
    The sheet no longer has to fit one viewport. On the home the pane and the desk
    computer form a first-screen hero band; everything in the `after` slot runs
    full width below it and the page scrolls normally. Inner pages already flowed. */
-.index .frame { grid-template-rows: auto minmax(calc(100svh - 61px), auto) auto auto; }
+/* The menu is pinned to the bottom of the first screen (margin-top: auto), so an uncapped row left ~250px of empty grid under the logos on tall viewports. Cap it so the hero stays one composition. */
+.index .frame { grid-template-rows: auto minmax(min(calc(100svh - 61px), 680px), auto) auto auto; }
 .after { grid-column: 1 / -1; min-width: 0; border-top: 1px solid var(--guide-2); }
 .after:empty { display: none; }
 .document .after { border-top: 0; }
