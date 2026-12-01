@@ -25,6 +25,8 @@ const fullTitle = title ? `${title} | ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const isHome = Astro.url.pathname === "/";
+// On the missing page the blueprint ruler measures the only thing it can.
+const notFound = title === "404";
 ---
 <!doctype html>
 <html lang="en" data-home={isHome ? "" : undefined}>
@@ -68,7 +70,7 @@ const isHome = Astro.url.pathname === "/";
         <Cta href={book("top-bar")} label="Book a call" meta="30 min" external />
       </header>
       <main id="main" class="pane" tabindex="-1" data-fig={fig} style={tone(color)}>
-        <div class="ruler" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span>{i * 120}</span>)}</div>
+        <div class="ruler" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span>{notFound ? 404 : i * 120}</span>)}</div>
         <header class="pane-head"><slot name="crumb" /></header>
         <slot />
       </main>
