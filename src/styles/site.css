@@ -874,3 +874,42 @@ body { background: var(--paper); }
    right edge. Reset the style only, never the shorthand: the shorthand also sets
    text-wrap-mode and would wrap white-space: pre blocks. */
 @media (max-width: 699px) { * { text-wrap-style: auto !important; } }
+
+/* Hero services (2026-12-01): no inside pages behind them, so they are static rows with an icon, not links. */
+.services .svc { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; row-gap: 4px; align-items: start; padding: 18px 12px; border-bottom: 1px solid var(--rule); }
+.services .svc-icon { grid-row: 1 / 3; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--ink); background: var(--sky); box-shadow: 3px 3px 0 var(--blue); }
+.services .svc-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.services .svc-icon .a { fill: var(--blue); stroke: var(--blue); }
+.services .t { grid-column: 2; white-space: normal; font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; }
+.services .hint { grid-column: 2; grid-row: 2; opacity: 1; white-space: normal; overflow: visible; font-size: 15px; line-height: 1.45; color: var(--dim); max-width: 46ch; }
+
+/* ---------- Reading (2026-12-01) ----------
+   Long-form posts were 14-15px Paper Mono edge to edge: fine for labels, tiring for 1,500 words.
+   Body copy moves to Geist (already shipped in /fonts); headings, labels and code stay mono so
+   the post still belongs to the sheet. */
+@font-face { font-family: "Geist"; src: url("/fonts/geist/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.document .prose { --read: "Geist", ui-sans-serif, system-ui, sans-serif; font: 18px/1.72 var(--read); letter-spacing: -.005em; max-width: 40rem; color: #1c2442; }
+.document .prose > * + * { margin-top: 1.15em; }
+.document .prose strong { font-weight: 600; color: var(--ink); }
+.document .prose h2 { font: 500 24px/1.25 var(--mono); letter-spacing: -.02em; color: var(--ink); margin-top: 2.2em; padding-top: 18px; border-top: 1px solid var(--rule); }
+.document .prose h3 { font: 500 19px/1.3 var(--mono); letter-spacing: -.01em; color: var(--ink); margin-top: 1.8em; }
+.document .prose li { padding-left: .2em; }
+.document .prose li::marker { color: var(--blue); }
+.document .prose blockquote { position: relative; margin-block: 1.8em; padding: 22px 26px 22px 64px; border: 1px solid var(--ink); background: var(--sky); box-shadow: 4px 4px 0 var(--blue); font-style: normal; color: var(--ink); }
+.document .prose blockquote::before { content: "“"; position: absolute; left: 20px; top: 10px; font: 64px/1 Georgia, "Times New Roman", serif; color: var(--blue); }
+.document .prose blockquote p { font: 500 21px/1.4 var(--read); letter-spacing: -.015em; }
+.document .prose blockquote p + p { margin-top: .6em; }
+.document .prose img { border: 1px solid var(--ink); outline: 0; }
+.document .prose code { font-size: .85em; }
+.reading .body > .post-hero { max-width: 40rem; }
+.reading .post-hero img { border: 1px solid var(--ink); outline: 0; }
+@media (max-width: 860px) {
+  .document .prose { font-size: 17px; line-height: 1.68; }
+  .document .prose h2 { font-size: 21px; }
+  .document .prose blockquote { padding: 18px 18px 18px 50px; }
+  .document .prose blockquote::before { left: 14px; font-size: 48px; }
+  .document .prose blockquote p { font-size: 18px; }
+}
+/* Price removed (2026-12-01): the offer card leads with the engagement name, commitment underneath. */
+.price-card .amount { display: grid; gap: 6px; }
+.price-card .price-note { margin-top: 0; }

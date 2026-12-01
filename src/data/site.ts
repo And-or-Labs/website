@@ -36,7 +36,7 @@ export type Color = "blue" | "coral" | "green" | "lilac" | "butter" | "pink";
 export const tone = (c: Color) => `--c: var(--${c}); --ct: var(--${c}-ink)`;
 
 export const MENU: { n: number; href: string; label: string; hint: string; fig: Fig; color: Color }[] = [
-  { n: 1, href: "/fdm/", label: "Consulting", hint: "A senior operator inside your team. $4,995 a month, three-month minimum.", fig: "growth", color: "pink" },
+  { n: 1, href: "/fdm/", label: "Consulting", hint: "A senior operator inside your team.", fig: "growth", color: "pink" },
   { n: 2, href: "/notes/", label: "Transmissions", hint: "Writing, experiments and podcast episodes.", fig: "flask", color: "blue" },
   { n: 3, href: "/record/", label: "On the record", hint: "Bylines and quotes, earned media, research citations.", fig: "press", color: "pink" },
 ];
@@ -57,8 +57,6 @@ export const FDM = {
   offer: {
     name: "Growth transformation",
     label: "Monthly retainer",
-    price: "$4,995",
-    term: "/ month",
     commitment: "Three-month minimum",
     for: "For a media or adtech company whose product has outgrown its positioning, website and pipeline.",
     cta: "Book a scoping call",

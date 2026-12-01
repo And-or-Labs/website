@@ -14,7 +14,7 @@ interface Props {
 }
 const { post, newer, older, minutes } = Astro.props;
 const d = post.data;
-const notes = MENU.find(m => m.n === 3)!;
+const notes = MENU.find(m => m.n === 2)!;
 const author = d.author ?? "Vishveshwar Jatain";
 const linkedin = SOCIALS.find(s => s.id === "linkedin")!;
 const x = SOCIALS.find(s => s.id === "x")!;
