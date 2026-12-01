@@ -72,7 +72,7 @@ const isHome = Astro.url.pathname === "/";
         <header class="pane-head"><slot name="crumb" /></header>
         <slot />
       </main>
-      <aside class="viz" transition:persist="figure" aria-label="Figure: inference">
+      <aside class="viz" transition:persist="figure" aria-label="Interactive figure">
         <div class="ao"><iframe src="/fig/engine.html" title="A bare high-bypass turbofan pod, floating: fan at the front, thrust out the back" loading="lazy"></iframe></div>
         <!-- Home only (CSS). Rendered on every page because the aside persists across navigation; display:none keeps the lazy iframe from loading elsewhere. -->
         <div class="pc"><iframe src="/fig/computer.html" title="An old desk computer with a deep screen and a keyboard on a coiled cable. Type on it and the keys go down." loading="lazy"></iframe></div>
