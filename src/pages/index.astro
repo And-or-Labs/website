@@ -1,16 +1,6 @@
 ---
-import Cta from "../components/Cta.astro";
-import Section from "../components/Section.astro";
-import Steps from "../components/Steps.astro";
 import { book, FDM, GRANTS, HOME } from "../data/site";
 import Sheet from "../layouts/Sheet.astro";
-
-// Service icons: 1.5px ink line on a 32px grid, one blue accent each, same hand as the desk-computer figure.
-const ICONS: Record<string, string> = {
-  positioning: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6"/><circle class="a" cx="16" cy="16" r="1.8"/></svg>`,
-  content: `<svg viewBox="0 0 32 32"><path d="M8 3h12l6 6v20H8z"/><path d="M20 3v6h6"/><path d="M12 15h10M12 19h10M12 23h6"/><path class="a" d="M12 11h4"/></svg>`,
-  "gtm-engineering": `<svg viewBox="0 0 32 32"><rect x="3" y="5" width="8" height="8"/><rect x="21" y="5" width="8" height="8"/><rect x="12" y="20" width="8" height="8"/><path d="M11 9h10M7 13v5a2 2 0 0 0 2 2h3M25 13v5a2 2 0 0 1-2 2h-3"/><rect class="a" x="14.5" y="22.5" width="3" height="3"/></svg>`,
-};
 
 const [before, after] = HOME.title.split(HOME.emphasis);
 ---
@@ -28,28 +18,16 @@ const [before, after] = HOME.title.split(HOME.emphasis);
     </div>
   </dl>
 
-  <section class="home-menu" aria-label="Consulting pillars">
-    <ol class="menu commercial-menu services">
-      {FDM.pillars.map(p => (
-        <li class="svc">
-          <span class="svc-icon" aria-hidden="true" set:html={ICONS[p.id]} />
+  <nav class="home-menu" aria-label="Consulting pillars">
+    <ol class="menu commercial-menu">
+      {FDM.pillars.map((p, i) => (
+        <li><a href={book(`service-${p.id}`)} target="_blank" rel="noopener" data-n={i + 1}>
+          <span class="br" aria-hidden="true">[{i + 1}]</span>
           <span class="t">{p.name}</span><span class="hint">{p.work}</span>
-        </li>
+          <span class="go" aria-hidden="true">→</span>
+        </a></li>
       ))}
     </ol>
-  </section>
+  </nav>
 
-  <Fragment slot="after">
-    <div class="home-more">
-      <Steps id="how" label="How it works" items={FDM.how} class="how-tile" />
-
-      <Section id="book" label="Next step">
-        <div class="home-close">
-          <p class="lead-line">{FDM.offer.for}</p>
-          <p class="process">{FDM.process}</p>
-          <div class="ctas"><Cta href={book("homepage")} label={FDM.offer.cta} meta="30 min" external /></div>
-        </div>
-      </Section>
-    </div>
-  </Fragment>
 </Sheet>

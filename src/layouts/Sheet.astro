@@ -76,14 +76,6 @@ const notFound = title === "404";
       </aside>
       <div class="after"><slot name="after" /></div>
       <footer class="site-footer">
-        <div class="foot-brand">
-          <a class="brand" href="/" aria-label={`${SITE.name}, home`}>
-            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" /><path d="M20.75 8 L11.25 24" stroke="#fff" stroke-width="3.25" stroke-linecap="round" /></svg>
-            <span class="brand-name">And/or Labs</span>
-          </a>
-          <p class="foot-line">{HOME.title}.</p>
-          <Cta href={book("footer")} label="Book a call" meta="30 min" external />
-        </div>
         <div class="foot-base">
           <span class="label">© {new Date().getFullYear()} And/or Labs Inc. HQ, Calgary, AB.</span>
           <nav class="elsewhere" aria-label="Elsewhere">
