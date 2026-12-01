@@ -765,7 +765,8 @@ body { background: var(--paper); }
 .after:empty { display: none; }
 .document .after { border-top: 0; }
 @media (max-width: 860px) {
-  .index .frame { grid-template-rows: auto auto 220px auto auto; }
+  /* Stacked: pane, figure, footer. The after slot is empty on the one-fold home, so no fifth row; the figure takes any spare height so the copy stays packed. */
+  .index .frame { grid-template-rows: auto auto minmax(220px, 1fr) auto; }
 }
 
 /* Consulting (/fdm/): offer beside its spec sheet, then the pillars. */
