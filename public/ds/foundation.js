@@ -244,8 +244,8 @@
     var sc = nice(Math.max.apply(null, all)); yAxis(c, c.svg, plot, sc, unit);
     var X = function (i) { return plot.x + (plot.w * i) / (xs.length - 1); };
     var Y = function (v) { return plot.y + plot.h - (v / sc.max) * plot.h; };
-    var every = Math.ceil(xs.length / 6);
-    xs.forEach(function (lab, i) { if (i % every === 0 || i === xs.length - 1) s('text', { x: X(i), y: plot.y + plot.h + 16, 'text-anchor': 'middle', class: 'f-viz-tick' }, c.svg).textContent = lab; });
+    /* andor-labs patch: thin x labels by plot width, and drop the regular tick that would collide with the always-shown last label (they overlapped at phone widths). */ var every = Math.ceil(xs.length / Math.max(3, Math.min(6, Math.floor(plot.w / 64))));
+    xs.forEach(function (lab, i) { if ((i % every === 0 && xs.length - 1 - i >= every / 2) || i === xs.length - 1) s('text', { x: X(i), y: plot.y + plot.h + 16, 'text-anchor': 'middle', class: 'f-viz-tick' }, c.svg).textContent = lab; });
     var ends = [];
     ser.forEach(function (sr) {
       var pts = sr.values.map(function (v, i) { return X(i) + ',' + Y(v); }).join(' ');

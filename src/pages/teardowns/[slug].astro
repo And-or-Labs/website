@@ -33,8 +33,8 @@ const jsonLd = {
       <p class="f-eb">Teardown {no} · How {d.company} grows</p>
       <h1 class="f-h1 td-title">{d.title}</h1>
       <p class="f-lead">{d.standfirst}</p>
-      <p class="f-meta">Vishveshwar Jatain · {fmt(d.pubDate)} · Evidence pulled {fmt(d.pulled)}</p>
-      <nav class="td-toc" aria-label="On this page">
+      <p class="f-small">Vishveshwar Jatain · {fmt(d.pubDate)} · Evidence pulled {fmt(d.pulled)}</p>
+      <nav class="f-nav td-toc" aria-label="On this page">
         <a href="#why">01 Why</a><a href="#insights">02 Insights</a><a href="#moves">03 Recommendations</a><a href="#method">Method</a>
       </nav>
     </div>
@@ -46,7 +46,7 @@ const jsonLd = {
       <div class="f-stats">
         {d.why.stats.map(s => <div><div class="n">{s.n}</div><div class="l">{s.l}</div><div class="s">{s.s}</div></div>)}
       </div>
-      <div class="td-prose">{d.why.background.map(p => <p>{p}</p>)}</div>
+      <div class="td-prose f-stack">{d.why.background.map(p => <p class="f-body">{p}</p>)}</div>
     </div>
   </section>
 
@@ -55,24 +55,27 @@ const jsonLd = {
       <div class="f-sh"><p class="f-eb">02 · Insights</p><h2 class="f-h2">What the evidence shows</h2><p class="f-lead">{d.insights.length} findings. Each is marked seen, when a source shows it, or inferred, when it is reasoned from what was seen.</p></div>
       <ol class="td-findings">
         {d.insights.map((ins, i) => (
-          <li class="td-finding">
-            <div class="td-finding-head"><span class="td-n">{String(i + 1).padStart(2, "0")}</span><h3 class="f-h3">{ins.claim}</h3></div>
-            <div class="td-finding-body">
-              <p><span class="f-pill blue">{ins.evidence}</span> {ins.body}</p>
+          <li>
+            <div class="f-rule-section"><span class="n">{String(i + 1).padStart(2, "0")}</span><span class="t">Finding</span></div>
+            <div class="td-finding">
+            <h3 class="f-h3">{ins.claim}</h3>
+            <div class="f-stack td-finding-body">
+              <p class="f-body"><span class:list={["f-pill", "td-ev"]}>{ins.evidence === "inferred" && <span class="y" aria-hidden="true" />}{ins.evidence}</span> {ins.body}</p>
               {ins.chart && (
                 <figure class="td-figure">
                   <div id={`chart-${i}`}></div>
-                  <figcaption class="td-src">Source: {ins.source}</figcaption>
+                  <figcaption class="f-small">Source: {ins.source}</figcaption>
                 </figure>
               )}
-              {ins.inference && <p><span class="f-pill">inferred</span> {ins.inference}</p>}
-              {!ins.chart && <p class="td-src">Source: {ins.source}</p>}
+              {ins.inference && <p class="f-body"><span class="f-pill td-ev"><span class="y" aria-hidden="true" />inferred</span> {ins.inference}</p>}
+              {!ins.chart && <p class="f-small">Source: {ins.source}</p>}
+            </div>
             </div>
           </li>
         ))}
       </ol>
       {d.moves?.length ? (
-        <details class="td-moves">
+        <div class="f-faq td-moves"><details>
           <summary>Dated moves, {d.moves.length} of them</summary>
           <div class="td-scroll">
             <table class="f-table">
@@ -80,7 +83,7 @@ const jsonLd = {
               <tbody>{d.moves.map(m => <tr><td>{m.date}</td><td>{m.channel}</td><td>{m.move}</td></tr>)}</tbody>
             </table>
           </div>
-        </details>
+        </details></div>
       ) : null}
     </div>
   </section>
@@ -94,8 +97,8 @@ const jsonLd = {
             <p class="f-eb">Move {String(i + 1).padStart(2, "0")}</p>
             <h3 class="f-h3">{r.title}</h3>
             <dl class="td-rec-dl">
-              <div><dt>What {d.company} did</dt><dd>{r.what}</dd></div>
-              <div><dt>What you do</dt><dd>{r.do}</dd></div>
+              <div><dt class="f-eb">What {d.company} did</dt><dd class="f-body">{r.what}</dd></div>
+              <div><dt class="f-eb">What you do</dt><dd class="f-body">{r.do}</dd></div>
             </dl>
             <div class="f-pills"><span class="f-pill">Effort: {r.effort}</span><span class="f-pill">First signal: {r.when}</span></div>
             <div class="f-callout result"><div class="t">Result to look for</div>{r.signal}, within {r.when}.</div>
@@ -115,7 +118,7 @@ const jsonLd = {
   <section id="method" class="f-section sunk">
     <div class="f-container">
       <div class="f-sh"><p class="f-eb">Method</p><h2 class="f-h2">How this was read</h2></div>
-      <ul class="td-method">{d.method.map(m => <li>{m}</li>)}</ul>
+      <ul class="td-method f-stack">{d.method.map(m => <li class="f-body">{m}</li>)}</ul>
     </div>
   </section>
 
@@ -126,46 +129,54 @@ const jsonLd = {
     </div>
   </section>
 
+  <script is:inline>
+    addEventListener("beforeprint", () => document.querySelectorAll(".td-moves details").forEach(d => (d.open = true)));
+  </script>
   {charts.length > 0 && (
     <script is:inline define:vars={{ charts }}>
-      for (const c of charts) window.Foundation?.chart(`#${c.id}`, c.spec);
+      // Render at the container's real width so axis labels stay legible on phones instead of scaling down.
+      for (const c of charts) {
+        const el = document.getElementById(c.id);
+        if (el && window.Foundation) window.Foundation.chart(`#${c.id}`, { ...c.spec, width: Math.round(el.clientWidth), height: el.clientWidth < 500 ? 240 : 300 });
+      }
     </script>
   )}
 </Teardown>
 
 <style>
+  /* Layout only: grids, the cover crop and the evidence column. Type, colour and components are DS classes. */
   .td-cover { position: relative; overflow: hidden; padding-top: var(--space-10); }
-  .td-venn { position: absolute; right: -14vw; top: -12vw; width: min(62vw, 820px); height: auto; opacity: 1; }
+  .td-venn { position: absolute; right: -14vw; top: -12vw; width: min(62vw, 820px); height: auto; }
   .td-cover-in { position: relative; display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-15) 0 var(--space-10); }
   .td-title { max-width: 18ch; font-size: clamp(2.5rem, 4.5vw + 1rem, 4.5rem); }
-  .td-toc { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); border-top: 1.5px solid var(--ink); padding-top: var(--space-3); margin-top: var(--space-5); }
-  .td-toc a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--blue); text-decoration: none; }
-  .td-toc a:hover { text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 4px; }
-  .td-prose { max-width: 68ch; margin-top: var(--space-10); font-size: 18px; line-height: 1.55; }
-  .td-prose p { margin: 0 0 var(--space-4); }
-  .td-findings, .td-recs { list-style: none; margin: 0; padding: 0; }
-  .td-finding { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); padding: var(--space-8) 0; border-top: 1px solid var(--rule); }
-  .td-finding-head { display: flex; gap: var(--space-4); align-items: baseline; }
-  .td-n { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--blue); }
-  .td-finding-body p { margin: 0 0 var(--space-3); font-size: 16px; line-height: 1.55; }
-  .td-finding-body .f-pill { margin-right: 6px; vertical-align: 2px; }
+  .td-toc { flex-wrap: wrap; border-top: 1.5px solid var(--ink); padding-top: var(--space-3); margin: var(--space-5) 0 0 -12px; }
+  .td-prose { max-width: 68ch; margin-top: var(--space-10); }
+  .td-findings, .td-recs, .td-method { list-style: none; margin: 0; padding: 0; }
+  .td-finding { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); padding-bottom: var(--space-6); }
+  .td-finding-body { gap: var(--space-3); }
+  .td-ev { margin-right: var(--space-2); vertical-align: 2px; }
   .td-figure { margin: var(--space-4) 0; }
-  .td-src { font-size: 13px; color: var(--text-secondary); }
-  .td-moves { margin-top: var(--space-8); border-top: 1px solid var(--rule); padding-top: var(--space-5); }
-  .td-moves summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 15px; color: var(--blue); }
-  .td-scroll { overflow-x: auto; margin-top: var(--space-4); }
+  .td-moves { margin-top: var(--space-8); }
   .td-recs { display: grid; gap: var(--space-6); }
   .td-rec { display: grid; gap: var(--space-4); }
   .td-rec-dl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin: 0; }
-  .td-rec-dl dt { font-size: 11.2px; letter-spacing: .15em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: var(--space-2); }
-  .td-rec-dl dd { margin: 0; font-size: 16px; line-height: 1.55; }
+  .td-rec-dl dt { margin-bottom: var(--space-2); }
+  .td-rec-dl dd { margin: 0; }
   .td-start { margin-top: var(--space-10); }
   .td-skip-list { margin-top: var(--space-15); display: grid; gap: var(--space-5); }
-  .td-method { margin: 0; padding-left: 1.1em; max-width: 72ch; font-size: 15px; line-height: 1.6; }
-  .td-method li { margin-bottom: var(--space-2); }
+  .td-method { max-width: 72ch; gap: var(--space-2); }
   @media (max-width: 760px) {
     .td-finding, .td-rec-dl { grid-template-columns: 1fr; gap: var(--space-4); }
-    .td-venn { width: 120vw; right: -50vw; top: -34vw; }
+    .td-venn { width: 90vw; right: -38vw; top: -42vw; }
+    .td-cover-in { padding-top: var(--space-10); }
     .f-stats { grid-template-columns: 1fr 1fr; }
+    .f-stats .n { font-size: 40px; }
+    .td-toc { margin-left: -12px; }
+  }
+  .td-scroll .f-table { min-width: 520px; }
+  @media print {
+    .td-venn, .td-toc, .td-ask, .f-viz-tablebtn { display: none; }
+    .f-section { padding-block: var(--space-6); }
+    .td-rec, .td-finding { break-inside: avoid; }
   }
 </style>
