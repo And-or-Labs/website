@@ -64,9 +64,13 @@ const ogImage = new URL("/og-image.jpg", Astro.site);
   <footer class="f-footer td-footer">
     <div class="f-container">
       <p class="td-foot-line">Growth engineering for adtech.</p>
+      <!-- The one ambient field on the page: binary rain that resolves into the And/or slash. Decorative only; still under reduced motion (handled by Foundation.binary). -->
+      <div id="td-field" class="td-field" aria-hidden="true"></div>
       <div class="bottom">© {new Date().getFullYear()} And/or Labs Inc. HQ, Calgary, AB.</div>
     </div>
   </footer>
+  <p class="td-colophon">Printed from {canonical.href}. Paper keeps longer than the numbers on it; check the date before you quote them.</p>
+  <script is:inline>window.Foundation && window.Foundation.binary("#td-field", { mode: "symbol", ground: "deep", symbol: "slash" });</script>
   {import.meta.env.DEV && <CopyDiffer />}
   <script>
     import "../scripts/consent";
@@ -99,7 +103,10 @@ const ogImage = new URL("/og-image.jpg", Astro.site);
     .td-brand { font-size: 18px; gap: 8px; }
     .td-brand svg { width: 26px; }
   }
+  .td-field { height: 120px; margin-top: var(--space-8); border-radius: var(--radius-xl); }
+  .td-colophon { display: none; }
   @media print {
     .td-header .f-nav, .td-header .f-btn, .td-footer, .td-skip { display: none; }
+    .td-colophon { display: block; font-size: 11px; color: var(--text-secondary); border-top: 1px solid var(--rule); padding-top: var(--space-3); margin: var(--space-8) 0 0; }
   }
 </style>
