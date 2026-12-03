@@ -78,7 +78,11 @@ const ogImage = new URL("/og-image.jpg", Astro.site);
 
 <style is:global>
   /* Page frame only. Everything visual comes from DS tokens and f- classes. */
-  .td { font-family: var(--font-sans); font-weight: 300; }
+  .td { font-family: var(--font-sans); font-weight: 300; min-height: 100vh; display: flex; flex-direction: column; }
+  .td > main { flex: 1; }
+  .td :is(.f-h1, .f-h2, .f-h3) { text-wrap: balance; }
+  .td :is(.f-body, .f-lead) { text-wrap: pretty; }
+  .td-header .f-btn { min-height: 44px; box-sizing: border-box; }
   .td-skip { position: absolute; left: -9999px; }
   .td-skip:focus { left: var(--space-4); top: var(--space-4); z-index: 10; background: var(--paper-raised); padding: var(--space-2) var(--space-3); outline: 2px solid var(--focus); }
   .td-header { margin: 0 auto; width: 100%; box-sizing: border-box; }
@@ -89,6 +93,7 @@ const ogImage = new URL("/og-image.jpg", Astro.site);
   .td a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
   .td-foot-line { font-family: var(--font-serif); font-size: 20px; margin: 0; max-width: 40ch; }
   main:focus { outline: none; }
+  @media (max-width: 700px) { .td :is(.f-body, .f-lead) { text-wrap-style: auto; } }
   @media (max-width: 480px) {
     .td-header { gap: var(--space-3); padding-inline: var(--space-4); }
     .td-brand { font-size: 18px; gap: 8px; }
