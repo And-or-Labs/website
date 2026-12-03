@@ -63,7 +63,14 @@ const jsonLd = {
               <p class="f-body"><span class:list={["f-pill", "td-ev"]}>{ins.evidence === "inferred" && <span class="y" aria-hidden="true" />}{ins.evidence}</span> {ins.body}</p>
               {ins.chart && (
                 <figure class="td-figure">
-                  <div id={`chart-${i}`}></div>
+                  <div id={`chart-${i}`} class="td-chart">
+                    {/* Server-rendered data: what readers see if the chart script is blocked or fails. */}
+                    <div class="td-scroll"><table class="f-table">
+                      <caption class="f-small">{ins.chart.title} ({ins.chart.subtitle})</caption>
+                      <thead><tr><th scope="col">Month</th>{ins.chart.series.map(se => <th scope="col" class="num">{se.name}</th>)}</tr></thead>
+                      <tbody>{ins.chart.x.map((x, k) => <tr><td>{x}</td>{ins.chart!.series.map(se => <td class="num">{se.values[k]}</td>)}</tr>)}</tbody>
+                    </table></div>
+                  </div>
                   <figcaption class="f-small">Source: {ins.source}</figcaption>
                 </figure>
               )}
@@ -137,7 +144,16 @@ const jsonLd = {
       // Render at the container's real width so axis labels stay legible on phones instead of scaling down.
       for (const c of charts) {
         const el = document.getElementById(c.id);
-        if (el && window.Foundation) window.Foundation.chart(`#${c.id}`, { ...c.spec, width: Math.round(el.clientWidth), height: el.clientWidth < 500 ? 240 : 300 });
+        if (!el || !window.Foundation) continue;
+        const fallback = el.innerHTML;
+        try {
+          el.innerHTML = "";
+          window.Foundation.chart(`#${c.id}`, { ...c.spec, width: Math.round(el.clientWidth), height: el.clientWidth < 500 ? 240 : 300 });
+        } catch (err) {
+          // Keep the data table rather than an empty box if the chart can't draw.
+          el.innerHTML = fallback;
+          console.error("[teardowns] chart failed", c.id, err);
+        }
       }
     </script>
   )}

@@ -13,7 +13,10 @@ const issues = (await getCollection("teardowns", ({ data }) => !data.draft)).sor
         <h1 class="f-h1">How companies grow, read from the evidence</h1>
         <p class="f-lead">Each issue takes one company and answers three questions: why it matters, what the public evidence shows, and which moves you can copy this quarter.</p>
       </div>
-      <div class="f-list">
+      {issues.length === 0 && (
+        <div class="f-callout note"><div class="t">No issues yet</div>The first company is still being read. The evidence takes longer than the opinions.</div>
+      )}
+      {issues.length > 0 && <div class="f-list">
         {issues.map(({ id, data: d }) => (
           <a class="f-list-row" href={`/teardowns/${id}/`}>
             <div class="f-logo" aria-hidden="true">{String(d.issue).padStart(3, "0")}</div>
@@ -24,7 +27,7 @@ const issues = (await getCollection("teardowns", ({ data }) => !data.draft)).sor
             </div>
           </a>
         ))}
-      </div>
+      </div>}
     </div>
   </section>
 </Teardown>
@@ -32,4 +35,5 @@ const issues = (await getCollection("teardowns", ({ data }) => !data.draft)).sor
 <style>
   /* Company and category sit under the title so long finding-titles don't squeeze them. */
   .td-coloc { display: block; margin-top: var(--space-1); }
+  .f-list-row > div:last-child { min-width: 0; overflow-wrap: break-word; }
 </style>
