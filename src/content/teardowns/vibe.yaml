@@ -1,0 +1,114 @@
+# Teardown 001. Source run: ~/Developer/mediacontext/.scratch/rea-growth-vibe (playbook.md, traffic.csv),
+# pulled 3 Dec 2026. Every number below appears in that run; nothing is added here.
+issue: 1
+company: Vibe.co
+domain: vibe.co
+title: Vibe.co grew on partners and a founder's voice, not media spend
+standfirst: Vibe sells streaming TV ads to small brands. It sold to Walmart for a reported $1.4B four years after launching self-serve. This is what the public evidence shows about how it found buyers, and five moves you can take from it.
+description: How Vibe.co grew to a reported $1.4B Walmart exit, read from public evidence, and five growth moves any early-stage founder can copy.
+pubDate: 2026-12-03
+pulled: 2026-12-03
+
+why:
+  category: Self-serve streaming TV advertising for small and mid-size brands
+  background:
+    - Vibe launched a self-serve platform in June 2022. A brand buys ads on streaming TV apps the way it buys search or social ads, with a published CPM of $15 to $35, no contract and no minimum.
+    - The buyer is a performance marketer at a direct-to-consumer brand who already runs Meta and Google and wants TV without an agency. The incumbents in that answer are MNTN, Roku, Amazon, tvScientific and Tatari.
+    - Funding went seed $7.5M (Sep 2022), Series A $22.5M (Feb 2024), Series B $50M at a $410M valuation (Sep 2025). Walmart agreed to buy it on 23 Jun 2026 and closed on 4 Aug 2026.
+  stats:
+    - { n: "$1.4B", l: reported Walmart acquisition, s: closed 4 Aug 2026 }
+    - { n: "4 yrs", l: from self-serve launch to exit, s: Jun 2022 to Aug 2026 }
+    - { n: "$80M", l: raised before the exit, s: seed to Series B }
+    - { n: "52", l: published customer stories, s: vibe.co/customers }
+
+insights:
+  - claim: Partners did the distributing
+    body: 16 of the 26 news events since Oct 2025 are integrations or partnerships, about two a month (Northbeam, Triple Whale, Shopify, Klaviyo, Canva, Snowflake, Clay, Amperity). On LinkedIn, 11 of the 15 best posts name a partner, against 3 of the bottom 30.
+    evidence: seen
+    inference: Each partner reshares to its own audience, which is reach Vibe never paid for. The two-logo card alone is not the trick; three of the five weakest posts used it too.
+    source: Company news feed since 2022; 60 Vibe LinkedIn posts, 10 Sep to 24 Nov 2026.
+  - claim: The founder's account carried the reach, not the brand's
+    body: The founder's acquisition post drew 1.46M views and the Series B post 191k. The brand account's best organic post in the same window drew 6.3k. Its one exception is a produced video at 594k.
+    evidence: seen
+    source: X, the founder's and the brand's accounts, Jun to Nov 2026.
+  - claim: Paid media was a floor, not the engine
+    body: Zero active Meta ads, zero TikTok ads, about 300 Google search ads (the oldest still running after 669 days) and 24 LinkedIn ads, almost all one customer and one number ("Audien Hearing drove a 6.9x ROAS").
+    evidence: seen
+    inference: Search ads protect brand and category terms at low spend. LinkedIn ads let named customers do the selling.
+    source: Meta, Google, LinkedIn and TikTok public ad libraries, 3 Dec 2026.
+  - claim: Search pages answered the price question
+    body: 42% of estimated search traffic across the top 500 keywords lands on how-to and cost pages. Vibe ranks first for "advertising on tv cost". A free tool that turns a business URL into a TV ad in under 30 seconds gets 1,300 searches a month for its own name. ChatGPT still leaves Vibe out of "best CTV platform for an ecommerce brand".
+    evidence: seen
+    source: Top 500 ranked keywords by traffic; three ChatGPT prompts, 3 Dec 2026.
+  - claim: Search traffic doubled, then fell 88%, and nothing public explains it
+    body: Estimated search visits doubled in April 2026 and fell 88% in September, while the number of ranked keywords stayed flat. Brand searches kept climbing, up 55% from Nov 2025 to Oct 2026. No dated move lines up with either step.
+    evidence: seen
+    inference: Whatever drove the growth was not search. That points back to partners and the founder.
+    source: Modelled US Google traffic, Dec 2024 to Nov 2026. Estimates, not Vibe's analytics.
+    chart:
+      title: Estimated monthly search visits to vibe.co
+      subtitle: Thousands, US Google, organic plus paid
+      x: ["Dec 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "May 25", "Jun 25", "Jul 25", "Aug 25", "Sep 25", "Oct 25", "Nov 25", "Dec 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "May 26", "Jun 26", "Jul 26", "Aug 26", "Sep 26", "Oct 26", "Nov 26"]
+      series:
+        - name: vibe.co
+          values: [12.0, 7.1, 6.2, 10.3, 11.5, 9.9, 10.6, 11.7, 9.7, 8.9, 9.2, 22.0, 9.9, 9.3, 10.1, 11.3, 21.9, 21.8, 23.0, 20.9, 19.8, 2.6, 2.5, 2.9]
+
+moves:
+  - { date: Jun 2022, channel: Product, move: Self-serve platform launch }
+  - { date: Feb 2025, channel: Search ads, move: Google search ads start; the oldest are still live }
+  - { date: Sep 2025, channel: Founder, move: "Series B post: $50M at $410M, 191k views" }
+  - { date: Oct 2025, channel: Partners, move: Northbeam, then Triple Whale a month later }
+  - { date: Jun 2026, channel: Product, move: Vibe Agent launch, 55.8k views on the founder's post }
+  - { date: Jul 2026, channel: Partners, move: Shopify integration; Developer Platform opens }
+  - { date: Aug 2026, channel: Product, move: Connectors for Claude, ChatGPT and Gemini }
+  - { date: Sep 2026, channel: Partners, move: "Five integrations in a month: Clay, CallRail, StellaHeyStella, Canva, Fairing" }
+  - { date: Oct 2026, channel: Founder, move: Walmart Audiences launch post, 1.46M views }
+
+recommendations:
+  - title: Ship one integration a month and let the partner announce it
+    what: Vibe announced about two partnerships a month, and partner posts made up 11 of its 15 best LinkedIn posts.
+    do: List the five tools your buyer already lives in. Build the thinnest useful integration with one of them, announce it with both logos, and send the partner a three-line reshare ask with the one number their users get.
+    signal: Partner reshares and reactions on the announcement
+    when: 2 weeks
+    effort: A week per integration
+  - title: Post milestones from the founder's account, number first
+    what: The founder's posts reached 30 to 230 times what the brand account's best organic post did.
+    do: Pick six real, public milestones. Write each with the number in the first eight words and one line on how it happened. No thread, no hype.
+    signal: Profile visits and demo requests from social
+    when: 2 weeks
+    effort: A day per post
+  - title: Give away the first win before the sales call
+    what: Vibe's free tool makes a TV ad from a business URL in under 30 seconds, and its pricing page has a budget simulator instead of "contact us".
+    do: Find the smallest version of your product that runs on a stranger's input (a URL, a domain, a file) in under a minute. Put it on a public page, show part of the result, and ask for the signup to see the rest.
+    signal: Tools run and signups from the result page
+    when: 2 to 3 weeks
+    effort: A week
+  - title: Answer the price question in public
+    what: Cost and how-to pages carry 42% of Vibe's tracked search traffic, and it ranks first for "advertising on tv cost".
+    do: Write the ten pages that answer what your category costs and how to do the job, each with the direct answer in the first 50 words and a real example. Publish your own pricing, or a calculator if it varies.
+    signal: Non-brand search clicks
+    when: 6 to 10 weeks
+    effort: A quarter
+  - title: Turn each customer result into an ad with one name and one number
+    what: Almost all of Vibe's 24 LinkedIn ads are one named customer and one result, plus promoted posts from a customer's growth lead.
+    do: Get two customers to approve one quote and one number each. Run them as LinkedIn ads to the job titles that buy from you, with a small fixed test budget.
+    signal: Cost per demo request
+    when: 3 weeks
+    effort: A week, plus $1,500 to $3,000 in media
+
+start: If your product can run on a stranger's URL in under a minute, start with move 3. It costs a week and no media, and it is the one Vibe surface with both search demand for its own name and a straight line to a paid account. If it can't, start with move 1.
+
+skip:
+  - title: TikTok and Instagram
+    text: Vibe runs a TikTok pixel but no TikTok ads and links no TikTok or Instagram account. There is nothing to copy.
+  - title: Brand video on YouTube
+    text: The big numbers are 2023 brand spots. Eight uploads in six months, mostly webinars at 23 to 52 views.
+  - title: Hiring posts on the company page
+    text: 22 of the 30 weakest LinkedIn posts are hiring posts, against none of the top 15.
+
+method:
+  - Public evidence only, collected on 3 December 2026. No accounts created, no forms filled, no one contacted. No affiliation with Vibe.
+  - Every finding is marked seen (a source shows it) or inferred (reasoned from what was seen). Where the cause is not visible, the page says so.
+  - "Sources: Vibe's site and sitemap; PredictLeads (partners, news, funding, jobs, technology); DataForSEO (traffic history, ranked keywords, backlinks); Meta, Google, LinkedIn and TikTok ad libraries; LinkedIn, X and YouTube posts; three ChatGPT prompts."
+  - Traffic figures are modelled estimates for US Google, not Vibe's analytics. A move lining up with growth does not prove it caused it.
+  - One news record ("Comcast acquires Vibe") contradicts Vibe's own pages and the founder's posts. It was not used.

@@ -1,0 +1,30 @@
+---
+// Series index for "How X grows". Newest issue first.
+import { getCollection } from "astro:content";
+import Teardown from "../../layouts/Teardown.astro";
+
+const issues = (await getCollection("teardowns", ({ data }) => !data.draft)).sort((a, b) => b.data.issue - a.data.issue);
+---
+<Teardown title="Teardowns: how companies grow" description="How fast-growing companies find their buyers, read from public evidence, with the moves an early-stage founder can copy.">
+  <section class="f-section">
+    <div class="f-container">
+      <div class="f-sh">
+        <p class="f-eb">Series · How X grows</p>
+        <h1 class="f-h1">How companies grow, read from the evidence</h1>
+        <p class="f-lead">Each issue takes one company and answers three questions: why it matters, what the public evidence shows, and which moves you can copy this quarter.</p>
+      </div>
+      <div class="f-list">
+        {issues.map(({ id, data: d }) => (
+          <a class="f-list-row" href={`/teardowns/${id}/`}>
+            <div class="f-logo" aria-hidden="true">{String(d.issue).padStart(3, "0")}</div>
+            <div>
+              <span class="f-coname">{d.title}</span>
+              <span class="f-coloc">{d.company} · {d.why.category}</span>
+              <div class="f-codesc">{d.description}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Teardown>

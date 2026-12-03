@@ -1,0 +1,93 @@
+---
+// Layout for the /teardowns/ series. Built on the And/or Labs Design System (tokens + f- classes)
+// rather than Sheet.astro, which still carries the retired drawing-sheet tokens. Keeps the site's
+// shared plumbing: RoutingCat, consent, booking-click conversions and the dev-only copy tools.
+import "../styles/ds/tokens.css";
+import "../styles/ds/bundle.css";
+import "../styles/consent.css";
+import CopyDiffer from "../components/CopyDiffer.astro";
+import { book, SITE } from "../data/site";
+import { RoutingCat } from "routingcat/astro/components";
+
+interface Props {
+  title: string;
+  description: string;
+  type?: "website" | "article";
+  publishedTime?: Date;
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description, type = "website", publishedTime, jsonLd } = Astro.props;
+const fullTitle = `${title} | ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og-image.jpg", Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <RoutingCat />
+  <meta name="theme-color" content="#f5f5ee" />
+  <meta name="color-scheme" content="light" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@eclecticV" />
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  <!-- Foundation.chart renders the series charts; loaded before the body so inline calls can run. -->
+  <script is:inline src="/ds/foundation.js"></script>
+</head>
+<body class="td">
+  <a class="td-skip" href="#main">Skip to content</a>
+  <header class="f-header td-header">
+    <a class="td-brand" href="/" aria-label={`${SITE.name}, home`}>
+      <svg viewBox="0 0 217 140" aria-hidden="true"><circle cx="70" cy="70" r="70" fill="#1B4DFF" /><circle cx="147" cy="70" r="70" fill="#FF4FA3" /><path fill="#B0145F" d="M108.5,11.3A70,70 0 0,1 108.5,128.7A70,70 0 0,1 108.5,11.3Z" /></svg>
+      <span>And/or Labs</span>
+    </a>
+    <nav aria-label="Site" class="td-nav"><a href="/teardowns/" aria-current={Astro.url.pathname === "/teardowns/" ? "page" : undefined}>Teardowns</a></nav>
+    <a class="f-btn f-btn-sm" href={book("teardowns-header")} target="_blank" rel="noopener">Book a call</a>
+  </header>
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <footer class="f-footer td-footer">
+    <div class="f-container">
+      <p class="td-foot-line">Growth engineering for adtech. We read how companies grow, then do it with you.</p>
+      <div class="bottom">© {new Date().getFullYear()} And/or Labs Inc. HQ, Calgary, AB.</div>
+    </div>
+  </footer>
+  {import.meta.env.DEV && <CopyDiffer />}
+  <script>
+    import "../scripts/consent";
+    import "../scripts/conversions.ts";
+    if (import.meta.env.DEV) import("../scripts/agentation-dev");
+  </script>
+</body>
+</html>
+
+<style is:global>
+  /* Page frame only. Everything visual comes from DS tokens and f- classes. */
+  .td { font-family: var(--font-sans); font-weight: 300; }
+  .td-skip { position: absolute; left: -9999px; }
+  .td-skip:focus { left: var(--space-4); top: var(--space-4); z-index: 10; background: var(--paper-raised); padding: var(--space-2) var(--space-3); outline: 2px solid var(--focus); }
+  .td-header { margin: 0 auto; width: 100%; box-sizing: border-box; }
+  .td-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 20px; color: var(--ink); text-decoration: none; min-height: 44px; }
+  .td-brand svg { width: 30px; height: auto; }
+  .td-nav { flex: 1; display: flex; gap: var(--space-5); }
+  .td-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; letter-spacing: .025rem; color: var(--ink); text-decoration: none; }
+  .td-nav a:hover, .td-nav a[aria-current="page"] { color: var(--blue); }
+  .td a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .td-foot-line { font-family: var(--font-serif); font-size: 20px; margin: 0; max-width: 40ch; }
+  main:focus { outline: none; }
+</style>
