@@ -52,7 +52,7 @@ const jsonLd = {
 
   <section id="insights" class="f-section raised">
     <div class="f-container">
-      <div class="f-sh"><p class="f-eb">02 · Insights</p><h2 class="f-h2">What the evidence shows</h2><p class="f-lead">{d.insights.length} findings. Each is marked seen, when a source shows it, or inferred, when it is reasoned from what was seen.</p></div>
+      <div class="f-sh"><p class="f-eb">02 · Insights</p><h2 class="f-h2">What the evidence shows</h2><p class="f-lead">{d.insights.length} findings. Seen means a public source shows it. Inferred means we reasoned it from what was seen.</p></div>
       <ol class="td-findings">
         {d.insights.map((ins, i) => (
           <li>
@@ -100,7 +100,7 @@ const jsonLd = {
               <div><dt class="f-eb">What {d.company} did</dt><dd class="f-body">{r.what}</dd></div>
               <div><dt class="f-eb">What you do</dt><dd class="f-body">{r.do}</dd></div>
             </dl>
-            <div class="f-pills"><span class="f-pill">Effort: {r.effort}</span><span class="f-pill">First signal: {r.when}</span></div>
+            <div class="f-pills"><span class="f-pill">Effort: {r.effort}</span></div>
             <div class="f-callout result"><div class="t">Result to look for</div>{r.signal}, within {r.when}.</div>
           </li>
         ))}

@@ -12,8 +12,8 @@ pulled: 2026-12-03
 why:
   category: Self-serve streaming TV advertising for small and mid-size brands
   background:
-    - Vibe launched a self-serve platform in June 2022. A brand buys ads on streaming TV apps the way it buys search or social ads, with a published CPM of $15 to $35, no contract and no minimum.
-    - The buyer is a performance marketer at a direct-to-consumer brand who already runs Meta and Google and wants TV without an agency. The incumbents in that answer are MNTN, Roku, Amazon, tvScientific and Tatari.
+    - Vibe launched a self-serve platform in June 2022. A brand buys ads on streaming TV apps the way it buys search or social ads, at a published $15 to $35 per thousand ads shown, with no contract and no minimum spend.
+    - The buyer is a performance marketer at a direct-to-consumer brand who already runs Meta and Google and wants TV without an agency. Asked for the best streaming TV platform for an ecommerce brand, ChatGPT names MNTN, Roku, Amazon, tvScientific and Tatari.
     - Funding went seed $7.5M (Sep 2022), Series A $22.5M (Feb 2024), Series B $50M at a $410M valuation (Sep 2025). Walmart agreed to buy it on 23 Jun 2026 and closed on 4 Aug 2026.
   stats:
     - { n: "$1.4B", l: reported Walmart acquisition, s: closed 4 Aug 2026 }
@@ -37,7 +37,7 @@ insights:
     inference: Search ads protect brand and category terms at low spend. LinkedIn ads let named customers do the selling.
     source: Meta, Google, LinkedIn and TikTok public ad libraries, 3 Dec 2026.
   - claim: Search pages answered the price question
-    body: 42% of estimated search traffic across the top 500 keywords lands on how-to and cost pages. Vibe ranks first for "advertising on tv cost". A free tool that turns a business URL into a TV ad in under 30 seconds gets 1,300 searches a month for its own name. ChatGPT still leaves Vibe out of "best CTV platform for an ecommerce brand".
+    body: 42% of estimated search traffic across the top 500 keywords lands on how-to and cost pages. Vibe ranks first for "advertising on tv cost". A free tool that turns a business URL into a TV ad in under 30 seconds gets 1,300 searches a month for its own name. ChatGPT still leaves Vibe out when asked for the best streaming TV platform for an ecommerce brand.
     evidence: seen
     source: Top 500 ranked keywords by traffic; three ChatGPT prompts, 3 Dec 2026.
   - claim: Search traffic doubled, then fell 88%, and nothing public explains it
