@@ -19,7 +19,7 @@ import { nav, scrollSite } from "../../lib/site-nav";
   // Sheet.astro pages swap the body without a reload, so this also runs on astro:page-load.
   (() => {
     const start = () => {
-      for (const [sel, opts] of [["#ds-rain", { mode: "rain", from: 0.2 }], ["#ds-field", { mode: "symbol", ground: "deep", symbol: "slash", rain: true }]]) {
+      for (const [sel, opts] of [["#ds-rain", { mode: "rain", from: 0 }], ["#ds-field", { mode: "symbol", ground: "deep", symbol: "slash", rain: true }]]) {
         const el = document.querySelector(sel);
         if (!window.Foundation || !el || el.dataset.on) continue;
         el.dataset.on = "1";

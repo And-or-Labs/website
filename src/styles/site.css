@@ -396,7 +396,7 @@ html[data-home] .viz .ao { visibility: hidden; }
 body { background: var(--paper); }
 .sheet { padding: 0; max-width: none; min-height: 0; }
 /* --chrome is the shared header (components/ds/SiteHeader.astro): 68px bar plus 52px of binary rain. */
-.frame { --chrome: 120px; min-height: calc(100svh - var(--chrome)); border: 0; border-inline: 1px solid var(--guide-2); max-width: 1320px; margin-inline: auto; background: var(--paper); }
+.frame { --chrome: 68px; min-height: calc(100svh - var(--chrome)); border: 0; border-inline: 1px solid var(--guide-2); max-width: 1320px; margin-inline: auto; background: var(--paper); }
 
 .pane { background: linear-gradient(90deg, var(--guide) 1px, transparent 1px) 0 0 / 120px 100%; }
 .index .display { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.2; letter-spacing: -.035em; padding-block: 2px;

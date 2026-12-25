@@ -7,6 +7,8 @@ const { placement } = Astro.props;
 const path = Astro.url.pathname;
 ---
 <header class="ds-chrome ds-top">
+  <!-- Header rain: the page's ambient field behind the menu. Decorative; Foundation.binary goes still under reduced motion. -->
+  <div id="ds-rain" class="ds-rain" aria-hidden="true"></div>
   <div class="f-header ds-header">
     <a class="ds-brand" href="/" aria-label={`${SITE.name}, home`}>
       <svg viewBox="0 0 217 140" aria-hidden="true"><circle cx="70" cy="70" r="70" fill="#1B4DFF" /><circle cx="147" cy="70" r="70" fill="#FF4FA3" /><path fill="#B0145F" d="M108.5,11.3A70,70 0 0,1 108.5,128.7A70,70 0 0,1 108.5,11.3Z" /></svg>
@@ -17,19 +19,19 @@ const path = Astro.url.pathname;
     </nav>
     <a class="f-btn f-btn-sm" href={book(`${placement}-header`)} target="_blank" rel="noopener">Book a call</a>
   </div>
-  <!-- Header rain: the page's ambient field above the fold. Decorative; Foundation.binary goes still under reduced motion. -->
-  <div id="ds-rain" class="ds-rain" aria-hidden="true"></div>
 </header>
 
 <style is:global>
-  .ds-header { background: none; margin: 0 auto; width: 100%; box-sizing: border-box; }
+  .ds-top { position: relative; }
+  .ds-header { position: relative; background: none; margin: 0 auto; width: 100%; box-sizing: border-box; }
   .ds-header .f-btn { min-height: 44px; }
   .ds-brand { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 20px; color: var(--ink); text-decoration: none; min-height: 44px; }
   .ds-brand svg { width: 30px; height: auto; }
   .ds-nav { justify-content: center; }
   .f-nav a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
   .f-nav a[aria-current="page"] { background: var(--blue-tint); color: var(--blue-deep); }
-  .ds-rain { height: 52px; }
+  /* Five 13px rows: a sixth would show as a clipped sliver at the header's bottom edge. */
+  .ds-top .ds-rain { position: absolute; inset: 0 0 auto; height: 65px; pointer-events: none; }
   @media (max-width: 860px) {
     .ds-nav { display: none; }
     .ds-header { justify-content: space-between; }
