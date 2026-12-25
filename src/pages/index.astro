@@ -2,7 +2,9 @@
 import { GRANTS, HOME, OFFERINGS } from "../data/site";
 import Sheet from "../layouts/Sheet.astro";
 
-const [before, after] = HOME.title.split(HOME.emphasis);
+const [before, rest] = HOME.title.split(HOME.emphasis);
+// "tech startups" wraps as a pair, so the headline can never end on a single word.
+const after = rest.replace("tech startups", "tech\u00a0startups");
 ---
 <Sheet fig="ripple" variant="index">
   <h1 class="display">{before}<em>{HOME.emphasis}</em><span class="rest">{after}</span></h1>

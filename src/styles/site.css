@@ -984,7 +984,8 @@ body { background: var(--paper); }
 .index .commercial-menu .go { font-size: var(--text-body); }
 @media (max-width: 520px) {
   /* Longest line sets the size, as before: 22 characters across the phone. */
-  .index .display { font-size: clamp(1.25rem, calc((100vw - 44px) / 12.6), 1.953rem); }
+  /* 22 characters need 12.9em in Safari and 12.4em in Chrome; 13.3 clears both. */
+  .index .display { font-size: clamp(1.25rem, calc((100vw - 44px) / 13.3), 1.953rem); }
   /* The number leads the title and the copy takes the full measure, which is what lets it be 1rem and still hold two lines. */
   .index .commercial-menu a { grid-template-columns: auto minmax(0, 1fr) 2ch; column-gap: 10px; }
   .index .commercial-menu .br { visibility: visible; }
