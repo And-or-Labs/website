@@ -3,8 +3,8 @@ import { GRANTS, HOME, OFFERINGS } from "../data/site";
 import Sheet from "../layouts/Sheet.astro";
 
 const [before, rest] = HOME.title.split(HOME.emphasis);
-// "tech startups" wraps as a pair, so the headline can never end on a single word.
-const after = rest.replace("tech startups", "tech\u00a0startups");
+// "emerging tech" wraps as a pair, so the headline can never end on a single word.
+const after = rest.replace("emerging tech", "emerging\u00a0tech");
 // The words in a menu line that read as the action.
 const BOOK = "Book a call.";
 ---

@@ -12,9 +12,9 @@ export const book = (placement: string) => `${BOOKING_URL}?utm_source=andorlabs&
 export const SITE = {
   name: "And/or Labs",
   url: "https://andorlabs.ca",
-  title: "And/or Labs | We engineer growth for media & adtech companies",
+  title: "And/or Labs | Intelligence products for media, adtech & emerging tech",
   description:
-    "We engineer growth for media & adtech companies. We work inside client teams as a forward deployed marketer, run experiments, and publish what we learn.",
+    "We build intelligence products for media, adtech & emerging tech, and run growth sprints with startup teams.",
 };
 
 export const SOCIALS = [
@@ -25,8 +25,8 @@ export const SOCIALS = [
 ] as const;
 
 export const HOME = {
-  title: "We engineer growth for media, adtech & emerging tech startups",
-  emphasis: "engineer growth",
+  title: "We build intelligence products for media, adtech & emerging tech",
+  emphasis: "build intelligence products",
   founder: "Founded by Vishveshwar Jatain, who led marketing and sales ops at Blockthrough and AdPushup through their acquisitions.",
 };
 
@@ -44,7 +44,7 @@ export const MENU: { n: number; href: string; label: string; hint: string; fig: 
 // The home menu (VJ, 2026-12-24): two products and one service, all leaving the site.
 // `lines` render one per row, so each has to fit a 390px phone (about 36 characters).
 export const OFFERINGS = [
-  { id: "mediacontext", name: "MediaContext", href: "https://mediacontext.dev", kind: "Product", tags: ["adtech", "publishers"], lines: ["Publisher intelligence for adtech.", "Who to call next, and the evidence."] },
+  { id: "mediacontext", name: "MediaContext", href: "https://mediacontext.dev", kind: "Product", tags: ["adtech", "publishers"], lines: ["Data on premium media companies.", "For sales, curation and AI training."] },
   { id: "local-bench", name: "The Local Bench", href: "https://thelocalbench.com", kind: "Product", tags: ["local-ai", "open-models"], lines: ["Leaderboards for local AI.", "Open models and what runs them."] },
   { id: "growth-sprints", name: "Growth sprints", href: book("home-growth-sprints"), kind: "Service", tags: ["adtech", "startups"], lines: ["Positioning, content, GTM systems.", "Built with your team. Book a call."] },
   { id: "experiments", name: "Experiments", href: "/experiments/", kind: "Lab", tags: ["jev", "timesfm", "lora"], lines: ["A trading fly, a doomsday clock", "and a web-safety model."] },
@@ -152,22 +152,18 @@ export const RECORD = {
   lede: "Bylines and quotes in the trade press, earned media, research citations, reports, a podcast and investments.",
 };
 
-// The lab notes at /experiments/. Every number comes from the project's own records: megafly/README.md,
-// the zero-click-doomsday-clock METHODS.md and NOTES.md, and the babel-1-v5 model card. Jev and TimesFM-3 are
-// described from typesafe.ai and Google Research's announcement. `made` says which parts are invented.
+// The lab notes at /experiments/: what it is, how it works, the tech underneath. Every number comes from the project's
+// own records: megafly/README.md, the zero-click-doomsday-clock METHODS.md and NOTES.md, and the babel-1-v5 model card.
+// Jev and TimesFM-3 are described from typesafe.ai and Google Research's announcement.
 export const EXPERIMENTS_PAGE = {
   title: "Experiments",
-  lede: "Things we built to see what would happen. Each note covers how it works, what came out, and which parts we made up.",
+  lede: "Things we built to see what would happen.",
 };
 
 export interface Experiment {
-  id: string; name: string; question: string;
-  img: { src: string; w: number; h: number; alt: string; caption: string };
-  facts: { k: string; v: string }[];
-  how: string[];
-  explain: { q: string; a: string[] };
-  result: { h: string; p: string[] };
-  made: string;
+  id: string; name: string; what: string; how: string;
+  img: { src: string; w: number; h: number; alt: string };
+  tech: { k: string; v: string }[];
   links: { label: string; href: string }[];
   credit?: string;
 }
@@ -176,87 +172,41 @@ export const LAB_NOTES: Experiment[] = [
   {
     id: "megafly",
     name: "MegaFly",
-    question: "Can a fruit fly run a media budget?",
-    img: { src: "/experiments/megafly.webp", w: 1290, h: 574, alt: "A 3D fruit fly typing on a laptop at a small white desk.", caption: "The trader, at the desk." },
-    facts: [
-      { k: "Brain", v: "1,045 neurons, 17,224 connections" },
-      { k: "Decisions", v: "Jev, a System One model" },
-      { k: "Budget", v: "$10,000, on paper" },
-      { k: "Runs on", v: "Your browser, plus one Jev call" },
+    what: "A fruit fly that trades media. It pairs Jev, a decision model, with the mapped wiring of a real fly, and hands them a $10,000 paper ad budget.",
+    how: "Ad prices go in as a stimulus and set off the fly's neurons, simulated in your browser. A summary of that activity goes to Jev with the state of the market. Jev picks a channel, and the budget moves.",
+    img: { src: "/experiments/megafly.webp", w: 1290, h: 574, alt: "A 3D fruit fly typing on a laptop at a small white desk." },
+    tech: [
+      { k: "Jev", v: "A System One model, from TypeSafe. System One is psychology's name for fast, instinctive judgement. Jev takes a situation and a set of questions, and returns typed answers with probabilities. It writes no text, so there is nothing to parse." },
+      { k: "Fly connectome", v: "A map of which neurons connect to which. This is the movement circuit from MaleCNS v1.0: 1,045 neurons and 17,224 connections." },
     ],
-    how: [
-      "MegaFly joins two things that had no reason to meet: the wiring of a real fly and a model built to make decisions.",
-      "The wiring comes from MaleCNS v1.0, a published connectome of a male fruit fly. A connectome is a map of which neurons connect to which, and how strongly. We use the part that handles movement. Your browser simulates each neuron as a leaky bucket: charge comes in, some drains away, and the neuron fires when the bucket fills. It computes 12 seconds of fly time and plays them back over a minute.",
-      "Press Call Jev and a summary of that activity goes to Jev, along with the state of a small ad market. Jev answers four questions: what to do, which channel gets the money, how clear the call is, and whether the display ads are wearing out. If it picks video, $480 moves over from display.",
-    ],
-    explain: {
-      q: "What is a System One model?",
-      a: [
-        "Psychologists call fast, instinctive judgement System One, and slow, deliberate reasoning System Two. A chat model answers by writing, one piece of a word at a time, and your software then has to dig the decision out of the prose.",
-        "Jev, made by TypeSafe, skips the writing. You send it a situation and a set of questions with fixed answer types. It answers them all at once, with a probability on each option and no text. That suits small decisions made often, like where the next $480 goes.",
-      ],
-    },
-    result: { h: "What came out", p: ["A working loop: neurons fire, Jev decides, the budget moves, and every request and response is on screen. If Jev can't be reached, no trade happens. We don't show a canned answer in its place."] },
-    made: "The wiring is measured. The neuron physics is simplified and uncalibrated, and we invented the link between ad prices and neurons. The typing is choreography. No orders are sent, and the fly is not licensed to trade.",
     links: [{ label: "Open MegaFly", href: "/megafly/" }, { label: "About Jev", href: "https://typesafe.ai" }],
-    credit: "Connectome: the MaleCNS collaboration (FlyEM at HHMI Janelia, University of Cambridge, MRC LMB, Google Research), CC BY 4.0, via Denis Shiryaev's DesktopFly.",
+    credit: "Connectome: MaleCNS collaboration (FlyEM at HHMI Janelia, University of Cambridge, MRC LMB, Google Research), CC BY 4.0, via Denis Shiryaev's DesktopFly.",
   },
   {
     id: "doomsday-clock",
     name: "Zero Click Media Doomsday Clock",
-    question: "When does search traffic to publishers hit zero?",
-    img: { src: "/experiments/doomsday-clock.webp", w: 1290, h: 707, alt: "Line chart of an index of search traffic to publishers from 2015 to August 2026, then a widening forecast band to 2034.", caption: "The line is history. The fan is the forecast." },
-    facts: [
-      { k: "Model", v: "TimesFM-3, 330M parameters" },
-      { k: "Hardware", v: "One Tesla T4 in Google Colab" },
-      { k: "Input", v: "140 months, 2015 to Aug 2026" },
-      { k: "Output", v: "91 months, to Mar 2034" },
+    what: "A forecast of when search stops sending readers to publishers. The middle case never reaches zero. The pessimistic one gets there in 2034, and in 2030 for small publishers.",
+    how: "We rebuilt 140 months of search traffic from published figures, filling the gaps between them, and asked a forecasting model for the next 91. The clock replays that one saved run.",
+    img: { src: "/experiments/doomsday-clock.webp", w: 1290, h: 707, alt: "Line chart of an index of search traffic to publishers from 2015 to August 2026, then a widening forecast band to 2034." },
+    tech: [
+      { k: "TimesFM-3", v: "Google Research's forecasting model, 330M parameters. It is zero-shot: it learned from more than 1 trillion data points of other time series, and was never trained on ours." },
+      { k: "Forward pass", v: "One trip through the network. History goes in, and all 91 months come out together, instead of one month at a time." },
+      { k: "Hardware", v: "One T4 GPU in Google Colab, for a few minutes." },
     ],
-    how: [
-      "AI answers keep people on the search page, so fewer of them click through to publishers. The clock asks a forecasting model how far that goes.",
-      "Google doesn't publish how many visits it sends to publishers, so we rebuilt the history as an index where 100 is roughly the 2018 peak. It is pinned to published figures from Jumpshot, SparkToro, Similarweb and Chartbeat, with the months in between filled in. Alongside it went signals such as AI Overviews coverage and chatbot use.",
-      "The forecast came off a T4, an ordinary data-center GPU, in Google Colab. It took a few minutes on 2 September 2026. We froze the output and fingerprinted the file. The site replays that file, and refuses to draw the chart if the fingerprint doesn't match.",
-    ],
-    explain: {
-      q: "What is a zero-shot, single-pass forecast?",
-      a: [
-        "The usual way to forecast is to fit a model to your own data first. TimesFM-3, from Google Research, learned from more than 1 trillion data points of time series in general. We handed it our history and asked what comes next, with no training on our numbers. That is zero-shot.",
-        "A forward pass is one trip through the network. Many models forecast a step at a time, feeding each guess into the next. TimesFM-3 fills in all 91 months in one pass, and gives nine versions of each, from the pessimistic 10th percentile to the optimistic 90th.",
-      ],
-    },
-    result: { h: "What came out", p: ["Probably not doomsday. The middle forecast goes from 61 to 51 by March 2034 and never drops below 44. For small publishers it rises, from 35 to 49. Zero turns up only at the 10th percentile, the pessimistic edge. There, small publishers run out in August 2030 and publishers overall in early 2034."] },
-    made: "The history is the weak spot: it is our reconstruction, not a measurement. The model only scored news and magazine sites. The other categories on the clock rescale that same result, and the dollar figures are arithmetic on top.",
-    links: [{ label: "Open the clock", href: "https://zeroclick.grok.me" }, { label: "Code and methods", href: "https://github.com/eclecticv/zero-click-doomsday-clock" }, { label: "About TimesFM-3", href: "https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/" }],
+    links: [{ label: "Open the clock", href: "https://zeroclick.grok.me" }, { label: "Code and methods", href: "https://github.com/eclecticv/zero-click-doomsday-clock" }],
   },
   {
     id: "babel-1",
     name: "Babel-1",
-    question: "Is this web page safe for an AI agent to touch?",
-    img: { src: "/experiments/babel-1.webp", w: 1104, h: 828, alt: "A scatter of linked web pages, with clusters coloured by risk type.", caption: "How risky pages cluster. Illustrative data." },
-    facts: [
-      { k: "Base model", v: "Qwen3.6-35B-A3B" },
-      { k: "Added", v: "3.4M parameters, as a LoRA" },
-      { k: "Training", v: "335 seconds on one B200" },
-      { k: "Built for", v: "White Circle's Halo competition" },
+    what: "A model that tells an AI agent whether a web page is safe to act on. Built for White Circle's Halo competition.",
+    how: "It reads evidence already collected about a page: its text, DNS, certificates and archive history. It rates five risks, from prompt injection to scam shops, then says go, caution or no-go. Tuning took its risk score from 0.41 to 0.79, measured against our own labelling rules.",
+    img: { src: "/experiments/babel-1.webp", w: 1104, h: 828, alt: "An illustrative scatter of linked web pages, with clusters coloured by risk type." },
+    tech: [
+      { k: "LoRA", v: "Low-rank adaptation. The original model stays frozen, and a small set of extra weights is trained on top. Here that is 3.4M weights on a 35B model." },
+      { k: "Base model", v: "Qwen3.6-35B-A3B." },
+      { k: "Training", v: "Halo 1.3.0, 200 steps, 335 seconds on one B200 GPU." },
     ],
-    how: [
-      "Agents now browse the web for people, and some pages are written to trick them. Babel-1 is a second opinion before the agent acts.",
-      "It never opens the page. It reads a packet of evidence already collected about it: the page's text, its DNS and certificate records, its history in the Wayback Machine, and who it says sells its ads. It rates five risks: prompt injection, influence networks, phishing, action lures (pages that talk you into running something) and scam shops. Then it cites its evidence and says go, caution or no-go.",
-      "We trained it with Halo, White Circle's training framework, for 200 steps. That covered about 9% of the 17,805 examples we had prepared.",
-    ],
-    explain: {
-      q: "What is a LoRA?",
-      a: [
-        "Retraining all 35 billion parameters of a model is slow and expensive. LoRA, short for low-rank adaptation, freezes the original and trains a small set of extra weights that sit on top and nudge its answers.",
-        "Babel-1's extra weights come to about 0.01% of the model. That keeps training short, under six minutes here, and it makes the download a small attachment to Qwen rather than a whole new model.",
-      ],
-    },
-    result: { h: "What came out", p: [
-      "It got much better at naming the risk. On 33 packets set aside before any model saw them, its score went from 0.41 to 0.79. The score is macro-F1: 1 is perfect, and all five risks count equally.",
-      "It barely got better at deciding. Go, caution or no-go was right 74.7% of the time, up from 73.7%, and 12 of 99 calls still said go when they shouldn't have. It also backed up its answers less often: 18% of the time, down from 42%.",
-    ] },
-    made: "We wrote the rules that produced the right answers, for training and for the test. So the score shows it learned our rules, not that it catches real fraud. Don't let it be the only thing between an agent and your credit card.",
-    links: [{ label: "Open Babel-1", href: "https://babel-1-halo.lovable.app" }, { label: "Model on Hugging Face", href: "https://huggingface.co/andorlabs/babel-1-v5" }, { label: "Code", href: "https://github.com/eclecticv/halo/tree/babel-1" }],
+    links: [{ label: "Open Babel-1", href: "https://babel-1-halo.lovable.app" }, { label: "Model on Hugging Face", href: "https://huggingface.co/andorlabs/babel-1-v5" }],
   },
 ];
 

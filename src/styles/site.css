@@ -1141,28 +1141,23 @@ body { background: var(--paper); }
 .document .lab-head .title { font-size: var(--text-display); letter-spacing: -.045em; }
 .document .lab-head .lede { max-width: 58ch; margin-top: var(--space-md); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); color: var(--dim); }
 .note { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); padding-block: var(--space-2xl); border-top: 1px solid var(--rule); scroll-margin-top: 130px; }
-.note-side { position: sticky; top: 140px; align-self: start; }
-.tray { display: grid; place-items: center; padding: var(--space-sm); border-radius: 8px; background: #ecebe4; box-shadow: inset 2px 2px 0 #d8d2c4, inset -1px -1px 0 #fff; }
+.tray { position: sticky; top: 140px; align-self: start; display: grid; place-items: center; padding: var(--space-sm); border-radius: 8px; background: #ecebe4; box-shadow: inset 2px 2px 0 #d8d2c4, inset -1px -1px 0 #fff; }
 .tray img { width: 100%; border-radius: 4px; background: #fff; }
-.note figcaption { margin-top: var(--space-sm); font-size: var(--text-caption); line-height: 1.5; color: var(--dim); }
-.note-facts { margin-top: var(--space-lg); font-size: .875rem; line-height: 1.5; letter-spacing: -.02em; }
-.note-facts > div { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: var(--space-md); padding-block: 10px; border-top: 1px solid var(--rule); }
-.note-facts dt { font-size: var(--text-caption); line-height: 1.6; color: var(--dim); }
 .note-main { max-width: 40rem; }
 .note-no { font-size: var(--text-caption); color: var(--dim); }
 .note-main h2 { margin-top: var(--space-xs); font: 400 1.5625rem/1.2 var(--mono); letter-spacing: -.04em; text-wrap: balance; }
-.note-main .question { margin-top: var(--space-xs); font: 300 var(--text-body)/1.5 var(--mono); letter-spacing: -.02em; color: var(--dim); }
 .note-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-lg); font: .875rem/1 var(--mono); letter-spacing: -.02em; }
 .note-links a { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; }
 .note-links .key { padding: 0 var(--space-md); border: 1px solid var(--ink); border-radius: 4px; background: var(--blue); box-shadow: 2px 2px 0 var(--ink); color: #fff; text-decoration: none; transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
 .note-links .key:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
 .note-links .text { color: var(--blue); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.note-main > p:not([class]), .explain p { font: 1.0625rem/1.65 "Geist", ui-sans-serif, system-ui, sans-serif; letter-spacing: -.005em; color: #1c2442; text-wrap: pretty; }
-.note-main h3 { margin-top: var(--space-xl); font: 500 1rem/1.4 var(--mono); letter-spacing: -.02em; }
+.note-main > p:not([class]), .note-tech dd { font: 1.0625rem/1.65 "Geist", ui-sans-serif, system-ui, sans-serif; letter-spacing: -.005em; color: #1c2442; text-wrap: pretty; }
+.note-main h3 { margin-top: var(--space-lg); font: 500 1rem/1.4 var(--mono); letter-spacing: -.02em; }
 .note-main h3 + p { margin-top: var(--space-xs); }
-.note-main p:not([class]) + p:not([class]) { margin-top: var(--space-md); }
-.explain { margin-top: var(--space-xl); padding: var(--space-lg); border: 1px solid #d8d2c4; border-radius: 8px; background: #fbfaf6; box-shadow: 0 3px 0 #d8d2c4; }
-.explain h3 { margin-top: 0; }
+.note-main h2 + p { margin-top: var(--space-sm); }
+.note-tech { margin-top: var(--space-xs); }
+.note-tech > div { display: grid; grid-template-columns: 15ch minmax(0, 1fr); gap: var(--space-2xs) var(--space-md); padding-block: var(--space-sm); border-top: 1px solid var(--rule); }
+.note-tech dt { font: .875rem/1.95 var(--mono); letter-spacing: -.02em; color: var(--dim); }
 .note-main .credit { margin-top: var(--space-lg); font: var(--text-caption)/1.6 var(--mono); color: var(--dim); }
 .note .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) {
@@ -1173,6 +1168,11 @@ body { background: var(--paper); }
   .pane-head:has(.back) { top: 56px; }
   .lab-head { padding-block: var(--space-md) var(--space-xl); }
   .note { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-xl); }
-  .note-side { display: contents; } .note figure { order: 1; } .note-main { order: 2; max-width: none; } .note-facts { order: 3; margin-top: 0; }
+  .tray { position: static; } .note-main { max-width: none; }
+  .note-tech > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .back, .note-links a { transition: none; } .back:is(:hover, :active) { transform: none; } }
+/* Two lines on desktop: the second is 33 characters, which Safari sets 19.4em wide, so the column sets the size (2026-12-25). */
+@media (min-width: 861px) { .index .display { max-width: none; font-size: min(2.42vw, 2.03rem); } }
+/* Narrow split pane: the Experiments line does not fit beside its drawing in one row. */
+@media (min-width: 861px) and (max-width: 1199px) and (max-height: 1079px) { .index .commercial-menu li.lab .hint > span { display: block; } }

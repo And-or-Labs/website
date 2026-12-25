@@ -5,7 +5,7 @@ import Sheet from "../layouts/Sheet.astro";
 const no = (i: number) => String(i + 1).padStart(3, "0");
 const out = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {});
 ---
-<Sheet fig="flask" variant="document" title={EXPERIMENTS_PAGE.title} description="A trading fly, a doomsday clock for search traffic, and a model that vets web pages. How each works, what came out, and what we made up.">
+<Sheet fig="flask" variant="document" title={EXPERIMENTS_PAGE.title} description="A trading fly, a doomsday clock for search traffic, and a model that vets web pages. What each is, how it works, and the tech underneath.">
   <a class="back" slot="crumb" href="/" data-back><span aria-hidden="true">←</span> Back</a>
   <header class="lab-head">
     <h1 class="title">{EXPERIMENTS_PAGE.title}</h1>
@@ -15,30 +15,18 @@ const out = (href: string) => (href.startsWith("http") ? { target: "_blank", rel
   <div class="lab-notes">
     {LAB_NOTES.map((x, i) => (
       <article class="note" id={x.id} aria-labelledby={`${x.id}-name`}>
-        <div class="note-side">
-          <figure>
-            <div class="tray"><img src={x.img.src} width={x.img.w} height={x.img.h} alt={x.img.alt} loading={i ? "lazy" : "eager"} decoding="async" /></div>
-            <figcaption>{x.img.caption}</figcaption>
-          </figure>
-          <dl class="note-facts">{x.facts.map(f => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl>
-        </div>
+        <div class="tray"><img src={x.img.src} width={x.img.w} height={x.img.h} alt={x.img.alt} loading={i ? "lazy" : "eager"} decoding={i ? "async" : "sync"} /></div>
         <div class="note-main">
           <p class="note-no">Experiment {no(i)}</p>
           <h2 id={`${x.id}-name`}>{x.name}</h2>
-          <p class="question">{x.question}</p>
+          <p>{x.what}</p>
+          <h3>How it works</h3>
+          <p>{x.how}</p>
+          <h3>Underlying tech</h3>
+          <dl class="note-tech">{x.tech.map(t => <div><dt>{t.k}</dt><dd>{t.v}</dd></div>)}</dl>
           <div class="note-links">
             {x.links.map((l, n) => <a class={n ? "text" : "key"} href={l.href} {...out(l.href)}>{l.label} <span aria-hidden="true">{l.href.startsWith("http") ? "↗" : "→"}</span>{l.href.startsWith("http") && <span class="sr">(opens in a new tab)</span>}</a>)}
           </div>
-          <h3>How it works</h3>
-          {x.how.map(p => <p>{p}</p>)}
-          <aside class="explain" aria-label={x.explain.q}>
-            <h3>{x.explain.q}</h3>
-            {x.explain.a.map(p => <p>{p}</p>)}
-          </aside>
-          <h3>{x.result.h}</h3>
-          {x.result.p.map(p => <p>{p}</p>)}
-          <h3>What we made up</h3>
-          <p>{x.made}</p>
           {x.credit && <p class="credit">{x.credit}</p>}
         </div>
       </article>
