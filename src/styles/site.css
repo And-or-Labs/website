@@ -966,9 +966,79 @@ body { background: var(--paper); }
   .index .proof-top .grants li { min-height: 36px; place-items: center start; }
   .index .proof-top .grants img { height: var(--h); max-width: 100%; object-fit: contain; object-position: left center; }
 }
-/* Smallest phones: the row number gives its gutter to the copy so each line stays on one line. */
-@media (max-width: 350px) {
-  .commercial-menu a { grid-template-columns: 0 minmax(0, 1fr) 2ch; column-gap: 0; }
-  .commercial-menu .br { visibility: hidden; }
-  .index .proof-top dt { font-size: 11px; letter-spacing: 0; white-space: nowrap; }
+@media (max-width: 350px) { .index .proof-top dt { letter-spacing: 0; white-space: nowrap; } }
+
+/* ---------- Home type scale (2026-12-24, /typeset) ----------
+   Major third (1.25) from 1rem. Four roles, one family: caption labels, body reads, title scans, display states.
+   The rows were 15px over 14px, so nothing in the menu read as a heading. */
+:root {
+  --text-caption: .8rem; --text-body: 1rem; --text-title: 1.25rem; --text-display: clamp(1.953rem, 2.4vw, 2.25rem);
+  --leading-title: 1.2; --leading-body: 1.5;
+}
+.index .display { font-size: var(--text-display); }
+.index .founder { font-size: var(--text-body); line-height: var(--leading-body); max-width: 60ch; }
+.index .proof-top dt, .index .commercial-menu .br { font-size: var(--text-caption); font-variant-numeric: tabular-nums; }
+.index .commercial-menu a { row-gap: 6px; }
+.index .commercial-menu .t { font-size: var(--text-title); line-height: var(--leading-title); letter-spacing: -.035em; }
+.index .commercial-menu .hint { font-size: var(--text-body); line-height: var(--leading-body); letter-spacing: -.02em; }
+.index .commercial-menu .go { font-size: var(--text-body); }
+@media (max-width: 520px) {
+  /* Longest line sets the size, as before: 22 characters across the phone. */
+  .index .display { font-size: clamp(1.25rem, calc((100vw - 44px) / 12.6), 1.953rem); }
+  /* The number leads the title and the copy takes the full measure, which is what lets it be 1rem and still hold two lines. */
+  .index .commercial-menu a { grid-template-columns: auto minmax(0, 1fr) 2ch; column-gap: 10px; }
+  .index .commercial-menu .br { visibility: visible; }
+  .index .commercial-menu .hint { grid-column: 1 / -1; font-size: clamp(.875rem, calc((100vw - 42px) / 19.8), 1rem); }
+}
+
+/* ---------- Home spacing (2026-12-24, /arrange) ----------
+   One scale. Tight inside a group (title and its copy), wider between the pitch and its proof, widest before the menu. */
+:root { --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; }
+/* One left edge: headline, label, row numbers and rules all start on --pad. */
+.index .proof > div.proof-inline { padding-inline: 0; }
+.index .commercial-menu a { padding: var(--space-md) 0; row-gap: var(--space-2xs); }
+.index .founder { margin-top: var(--space-md); }
+/* The tint bleeds past the text on both sides, so flush rows still get a comfortable hover shape. */
+@media (hover: hover) and (pointer: fine) {
+  .index .commercial-menu a:hover { --tint: color-mix(in oklab, var(--blue) 6%, var(--paper)); background: var(--tint); box-shadow: calc(-1 * var(--space-sm)) 0 0 var(--tint), var(--space-sm) 0 0 var(--tint); }
+}
+@media (max-width: 860px) {
+  .index .proof.proof-top, .index .home-menu { padding-top: var(--space-lg); }
+}
+@media (max-width: 520px) { .index .proof-top dt { white-space: nowrap; letter-spacing: .02em; } }
+@media (min-width: 861px) {
+  .index .pane { padding-block: var(--space-2xl) var(--space-xl); }
+  .index .pane > .display { margin-top: 0; }
+  .index .founder { margin-top: var(--space-lg); }
+  .index .proof.proof-top { margin-top: var(--space-xl); }
+  .index .home-menu { margin-top: auto; padding-top: var(--space-xl); }
+}
+/* Tall desktops keep splitting the spare height above the headline and above the menu. */
+@media (min-width: 1024px) and (min-height: 1000px) { .index .pane > .display { margin-top: auto; } }
+/* Narrow split pane: two headline lines instead of three. */
+@media (min-width: 861px) and (max-width: 1180px) { .index .display { font-size: clamp(1.5rem, 2.7vw, 1.953rem); } }
+/* Short laptops: same order and type, one step down the scale, so the page stays one fold. */
+@media (min-width: 861px) and (max-height: 820px) {
+  .index .pane { padding-block: var(--space-xl) var(--space-lg); }
+  .index .founder { margin-top: var(--space-md); }
+  .index .proof.proof-top { margin-top: var(--space-lg); }
+  .index .home-menu { padding-top: var(--space-md); }
+  .index .commercial-menu a { padding-block: var(--space-sm); }
+}
+
+/* ---------- Quieter pane (2026-12-24, /quieter) ----------
+   The 120px guides crossed every line of copy. They survive as ticks under the ruler they measure; the full grid stays with the computer. */
+.index .pane { background: none; }
+@media (min-width: 1024px) { .index .pane { background: linear-gradient(90deg, var(--guide-2) 1px, transparent 1px) 0 0 / 120px 22px repeat-x; } }
+
+/* ---------- Home states (2026-12-24, /polish) ---------- */
+.index .commercial-menu a { transition: background-color .15s var(--ease), box-shadow .15s var(--ease); }
+/* The same ring as the header action, in place of a 2px side stripe. */
+.index .commercial-menu a:focus-visible { background: none; box-shadow: none; outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 2px; z-index: 1; }
+/* A press answers on touch too, where there is no hover to do it. */
+.index .commercial-menu a:active { --tint: color-mix(in oklab, var(--blue) 12%, var(--paper)); background: var(--tint); box-shadow: calc(-1 * var(--space-sm)) 0 0 var(--tint), var(--space-sm) 0 0 var(--tint); }
+.index .foot-base .label { font-size: var(--text-caption); }
+@media (prefers-reduced-motion: reduce) {
+  .index .commercial-menu a, .index .commercial-menu .go { transition: none; }
+  .menu.commercial-menu li a:is(:hover, :focus-visible) .go { transform: none; }
 }
