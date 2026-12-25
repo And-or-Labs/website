@@ -1,0 +1,67 @@
+---
+// The review box: label, verdict, one number, ticks and crosses, who it suits and who should skip it.
+// Reads one entry from the guide's `picks`. Usage in MDX: <ReviewBox picks={frontmatter.picks} id="ad-shield" />
+import type { CollectionEntry } from "astro:content";
+type Pick = CollectionEntry<"guides">["data"]["picks"][number];
+interface Props { picks: Pick[]; id: string; }
+const { picks, id } = Astro.props;
+const p = picks.find(x => x.id === id);
+if (!p) throw new Error(`ReviewBox: no pick with id "${id}"`);
+const mention = p.kind === "mention";
+const rank = picks.filter(x => x.kind !== "mention").findIndex(x => x.id === id) + 1;
+const host = new URL(p.url).hostname.replace(/^www\./, "");
+---
+<section class:list={["f-card rb", { featured: rank === 1 && !mention }]} aria-labelledby={`${id}-name`}>
+  <header class="rb-head">
+    <div>
+      <p class="rb-label"><span class:list={["f-pill", { blue: rank === 1 && !mention }]}>{mention ? "Special mention" : `Pick ${rank}`}</span><span>{p.label}</span></p>
+      <h3 class="rb-name" id={`${id}-name`}>{p.name}</h3>
+      <p class="rb-verdict">{p.verdict}</p>
+    </div>
+    {p.figure && <p class="rb-fig"><b>{p.figure.value}</b><span>{p.figure.label}</span></p>}
+  </header>
+  <div class="rb-cols">
+    <div>
+      <h4 class="f-eb">What works</h4>
+      <ul class="rb-list pros">{p.pros.map(t => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{t}</span></li>)}</ul>
+    </div>
+    <div>
+      <h4 class="f-eb">What doesn't</h4>
+      <ul class="rb-list cons">{p.cons.map(t => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg><span>{t}</span></li>)}</ul>
+    </div>
+  </div>
+  <dl class="rb-fit">
+    <div><dt>Best for</dt><dd>{p.bestFor}</dd></div>
+    <div><dt>Skip it if</dt><dd>{p.skipIf}</dd></div>
+  </dl>
+  <a class="f-inline-link rb-link" href={p.url} target="_blank" rel="noopener nofollow">Visit {host}</a>
+</section>
+<style>
+  .rb { margin: var(--space-6) 0 var(--space-8); padding: var(--space-8); font-size: 16px; line-height: 1.5; }
+  .rb-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-8); align-items: start; }
+  .rb-label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font-size: 15px; font-weight: 400; }
+  .rb .rb-name { font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.15; margin: 10px 0 6px; }
+  .rb-verdict { margin: 0; font-size: 17px; text-wrap: pretty; }
+  .rb-fig { margin: 0; width: 150px; display: grid; gap: 6px; }
+  .rb-fig b { font-family: var(--font-serif); font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -.02em; color: var(--blue-deep); }
+  .rb-fig span { font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+  .rb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--rule); }
+  .rb h4.f-eb { margin: 0 0 var(--space-3); }
+  .rb .rb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .rb .rb-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; margin: 0; }
+  .rb-list svg { width: 20px; height: 20px; margin-top: 2px; fill: none; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+  .pros svg { stroke: var(--status-good); }
+  .cons svg { stroke: var(--status-critical); }
+  .rb-fit { margin: var(--space-6) 0 0; border-top: 1px solid var(--rule); }
+  .rb-fit > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--rule-soft); }
+  .rb-fit dt { font-weight: 500; }
+  .rb-fit dd { margin: 0; }
+  .rb .rb-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-2); }
+  @media (max-width: 640px) {
+    .rb { padding: var(--space-5); }
+    .rb-head, .rb-cols { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+    .rb-fig { width: auto; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-4); }
+    .rb-fig b { font-size: 40px; }
+    .rb-fit > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+</style>

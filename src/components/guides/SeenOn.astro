@@ -1,0 +1,24 @@
+---
+// Sites where we saw the vendor's tag load. An observation with a date, never a claim about contracts.
+import type { CollectionEntry } from "astro:content";
+type Pick = CollectionEntry<"guides">["data"]["picks"][number];
+interface Props { picks: Pick[]; id: string; }
+const { picks, id } = Astro.props;
+const p = picks.find(x => x.id === id);
+if (!p?.seenOn) throw new Error(`SeenOn: pick "${id}" has no seenOn list`);
+const s = p.seenOn;
+---
+<div class="so">
+  <h4 class="f-eb" id={`${id}-seen`}>Seen running {p.name}</h4>
+  <ul class="f-pills" aria-labelledby={`${id}-seen`}>
+    {s.sites.map(x => <li class="f-pill">{x.name}{x.also && <span class="so-also">+ {x.also}</span>}</li>)}
+  </ul>
+  <p class="f-small">{s.total} {s.checked}</p>
+</div>
+<style>
+  .so { margin: var(--space-6) 0 var(--space-8); }
+  .so h4.f-eb { margin: 0 0 var(--space-3); }
+  .so ul { list-style: none; margin: 0 0 var(--space-3); padding: 0 0 2px; gap: 8px; }
+  .so li.f-pill { margin: 0; font-size: 13px; letter-spacing: 0; text-transform: none; line-height: 18px; }
+  .so-also { color: var(--text-secondary); }
+</style>

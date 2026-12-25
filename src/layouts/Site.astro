@@ -1,0 +1,167 @@
+---
+// Shell for the December 2026 scroll site (home + /blog/). Built only from the And/or Labs Design
+// System: tokens.css, the f- classes in bundle.css and Foundation.binary. Motion policy: one ambient
+// binary field in view at a time, so the header gets `rain` and the footer gets `symbol`; the page is
+// tall enough that both are never on screen together.
+import "../styles/ds/tokens.css";
+import "../styles/ds/bundle.css";
+import "../styles/consent.css";
+import CopyDiffer from "../components/CopyDiffer.astro";
+import { book, SITE, SOCIALS, FDM } from "../data/site";
+import { RoutingCat } from "routingcat/astro/components";
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: "website" | "article";
+  image?: string;
+  publishedTime?: Date;
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean; // unlisted pages: live at their URL, kept out of search
+  placement: string; // utm_content prefix for booking links on this page
+}
+const { title, description = SITE.description, type = "website", image = "/og-image.jpg", publishedTime, jsonLd, noindex = false, placement } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const path = Astro.url.pathname;
+// The scroll redesign brings /blog/ and the home page's #services, #work and #about. Until it ships, this
+// shell also runs on the one-fold site, where those links would go nowhere.
+const scrollSite = Object.keys(import.meta.glob("../pages/blog/index.astro", { query: "?raw" })).length > 0;
+const nav = scrollSite ? [
+  { label: "Services", href: "/#services" },
+  { label: "Work", href: "/#work" },
+  { label: "Writing", href: "/blog/" },
+  { label: "About", href: "/#about" },
+] : [
+  { label: "Home", href: "/" },
+  { label: "Experiments", href: "/experiments/" },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <RoutingCat />
+  <meta name="theme-color" content="#f5f5ee" />
+  <meta name="color-scheme" content="light" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@eclecticV" />
+  <slot name="head" />
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  <script is:inline src="/ds/foundation.js"></script>
+</head>
+<body class="ds">
+  <a class="ds-skip" href="#main">Skip to content</a>
+  <header class="ds-top">
+    <div class="f-header ds-header">
+      <a class="ds-brand" href="/" aria-label={`${SITE.name}, home`}>
+        <svg viewBox="0 0 217 140" aria-hidden="true"><circle cx="70" cy="70" r="70" fill="#1B4DFF" /><circle cx="147" cy="70" r="70" fill="#FF4FA3" /><path fill="#B0145F" d="M108.5,11.3A70,70 0 0,1 108.5,128.7A70,70 0 0,1 108.5,11.3Z" /></svg>
+        <span>And/or Labs</span>
+      </a>
+      <nav aria-label="Site" class="f-nav ds-nav">
+        {nav.map(n => <a href={n.href} aria-current={n.href === path || (n.href === "/blog/" && path.startsWith("/blog/")) ? "page" : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="f-btn f-btn-sm" href={book(`${placement}-header`)} target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <!-- Header rain: the page's ambient field above the fold. Decorative; Foundation.binary goes still under reduced motion. -->
+    <div id="ds-rain" class="ds-rain" aria-hidden="true"></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <footer class="f-footer ds-footer">
+    <div class="f-container">
+      <div class="ds-foot-top">
+        <div>
+          <p class="ds-foot-line">{SITE.description.split(".")[0]}.</p>
+        </div>
+        <div class="ds-foot-cols">
+          {scrollSite && <div><h4>Services</h4>{FDM.pillars.map(p => <a href="/#services">{p.name}</a>)}</div>}
+          <div><h4>Lab</h4>{scrollSite ? <><a href="/#work">Work</a><a href="/blog/">Writing</a><a href="/#about">About</a></> : nav.map(n => <a href={n.href}>{n.label}</a>)}</div>
+          <div><h4>Elsewhere</h4>{SOCIALS.map(s => <a href={s.href} target={s.id === "email" ? undefined : "_blank"} rel={s.id === "email" ? undefined : "noopener"}>{s.label}</a>)}</div>
+        </div>
+      </div>
+      <div id="ds-field" class="ds-field" aria-hidden="true"></div>
+      <div class="bottom">© {new Date().getFullYear()} And/or Labs Inc. HQ, Calgary, AB.</div>
+    </div>
+  </footer>
+  <script is:inline>
+    if (window.Foundation) {
+      Foundation.binary("#ds-rain", { mode: "rain", from: 0.2 });
+      Foundation.binary("#ds-field", { mode: "symbol", ground: "deep", symbol: "slash" });
+    }
+  </script>
+  {import.meta.env.DEV && <CopyDiffer />}
+  <script>
+    import "../scripts/consent";
+    import "../scripts/conversions.ts";
+    import "../scripts/ds-site.ts";
+    if (import.meta.env.DEV) import("../scripts/agentation-dev");
+  </script>
+</body>
+</html>
+
+<style is:global>
+  /* Page frame only. Visual decisions come from DS tokens and f- classes. */
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .ds { font-family: var(--font-sans); font-weight: 300; min-height: 100vh; display: flex; flex-direction: column; }
+  .ds > main { flex: 1; }
+  .ds :is(.f-h1, .f-h2, .f-h3) { text-wrap: balance; overflow-wrap: break-word; }
+  .ds :is(.f-body, .f-lead, .f-small) { text-wrap: pretty; }
+  .ds :is(a, summary, button, input):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  main:focus { outline: none; }
+  .ds-skip { position: absolute; left: -9999px; }
+  .ds-skip:focus { left: var(--space-4); top: var(--space-4); z-index: 10; background: var(--paper-raised); padding: var(--space-2) var(--space-3); outline: 2px solid var(--focus); }
+  .ds-header { margin: 0 auto; width: 100%; box-sizing: border-box; }
+  .ds-header .f-btn { min-height: 44px; }
+  .ds-brand { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 20px; color: var(--ink); text-decoration: none; min-height: 44px; }
+  .ds-brand svg { width: 30px; height: auto; }
+  .ds-nav { justify-content: center; }
+  .f-nav a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+  .f-nav a[aria-current="page"] { background: var(--blue-tint); color: var(--blue-deep); }
+  .ds-rain { height: 52px; }
+  .ds-footer { padding-top: var(--space-15); }
+  .ds-foot-top { display: flex; justify-content: space-between; gap: var(--space-12); flex-wrap: wrap; }
+  .ds-foot-line { font-family: var(--font-serif); font-size: 22px; line-height: 1.3; margin: 0; max-width: 24ch; }
+  .ds-foot-cols { display: grid; grid-template-columns: repeat(3, auto); gap: var(--space-15); }
+  .ds-foot-cols a { min-height: 32px; display: flex; align-items: center; }
+  .ds-field { height: 120px; margin-top: var(--space-8); border-radius: var(--radius-xl); cursor: crosshair; }
+  /* Section rhythm: 120px desktop, 40px mobile (DS principle 4). */
+  .ds .f-section { padding-block: var(--space-30); }
+  .ds .f-section.tight { padding-block: var(--space-12); }
+  @media (max-width: 860px) {
+    .ds-nav { display: none; }
+    .ds-header { justify-content: space-between; }
+    .ds .f-section { padding-block: var(--space-10); padding-inline: var(--space-5); }
+    .ds .f-h1 { font-size: 40px; }
+    .ds .f-h2 { font-size: 30px; }
+    .ds .f-grid.c2, .ds .f-grid.c3 { grid-template-columns: minmax(0, 1fr); }
+    .ds .f-steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+    .ds .f-step:after { display: none; }
+    .ds .f-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ds-foot-cols { grid-template-columns: repeat(2, auto); gap: var(--space-8); }
+    .ds :is(.f-body, .f-lead, .f-small) { text-wrap-style: auto; }
+  }
+  @media (max-width: 480px) {
+    .ds-header { gap: var(--space-3); padding-inline: var(--space-4); }
+    .ds-brand { font-size: 18px; gap: 8px; }
+    .ds-brand svg { width: 26px; }
+  }
+</style>

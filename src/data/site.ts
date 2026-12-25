@@ -210,6 +210,53 @@ export const LAB_NOTES: Experiment[] = [
   },
 ];
 
+// ---- December 2026 scroll redesign (wireframes: .scratch/redesign-2026-12/). ----
+// Everything below is VJ's earlier copy, restored verbatim from git history; nothing new is written.
+// Sources: FOUNDER.bio from 08891d2:src/data/site.ts; EXPERIENCE rows from cc76757:src/data/site.ts;
+// CASE_STUDY from 08891d2 (Filament, "GTM Refresh"); MEDIACONTEXT from 08891d2 (product block).
+export const FOUNDER = {
+  name: "Vishveshwar Jatain",
+  role: "Founder",
+  bio: "And/or Labs was founded by Vishveshwar Jatain, who previously led marketing and sales operations at two advertising technology startups, Blockthrough (acquired by eyeo in 2022) and AdPushup (acquired by Geniee in 2023).",
+  portrait: "/ds/img/portrait-founder-stipple.png",
+};
+
+export const EXPERIENCE = [
+  { company: "Blockthrough", role: "Director, Marketing & Sales Operations", result: "3× organic traffic", work: "Built and led the marketing and revenue operations team. Ran search experiments, research-led campaigns, and brand modernization." },
+  { company: "AdPushup", role: "Product Marketing Manager", result: "Seed to $10M ARR", work: "Built a content engine spanning 150+ articles, email courses, and webinars, alongside CRM and account-based marketing work." },
+];
+
+export const CASE_STUDY = {
+  client: "Filament",
+  url: "https://www.wearefilament.com",
+  service: "GTM Refresh",
+  title: "A WordPress site rebuilt as a Next.js brand in nine days.",
+  after: { src: "/case-studies/filament/after-hero.webp", alt: "Filament's new homepage hero, a dark WebGL prism-light animation behind the headline." },
+  metrics: [
+    { value: "9 days", label: "Build window" },
+    { value: "100", label: "Lighthouse SEO" },
+    { value: "1.09s", label: "Largest Contentful Paint" },
+  ],
+};
+
+export const MEDIACONTEXT = {
+  name: "MediaContext",
+  body: "Market intelligence for the premium open web.",
+  note: "Invite-only. Seven markets.",
+  href: "https://mediacontext.dev",
+};
+
+// Five picks for "On the record", in PRESS order of weight: earned media first, then a byline and a citation.
+export const RECORD_PICKS = [
+  PRESS.earnedMedia[0],
+  PRESS.earnedMedia[1],
+  PRESS.bylines[4],
+  PRESS.earnedMedia[7],
+  PRESS.citations[3],
+];
+
+export const CATEGORY_LABEL: Record<string, string> = { "field-notes": "Field notes", resources: "Resources" };
+
 // Short cards for the December redesign's homepage.
 export const EXPERIMENTS = [
   {

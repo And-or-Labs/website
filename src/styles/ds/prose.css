@@ -1,0 +1,28 @@
+/* Long-form body, shared by the blog post and the buyer's guide layouts. */
+/* Long-form body. Serif headings talk, Outfit body works; links are blue (pressable). */
+.ds-prose { margin-top: var(--space-10); font-size: 18px; line-height: 1.65; overflow-wrap: anywhere; }
+.ds-prose p { margin: 0 0 1.1em; text-wrap: pretty; }
+.ds-prose h2 { font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1.2; margin: 1.8em 0 .5em; text-wrap: balance; }
+.ds-prose h3 { font-family: var(--font-sans); font-weight: 500; font-size: 20px; line-height: 1.35; margin: 1.6em 0 .4em; }
+.ds-prose a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.ds-prose a:hover { text-decoration-color: var(--pink); }
+.ds-prose :is(ul, ol) { padding-left: 1.2em; margin: 0 0 1.1em; }
+.ds-prose li { margin: .3em 0; }
+.ds-prose strong { font-weight: 500; }
+/* Pull quote: serif, one pink underline (Testimonial treatment). */
+.ds-prose blockquote { margin: 1.6em 0; padding: 0; font-family: var(--font-serif); font-size: 26px; line-height: 1.35; }
+.ds-prose blockquote p { text-decoration: underline; text-decoration-color: var(--pink-underline); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.ds-prose img { max-width: 100%; height: auto; border-radius: var(--radius-lg); }
+.ds-prose code { font-family: ui-monospace, Menlo, monospace; font-size: .85em; background: var(--paper-sunk); padding: 1px 5px; border-radius: var(--radius-xs); }
+.ds-prose pre { background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius-lg); box-shadow: var(--ledge-card); padding: var(--space-4); overflow-x: auto; font-size: 14px; }
+.ds-prose pre code { background: none; padding: 0; }
+.ds-prose table:not(.f-table) { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; font-size: 14px; box-shadow: var(--ledge-card); margin: 1.4em 0; }
+.ds-prose table:not(.f-table) th { font-size: 11.2px; font-weight: 400; letter-spacing: .15em; text-transform: uppercase; text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+.ds-prose table:not(.f-table) td { padding: 12px 16px; border-bottom: 1px solid var(--rule-soft); }
+.ds-prose table:not(.f-table) tr:last-child td { border-bottom: none; }
+.ds-prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2em 0; }
+@media (max-width: 700px) {
+  .ds-prose { font-size: 17px; }
+  .ds-prose h2 { font-size: 26px; }
+  .ds-prose table:not(.f-table) { display: block; overflow-x: auto; }
+}

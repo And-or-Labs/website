@@ -1,0 +1,55 @@
+---
+// A design-system chart over a server-rendered table. The table is what readers and crawlers get when the
+// chart script is missing, so the numbers never depend on JavaScript. `spec` is a Foundation.chart spec.
+interface Props {
+  id: string;
+  spec: { type: string; title: string; subtitle: string } & Record<string, unknown>;
+  head: string[];
+  rows: (string | number)[][];
+  height?: number;
+}
+const { id, spec, head, rows, height = 300 } = Astro.props;
+---
+<figure class="gc">
+  <div id={id} class="gc-stage" data-guide-chart={JSON.stringify({ ...spec, height })}>
+    <table class="f-table">
+      <caption class="f-small">{spec.title} ({spec.subtitle})</caption>
+      <thead><tr>{head.map((h, i) => <th scope="col" class={i ? "num" : undefined}>{h}</th>)}</tr></thead>
+      <tbody>{rows.map(r => <tr>{r.map((v, i) => i ? <td class="num">{v}</td> : <th scope="row">{v}</th>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <figcaption class="f-small"><slot /></figcaption>
+</figure>
+<style>
+  .gc { margin: var(--space-8) 0; }
+  .gc figcaption { margin-top: var(--space-3); }
+  .gc caption { text-align: left; padding-bottom: var(--space-2); }
+  .gc tbody th { text-transform: none; letter-spacing: 0; font-size: 14px; border-bottom: 1px solid var(--rule-soft); }
+  /* The chart script adds the toggle after Astro scopes this stylesheet. */
+  .gc :global(.f-viz-tablebtn) { min-height: 40px; }
+  .gc :global(.f-viz-table) { max-height: 320px; overflow: auto; }
+</style>
+<script>
+  type F = { chart: (sel: string, spec: Record<string, unknown>) => void };
+  const draw = () => {
+    const F = (window as unknown as { Foundation?: F }).Foundation;
+    if (!F) return;
+    document.querySelectorAll<HTMLElement>("[data-guide-chart]").forEach(el => {
+      const width = Math.round(el.clientWidth);
+      if (!width || el.dataset.w === String(width)) return;
+      const keep = el.innerHTML;
+      try {
+        el.innerHTML = "";
+        F.chart(`#${el.id}`, { ...JSON.parse(el.dataset.guideChart!), width });
+        el.dataset.w = String(width);
+      } catch (err) {
+        // Keep the numbers rather than an empty box.
+        el.innerHTML = keep;
+        console.error("[guides] chart failed", el.id, err);
+      }
+    });
+  };
+  draw();
+  let t: number | undefined;
+  addEventListener("resize", () => { clearTimeout(t); t = window.setTimeout(draw, 200); });
+</script>

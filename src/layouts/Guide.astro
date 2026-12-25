@@ -1,0 +1,170 @@
+---
+// Buyer's guide template (/guides/<slug>/). Fixed order, so every guide reads the same way: who paid for what,
+// the short answer, the picks side by side, then the MDX body (one ReviewBox per pick, the data, the method).
+// Everything structured comes from frontmatter; the body is argument and evidence.
+import type { CollectionEntry } from "astro:content";
+
+import Site from "./Site.astro";
+import "../styles/ds/prose.css";
+import FounderCard from "../components/ds/FounderCard.astro";
+import SubscribeBox from "../components/ds/SubscribeBox.astro";
+import CompareTable from "../components/guides/CompareTable.astro";
+import { FOUNDER, SITE, SOCIALS } from "../data/site";
+import { readMinutes } from "../lib/read-minutes";
+
+interface Props { guide: CollectionEntry<"guides">; }
+const { guide } = Astro.props;
+const d = guide.data;
+const url = new URL(`/guides/${guide.id}/`, SITE.url).toString();
+const abs = (p: string) => new URL(p, SITE.url).toString();
+const fmt = (x: Date) => x.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+const minutes = readMinutes(guide.body);
+const updated = d.updatedDate ?? d.pubDate;
+const linkedin = SOCIALS.find(s => s.id === "linkedin")!;
+const x = SOCIALS.find(s => s.id === "x")!;
+// ItemList, not Review: a rating we gave a client is not something to hand a search engine as a star score.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": `${url}#article`,
+      headline: d.title,
+      description: d.description,
+      image: [abs(d.shareImage), abs(d.heroImage)],
+      datePublished: d.pubDate.toISOString(),
+      dateModified: updated.toISOString(),
+      author: { "@type": "Person", "@id": `${SITE.url}/#vj`, name: FOUNDER.name, url: linkedin.href, jobTitle: "Founder, And/or Labs", sameAs: [linkedin.href, x.href] },
+      publisher: { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url },
+      mainEntityOfPage: url,
+      inLanguage: "en",
+    },
+    {
+      "@type": "ItemList",
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      numberOfItems: d.picks.length,
+      itemListElement: d.picks.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, description: p.label, url: `${url}#${p.id}` })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: SITE.name, item: `${SITE.url}/` },
+        { "@type": "ListItem", position: 2, name: "Guides", item: abs("/guides/") },
+        { "@type": "ListItem", position: 3, name: d.title, item: url },
+      ],
+    },
+    ...(d.faq?.length ? [{ "@type": "FAQPage", mainEntity: d.faq.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }] : []),
+  ],
+};
+---
+<Site title={d.seoTitle ?? d.title} description={d.description} type="article" image={d.shareImage} publishedTime={d.pubDate} jsonLd={jsonLd} noindex={d.noindex} placement="guide">
+  <Fragment slot="head">
+    <meta name="author" content={FOUNDER.name} />
+    <meta property="og:image:alt" content={d.heroAlt} />
+  </Fragment>
+  <article>
+    <header class="g-head g-col">
+      <nav class="f-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/guides/">Guides</a></nav>
+      <h1 class="f-h1 g-title">{d.title}</h1>
+      <p class="f-lead g-stand">{d.standfirst}</p>
+      <div class="g-byline">
+        <img src={FOUNDER.portrait} alt="" width="44" height="44" class="f-avatar" />
+        <div>
+          <a class="g-author" href={linkedin.href} rel="author noopener" target="_blank">{FOUNDER.name}</a>
+          <p class="f-small">Updated <time datetime={updated.toISOString()}>{fmt(updated)}</time> · {minutes} min read</p>
+        </div>
+        <button class="f-textlink g-copy" type="button" data-copy-link>Copy link</button>
+      </div>
+    </header>
+
+    <figure class="g-hero"><img src={d.heroImage} alt={d.heroAlt} width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" /></figure>
+
+    <div class="g-col">
+      <aside class="f-callout note g-disc" aria-label="Disclosure">
+        <div class="t">Disclosure</div>
+        <p>{d.disclosure} <a class="f-inline-link" href="#how-we-tested">How we tested</a>.</p>
+      </aside>
+      <section class="g-tldr" aria-labelledby="tldr">
+        <h2 class="f-h2 g-h2" id="tldr">The short answer</h2>
+        <p class="g-answer">{d.answer}</p>
+        <ol class="g-picks">
+          {d.picks.map(p => (
+            <li><a class="f-list-row" href={`#${p.id}`}><span class="g-pname">{p.name}</span><span class="g-plabel">{p.label}</span><span class="g-chev" aria-hidden="true">›</span></a></li>
+          ))}
+        </ol>
+      </section>
+    </div>
+
+    <section class="g-wide" aria-labelledby="side">
+      <h2 class="f-h2 g-h2" id="side">Side by side</h2>
+      <CompareTable picks={d.picks} compare={d.compare} />
+    </section>
+
+    <div class="g-col">
+      <div class="ds-prose"><slot /></div>
+
+      {d.faq?.length ? (
+        <section class="g-block" aria-labelledby="faq-h">
+          <h2 class="f-h2 g-h2" id="faq-h">Questions publishers ask</h2>
+          <div class="f-faq">{d.faq.map(f => <details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</div>
+        </section>
+      ) : null}
+
+      {d.sources?.length ? (
+        <section class="g-block" aria-labelledby="src-h">
+          <h2 class="f-h2 g-h2" id="src-h">Sources</h2>
+          <ul class="g-src">{d.sources.map(s => <li><a class="f-inline-link" href={s.url} target="_blank" rel="noopener nofollow">{s.title}</a>{s.note && <span> {s.note}</span>}</li>)}</ul>
+        </section>
+      ) : null}
+      <p class="f-small g-process">{d.process}</p>
+
+      <div class="g-end"><FounderCard compact /><SubscribeBox source="blog-post" /></div>
+    </div>
+  </article>
+</Site>
+
+<style>
+  /* The whole FAQ row opens the answer, not just the line of text. */
+  :global(.ds .f-faq details) { padding: 0; }
+  :global(.ds .f-faq summary) { padding-block: 18px; }
+  :global(.ds .f-faq details p) { margin: 0 40px 18px 0; }
+  .g-col { max-width: 720px; margin: 0 auto; padding-inline: var(--space-6); box-sizing: content-box; }
+  .g-wide { max-width: 1000px; margin: var(--space-15) auto 0; padding-inline: var(--space-6); }
+  .g-head { padding-top: var(--space-12); }
+  .g-title { margin-top: var(--space-5); font-size: 48px; }
+  .g-stand { margin-top: var(--space-5); max-width: none; }
+  .g-byline { display: flex; align-items: center; gap: 12px; margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--rule); }
+  .g-byline img { object-fit: cover; padding: 0; }
+  .g-author { font-weight: 500; font-size: 15px; color: var(--ink); text-decoration: none; display: inline-block; padding-block: 8px; margin-block: -8px; }
+  .g-author:hover { color: var(--blue); }
+  .g-copy { margin-left: auto; min-height: 44px; background: none; border: 0; padding: 0; cursor: pointer; }
+  .g-hero { max-width: 1000px; margin: var(--space-10) auto 0; padding-inline: var(--space-6); }
+  .g-hero img { width: 100%; height: auto; display: block; border-radius: var(--radius-xl); border: 1px solid var(--rule); }
+  .g-disc { margin-top: var(--space-10); }
+  .g-disc p { margin: 0; }
+  .g-tldr { margin-top: var(--space-12); }
+  .g-h2 { font-size: 32px; margin-bottom: var(--space-4); }
+  .g-answer { font-size: 20px; line-height: 1.5; margin: 0; text-wrap: pretty; }
+  .g-picks { list-style: none; margin: var(--space-6) 0 0; padding: 0; }
+  .g-picks .f-list-row { min-height: 52px; border-radius: 0; border-top: 0; font-weight: 300; box-sizing: border-box; }
+  .g-picks li:first-child .f-list-row { border-top: 1px solid var(--rule); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .g-picks li:last-child .f-list-row { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+  .g-pname { font-family: var(--font-serif); font-size: 20px; min-width: 140px; }
+  .g-plabel { flex: 1; font-size: 16px; }
+  .g-chev { color: var(--blue); font-size: 22px; line-height: 1; }
+  .g-block { margin-top: var(--space-15); }
+  .g-src { margin: 0; padding-left: 1.2em; font-size: 15px; line-height: 1.5; }
+  .g-src li { margin: .45em 0; }
+  .g-process { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--rule); }
+  .g-end { display: grid; gap: var(--space-6); margin: var(--space-12) 0 var(--space-30); }
+  .g-end > :global(*) { min-width: 0; }
+  @media (max-width: 700px) {
+    .g-col, .g-wide, .g-hero { padding-inline: var(--space-5); }
+    .g-title { font-size: 34px; }
+    .g-h2 { font-size: 28px; }
+    .g-answer { font-size: 18px; }
+    .g-picks .f-list-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-3); padding-inline: var(--space-4); }
+    .g-chev { grid-column: 2; grid-row: 1 / span 2; }
+    .g-end { margin-bottom: var(--space-10); }
+  }
+</style>

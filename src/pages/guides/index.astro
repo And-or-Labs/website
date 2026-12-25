@@ -1,0 +1,21 @@
+---
+// Guides index. Lists only guides cleared for search; until there is one, the page itself is noindex too.
+import Site from "../../layouts/Site.astro";
+import { listedGuides } from "../../lib/guides";
+const guides = await listedGuides();
+---
+<Site title="Guides" description="Buyer's guides to publisher adtech, with the test data and the conflicts of interest on the page." noindex={guides.length === 0} placement="guides">
+  <section class="f-section">
+    <div class="f-container">
+      <div class="f-sh">
+        <h1 class="f-h1">Guides</h1>
+        <p class="f-lead">Buyer's guides to publisher adtech. Test data on the page, conflicts of interest at the top.</p>
+      </div>
+      {guides.length ? (
+        <div>{guides.map(g => <a class="f-list-row" href={`/guides/${g.id}/`}><span class="f-h4">{g.data.title}</span></a>)}</div>
+      ) : (
+        <p class="f-body">Nothing on the shelf yet. The first guide is still arguing with its footnotes. <a class="f-inline-link" href="/experiments/">See the experiments instead</a>.</p>
+      )}
+    </div>
+  </section>
+</Site>

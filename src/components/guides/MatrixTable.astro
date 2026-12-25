@@ -1,0 +1,49 @@
+---
+// Percentages by row and vendor, shaded on the DS blue ramp. Each cell prints its count, so a reader can see
+// how thin a sample is.
+interface Cell { k: number; n: number; }
+interface Props { caption: string; cols: string[]; rows: { label: string; note?: string; cells: Cell[] }[]; total?: { label: string; values: string[] }; }
+const { caption, cols, rows, total } = Astro.props;
+const pct = (c: Cell) => Math.round((100 * c.k) / c.n);
+// Ink on the light steps, white only on blue-500: both pass AA.
+const step = (v: number) => (v === 0 ? "z" : v < 25 ? "a" : v < 50 ? "b" : v < 75 ? "c" : "d");
+---
+<figure class="mx">
+  <table class="f-table">
+    <caption>{caption}</caption>
+    <thead><tr><th scope="col">Blocker</th>{cols.map(c => <th scope="col">{c}</th>)}</tr></thead>
+    <tbody>
+      {rows.map(r => (
+        <tr>
+          <th scope="row">{r.label}{r.note && <span>{r.note}</span>}</th>
+          {r.cells.map(c => <td class={step(pct(c))}><b>{pct(c)}%</b><span>{c.k} of {c.n}</span></td>)}
+        </tr>
+      ))}
+    </tbody>
+    {total && <tfoot><tr><th scope="row">{total.label}</th>{total.values.map(v => <td><b>{v}</b></td>)}</tr></tfoot>}
+  </table>
+  <figcaption class="f-small"><slot /></figcaption>
+</figure>
+<style>
+  .mx { margin: var(--space-8) 0; }
+  .mx figcaption { margin-top: var(--space-4); }
+  .mx caption { text-align: left; font-family: var(--font-serif); font-style: italic; font-size: 20px; line-height: 1.3; padding-bottom: var(--space-3); }
+  .mx .f-table { overflow: visible; font-size: 15px; }
+  .mx tbody th, .mx tfoot th { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 400; border-bottom: 1px solid var(--rule-soft); }
+  .mx tbody th span { display: block; font-size: 12px; font-weight: 300; color: var(--text-secondary); }
+  .mx td { width: 21%; font-variant-numeric: tabular-nums; }
+  .mx td b { font-weight: 500; display: block; }
+  .mx td span { font-size: 12px; }
+  .mx tbody tr:hover td { background-color: revert-layer; }
+  .mx td.a { background: var(--blue-100); } .mx td.b { background: var(--blue-200); } .mx td.c { background: var(--blue-300); }
+  .mx td.d { background: var(--blue-500); color: var(--white); }
+  .mx tbody tr:hover td.a { background: var(--blue-100); } .mx tbody tr:hover td.b { background: var(--blue-200); }
+  .mx tbody tr:hover td.c { background: var(--blue-300); } .mx tbody tr:hover td.d { background: var(--blue-500); } .mx tbody tr:hover td.z { background: none; }
+  .mx tfoot :is(th, td) { border-bottom: 0; border-top: 1.5px solid var(--ink); }
+  @media (max-width: 560px) {
+    .mx .f-table { font-size: 14px; }
+    .mx :is(th, td) { padding: 10px 8px; }
+    .mx thead th { font-size: 10px; letter-spacing: .04em; }
+    .mx tbody th { font-size: 14px; }
+  }
+</style>

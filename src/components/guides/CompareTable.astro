@@ -1,0 +1,37 @@
+---
+// Side-by-side table from `compare` (columns) and `picks[].facts`. Below 760px each row becomes a card,
+// so nobody has to scroll a table sideways on a phone.
+import type { CollectionEntry } from "astro:content";
+type D = CollectionEntry<"guides">["data"];
+interface Props { picks: D["picks"]; compare: D["compare"]; }
+const { picks, compare } = Astro.props;
+for (const p of picks) for (const c of compare) if (!p.facts[c.key]) throw new Error(`CompareTable: ${p.id} has no fact for "${c.key}"`);
+---
+<table class="f-table ct">
+  <caption class="sr-only">Side-by-side comparison</caption>
+  <thead><tr><th scope="col">Vendor</th>{compare.map(c => <th scope="col">{c.label}</th>)}</tr></thead>
+  <tbody>
+    {picks.map(p => (
+      <tr>
+        <th scope="row"><a class="f-inline-link" href={`#${p.id}`}>{p.name}</a><span>{p.label}</span></th>
+        {compare.map(c => <td data-label={c.label}><span>{p.facts[c.key]}</span></td>)}
+      </tr>
+    ))}
+  </tbody>
+</table>
+<style>
+  .ct { font-size: 14px; line-height: 1.45; }
+  .ct td, .ct th[scope="row"] { vertical-align: top; }
+  .ct th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 500; border-bottom: 1px solid var(--rule-soft); min-width: 130px; }
+  .ct tr:last-child th[scope="row"] { border-bottom: 0; }
+  .ct th[scope="row"] span { display: block; margin-top: 2px; font-size: 13px; font-weight: 300; color: var(--text-secondary); }
+  @media (max-width: 760px) {
+    .ct, .ct tbody, .ct tr, .ct td, .ct th[scope="row"] { display: block; }
+    .ct thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ct tr + tr { border-top: 1px solid var(--rule); }
+    .ct tr { padding: var(--space-3) 0; }
+    .ct th[scope="row"], .ct td { border: 0; padding: 6px var(--space-4); }
+    .ct td { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-3); }
+    .ct td::before { content: attr(data-label); color: var(--text-secondary); }
+  }
+</style>

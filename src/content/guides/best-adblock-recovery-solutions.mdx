@@ -1,0 +1,332 @@
+---
+title: The best adblock recovery solutions for publishers, tested
+seoTitle: Best adblock recovery solutions for publishers (2026)
+description: We tested Ad-Shield, Blockthrough and Admiral against 8 ad blockers over 1,043 page loads. Who detects what, what each costs, and who runs them.
+standfirst: Three vendors, eight blockers, 1,043 scored page loads. Each one is good at something, and none of them beats uBlock Origin.
+pubDate: 2026-12-25
+noindex: true
+heroImage: /guides/best-adblock-recovery-solutions/hero.svg
+heroAlt: Paper model of a locked blue gate with no fence on either side, and three different keys lying in front of it.
+shareImage: /guides/best-adblock-recovery-solutions/share.png
+disclosure: Ad-Shield, our first pick, is a paying client of And/or Labs, and the tests on this page were prepared for them. I previously led marketing at Blockthrough, our second pick, and at AdPushup, the company behind AdRecover. Results that go against Ad-Shield are included.
+answer: Ad-Shield is our pick for publishers who want one tag and no message to readers. It had the highest average detection across the eight blockers we tested. Choose Blockthrough if most of your blocked readers use AdBlock or Adblock Plus and you want ads those readers agreed to. Choose Admiral if you want to control what each reader is asked. If you have no budget, start with Google's own message.
+compare:
+  - { key: method, label: How it works }
+  - { key: reach, label: Average detection }
+  - { key: reader, label: What the reader sees }
+  - { key: price, label: Price }
+  - { key: seen, label: Sites we saw it on }
+picks:
+  - id: ad-shield
+    name: Ad-Shield
+    url: https://www.ad-shield.io/
+    label: Best to turn on and forget
+    verdict: One tag that puts your own ads back without asking the reader anything. Widest average reach in our test, with real gaps.
+    figure: { value: "47%", label: average detection across eight blockers }
+    pros:
+      - Detected 82% of Pi-hole loads and 89% of loads using a VPN's block list, the two blockers that sit outside the browser.
+      - No adblock wall in 72 loads with AdBlock or Adblock Plus.
+      - Serves your own demand, from Ad Manager, Prebid and direct deals, according to Ad-Shield.
+      - No setup fee. You pay a share of recovered revenue.
+    cons:
+      - Trails Admiral on Adblock Plus (54% against 90%) and AdGuard (38% against 83%).
+      - Nobody asks the reader first. Critics call this circumvention, and filter lists work to stop it.
+      - Can show a pop-up error when a blocker stops its script.
+      - Doesn't publish its revenue share.
+    bestFor: Ad-funded sites whose blocked readers use a mix of blockers, with no team to manage messages.
+    skipIf: Your readers would object to ads they chose to block, or nearly all of them use Adblock Plus.
+    facts:
+      method: Puts the publisher's own ads back on the page
+      reach: 47% of loads
+      reader: Ads, with no request
+      price: Revenue share, rate not published
+      seen: 2,077
+    seenOn:
+      total: Tag seen on 2,077 of 71,655 publisher sites.
+      checked: The sites named here were last seen loading it between 10 and 25 December 2026. Some block automated checks, so we couldn't confirm every one on the last day.
+      sites:
+        - { name: The Telegraph, domain: telegraph.co.uk }
+        - { name: The Mirror, domain: mirror.co.uk }
+        - { name: The Express, domain: express.co.uk }
+        - { name: Tom's Hardware, domain: tomshardware.com }
+        - { name: Urban Dictionary, domain: urbandictionary.com }
+        - { name: Reverso, domain: reverso.net }
+        - { name: Fortune, domain: fortune.com, also: Blockthrough }
+        - { name: People, domain: people.com, also: Blockthrough }
+        - { name: Allrecipes, domain: allrecipes.com, also: Blockthrough }
+        - { name: HuffPost, domain: huffpost.com, also: Admiral }
+        - { name: TechRadar, domain: techradar.com, also: Admiral }
+  - id: blockthrough
+    name: Blockthrough
+    url: https://blockthrough.com/
+    label: Best for Acceptable Ads
+    verdict: Lighter ads for readers whose blocker allows them. Excellent on the blockers it was built for, absent on the rest.
+    figure: { value: "11%", label: "average detection: 89% on Adblock Plus, 0% on the other seven" }
+    pros:
+      - Detected Adblock Plus on 34 of 38 loads, about level with Admiral.
+      - Works with the blocker's permission, so there is no arms race to lose.
+      - The reader sees lighter ads and no message.
+      - No setup fee or commitment, according to Blockthrough.
+    cons:
+      - Detected nothing on uBlock Origin, uBlock Origin Lite, AdGuard, Ghostery, Brave, Pi-hole or the VPN list.
+      - Interest in its core blockers is shrinking. US searches for "adblock plus" fell 82% between 2018 and 2026.
+      - Acceptable Ads bars video, pop-ups and interstitials, which limits what you can sell.
+      - Owned by eyeo, which also owns AdBlock and Adblock Plus. Its rate isn't published.
+    bestFor: Sites whose blocked readers are mostly on desktop with AdBlock or Adblock Plus.
+    skipIf: Your audience is technical, or blocks ads through a browser, a VPN or the network.
+    facts:
+      method: Serves ads that meet the Acceptable Ads Standard
+      reach: 11% of loads (89% on Adblock Plus)
+      reader: Lighter ads, with no request
+      price: Not published
+      seen: 1,826
+    seenOn:
+      total: Tag seen on 1,826 of 71,655 publisher sites.
+      checked: The sites named here were last seen loading it between 10 and 25 December 2026. Some block automated checks, so we couldn't confirm every one on the last day.
+      sites:
+        - { name: Time, domain: time.com }
+        - { name: Wattpad, domain: wattpad.com }
+        - { name: Letterboxd, domain: letterboxd.com }
+        - { name: Al Jazeera, domain: aljazeera.com }
+        - { name: Engadget, domain: engadget.com }
+        - { name: GameSpot, domain: gamespot.com }
+        - { name: Dictionary.com, domain: dictionary.com }
+        - { name: The Daily Beast, domain: thedailybeast.com }
+        - { name: Food Network, domain: foodnetwork.com }
+        - { name: Vox, domain: vox.com, also: Admiral }
+        - { name: Imgur, domain: imgur.com, also: "Admiral, AdRecover" }
+  - id: admiral
+    name: Admiral
+    url: https://www.getadmiral.com/
+    label: Best for a configurable setup
+    verdict: Ask, reinsert, sell a subscription or do all three, by audience. The most control, and the most visible to readers.
+    figure: { value: "39%", label: average detection across eight blockers }
+    pros:
+      - Best all-round on extensions. Detected 90% of Adblock Plus loads and 83% of AdGuard loads.
+      - A reader who agrees gets your full set of ads.
+      - Rules by audience, device, country and content, with A/B tests.
+      - Publishes its price, 30% of recovered ad revenue.
+    cons:
+      - Interrupts people. We saw a wall on 21 of 72 loads with AdBlock or Adblock Plus.
+      - In my experience walls push bounce rate up. Our own sample was too small to confirm it.
+      - Its script ran past 300 ms on 7 of 79 page loads. The worst took 3.8 seconds.
+      - Someone has to own the settings.
+    bestFor: Publishers with a subscription or registration plan, and a person to run it.
+    skipIf: Most visits come from search, last one page and end there.
+    facts:
+      method: Asks readers to allow ads, with reinsertion and subscriptions as options
+      reach: 39% of loads
+      reader: Often a message or wall
+      price: 30% of recovered ad revenue
+      seen: "872"
+    seenOn:
+      total: Tag seen on 872 of 71,655 publisher sites.
+      checked: The sites named here were last seen loading it between 10 and 25 December 2026. Some block automated checks, so we couldn't confirm every one on the last day.
+      sites:
+        - { name: The Wall Street Journal, domain: wsj.com }
+        - { name: The Weather Channel, domain: weather.com }
+        - { name: Fox News, domain: foxnews.com }
+        - { name: CBS News, domain: cbsnews.com }
+        - { name: TechCrunch, domain: techcrunch.com }
+        - { name: CNET, domain: cnet.com }
+        - { name: PCMag, domain: pcmag.com }
+        - { name: Rotten Tomatoes, domain: rottentomatoes.com }
+        - { name: SFGate, domain: sfgate.com }
+        - { name: Rolling Stone, domain: rollingstone.com, also: Ad-Shield }
+        - { name: Billboard, domain: billboard.com, also: Ad-Shield }
+  - id: google
+    kind: mention
+    name: Google ad blocking recovery
+    url: https://support.google.com/admanager/answer/10954990?hl=en
+    label: Best place to start
+    verdict: A plain message asking desktop readers to allow ads. It's already inside Ad Manager and AdSense.
+    pros:
+      - Included with Ad Manager and AdSense, so there is no new vendor to approve.
+      - Can measure your ad blocking rate, even on pages where the message is switched off.
+      - Offers a second button, such as Subscribe.
+    cons:
+      - Desktop browsers only.
+      - The reader has to change their own blocker settings. Google ended one-click allowlisting.
+      - In the EEA, UK and Switzerland it needs a certified consent platform and the reader's consent.
+    bestFor: Smaller sites, and anyone who needs a baseline before paying a vendor.
+    skipIf: Most of your traffic is mobile.
+    facts:
+      method: Asks readers to allow ads
+      reach: Not tested
+      reader: A message
+      price: Included in Ad Manager and AdSense
+      seen: Not measured
+faq:
+  - question: What is adblock recovery?
+    answer: It is any method a publisher uses to earn from readers who block ads. The main ones are asking the reader to allow ads, serving lighter ads the blocker permits, putting ads back on the page, and offering a subscription instead.
+  - question: Is ad reinsertion the same as circumvention?
+    answer: Ad-Shield calls its method restoration. Critics and filter list maintainers call this kind of tool circumvention. The act is the same either way. A reader is running a blocker, and ads appear without that reader being asked.
+  - question: Which ad blockers can't these tools handle?
+    answer: In our December 2026 test no vendor detected uBlock Origin, uBlock Origin Lite or Brave on more than 13% of loads.
+  - question: Can I run two adblock recovery vendors at once?
+    answer: Many publishers do. Of the 1,826 sites where we saw Blockthrough, 727 also ran another recovery vendor. Decide which one acts first, and measure them together against a group that gets neither.
+  - question: How much revenue will I recover?
+    answer: Nobody can say without testing your own traffic. Vendor figures come from vendors, and ours measure detection. Hold back a random 10% of blocked readers and compare total revenue per session.
+sources:
+  - { title: Ad-Shield pricing, url: "https://www.ad-shield.io/pricing" }
+  - { title: Ad-Shield on whether it is circumvention, url: "https://www.ad-shield.io/blog/is-ad-shield-adblock-circumvention" }
+  - { title: "AdExchanger: eyeo acquires Blockthrough", url: "https://www.adexchanger.com/online-advertising/eyeo-owner-of-adblock-plus-is-acquiring-blockthrough-with-a-focus-on-ad-filtering/", note: "(2022)" }
+  - { title: The Acceptable Ads Standard, url: "https://acceptableads.com/standard/" }
+  - { title: Admiral pricing, url: "https://www.getadmiral.com/pricing" }
+  - { title: Admiral adblock recovery features, url: "https://www.getadmiral.com/adblock-recovery" }
+  - { title: "Google Ad Manager: ad blocking recovery messages", url: "https://support.google.com/admanager/answer/10954990?hl=en" }
+  - { title: "Jacob Desforges on ad reinsertion", url: "https://jacobdesforges.com/adshield-ad-reinsertion/", note: "(critical of Ad-Shield)" }
+  - { title: "Chrome's Manifest V2 timeline", url: "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline" }
+process: Vishveshwar Jatain set the picks and the order. The tests, the site scan and this draft were produced with AI assistance. Every first-party number comes from a script run on the saved test data.
+---
+import ReviewBox from "../../components/guides/ReviewBox.astro";
+import SeenOn from "../../components/guides/SeenOn.astro";
+import GuideChart from "../../components/guides/GuideChart.astro";
+import MatrixTable from "../../components/guides/MatrixTable.astro";
+import { TRENDS, INSTALLS, ADOPTION } from "../../data/guides/adblock-recovery.ts";
+
+<h2 id="ad-shield">Ad-Shield: turn it on and leave it</h2>
+
+<ReviewBox picks={frontmatter.picks} id="ad-shield" />
+
+Ad-Shield puts one script on your page. When it finds a blocker, it puts your own ads back. The reader isn't asked to click anything, and you don't have to write a message for them to ignore.
+
+So why first? Because blocking has moved out of the browser extension, and most recovery tools haven't followed it. A Pi-hole blocks ads for a whole house from a box next to the router. A VPN does it for a whole phone. Across those two in [our test](#the-detection-test), Ad-Shield detected blocking on 85% of loads and Admiral on 47%. Blockthrough detected none.
+
+"Forget it" has limits. [Yahoo's rollout](https://www.ad-shield.io/blog/yahoo-turns-dark-traffic-into-tens-of-millions-in-net-new-revenue) needed custom work with its own engineers, by Ad-Shield's account. And the maintenance doesn't vanish. It moves to Ad-Shield, which has to keep up with the people who write filter lists. If that race goes badly for a month, your recovered revenue has a bad month too.
+
+### The case against it
+
+Some readers chose their blocker, and this overrides the choice. [One blogger](https://jacobdesforges.com/adshield-ad-reinsertion/) blocked Ad-Shield's domains one by one on a Pi-hole, watched new ones take over, then got a pop-up that went away only by turning off JavaScript. We saw the related error notice on 5 of 397 loads.
+
+I should also point at my own archive. In 2023, while at Blockthrough, I published [an article](https://blockthrough.com/blog/why-adblock-circumvention-failed-as-a-monetization-strategy) arguing that getting around blockers had failed as a strategy, because it ignores what readers want and turns into Whac-A-Mole. Both risks still stand. Read them next to the test results before you sign anything.
+
+<SeenOn picks={frontmatter.picks} id="ad-shield" />
+
+<h2 id="blockthrough">Blockthrough: the polite option</h2>
+
+<ReviewBox picks={frontmatter.picks} id="blockthrough" />
+
+Blockthrough works through Acceptable Ads, a program that lets smaller, quieter, clearly labelled ads past the blockers that take part. AdBlock and Adblock Plus have it on by default. Think of it as a guest list. The bouncer lets you in because you agreed to the dress code.
+
+I led marketing and sales operations at Blockthrough, so selling this idea used to be my job. I still think it's the cleanest trade in the category. The reader keeps a tidier page, the publisher earns something, and nobody has to outsmart anybody. The awkward part was always the ceiling. You can only sell to readers whose blocker is on the list, and you can only show them ads that fit the dress code.
+
+### Is the guest list getting shorter?
+
+Search interest says yes, loudly. Installs say yes, quietly.
+
+<GuideChart id="chart-trends" spec={{ type: "line", title: "Fewer people are looking for AdBlock", subtitle: "Google Trends, worldwide, 100 = the peak since 2004", x: TRENDS.map(r => r[0]), series: [{ name: "adblock", values: TRENDS.map(r => r[1]) }, { name: "adblock plus", values: TRENDS.map(r => r[2]) }, { name: "ublock origin", values: TRENDS.map(r => r[3]) }] }} head={["Month", "adblock", "adblock plus", "ublock origin"]} rows={TRENDS}>
+Source: Google Trends, every second month, read 25 December 2026. Search interest shows curiosity, and it doesn't count users.
+</GuideChart>
+
+In the US, average monthly searches for "adblock plus" went from 145,000 in 2018 to about 26,000 in 2026. Over the same years "adblock" went from about 251,000 to 69,000.
+
+Now the other side. Adblock Plus had [44 million Chrome users](https://web.archive.org/web/20240530id_/https://chromewebstore.google.com/detail/adblock-plus-free-ad-bloc/cfhdojbkjhnklbpkdaibdccddilifddb) in May 2024 and shows 38 million today. AdBlock went from 66 million to 61 million. That is a slow leak from a very large tank.
+
+<GuideChart id="chart-installs" height={200} spec={{ type: "bar", title: "The old guard is still the biggest", subtitle: "Chrome Web Store users, millions, 25 December 2026", unit: "M", data: INSTALLS.map(([label, value]) => ({ label, value })) }} head={["Extension", "Users (millions)"]} rows={INSTALLS}>
+Source: Chrome Web Store listings. Google rounds these. uBlock Origin is no longer in the store. Brave, Pi-hole, VPN and mobile blocking aren't counted here.
+</GuideChart>
+
+So Blockthrough covers one corner of the market, and it's still a big corner. Check your own mix before you write it off.
+
+<SeenOn picks={frontmatter.picks} id="blockthrough" />
+
+<h2 id="admiral">Admiral: the one with all the switches</h2>
+
+<ReviewBox picks={frontmatter.picks} id="admiral" />
+
+Admiral starts by asking. A message invites the reader to allow ads, and if they agree, every ad you normally sell comes back. If they refuse, you can offer a subscription, an email sign-up, or reinserted ads. You decide who sees which, and when.
+
+That's the most flexible setup here. It also puts a decision in front of someone who came for an article.
+
+### Do walls raise bounce rate?
+
+In my experience, yes. Put a wall in front of a reader who has other tabs open and some of them will use the other tabs.
+
+Our data doesn't prove it. We compared bounce rates for 33 sites per vendor using Similarweb estimates. The median was 48% on Admiral sites, 55% on Ad-Shield sites and 45% on sites with neither, and the differences were not statistically significant. Those figures cover all readers, too, and only some of them ever meet a wall. Treat my view as a reason to test bounce on your own site, with blocked readers counted separately.
+
+### Script weight
+
+| Time on the browser's main thread | Ad-Shield | Admiral |
+|---|---|---|
+| Typical load (median) | 80 ms | 48 ms |
+| Worst load | 201 ms | 3,791 ms |
+| Loads over 300 ms | 0 of 49 | 7 of 79 |
+
+Admiral is lighter on a typical page and much heavier on a bad one. We ran this on a simulated mid-range phone with no blocker, and we didn't run it for Blockthrough.
+
+<SeenOn picks={frontmatter.picks} id="admiral" />
+
+<h2 id="google">Special mention: Google's own message</h2>
+
+<ReviewBox picks={frontmatter.picks} id="google" />
+
+Put Google's tag across the site and show the message on a few pages. You'll learn your ad blocking rate, which is the first number you need before talking to any vendor.
+
+## The detection test
+
+Before a vendor can recover anything, its script has to run and notice the blocker. So that's what we measured, once per blocker, on real publisher sites that already use each vendor.
+
+<MatrixTable
+  caption="How often each vendor detected the blocker"
+  cols={["Ad-Shield", "Blockthrough", "Admiral"]}
+  rows={[
+    { label: "Adblock Plus", note: "extension", cells: [{ k: 19, n: 35 }, { k: 34, n: 38 }, { k: 28, n: 31 }] },
+    { label: "AdGuard", note: "extension", cells: [{ k: 18, n: 48 }, { k: 0, n: 35 }, { k: 29, n: 35 }] },
+    { label: "Ghostery", note: "extension", cells: [{ k: 28, n: 33 }, { k: 0, n: 41 }, { k: 10, n: 45 }] },
+    { label: "uBlock Origin", note: "extension", cells: [{ k: 5, n: 42 }, { k: 0, n: 37 }, { k: 5, n: 40 }] },
+    { label: "uBO Lite", note: "extension", cells: [{ k: 3, n: 41 }, { k: 0, n: 43 }, { k: 4, n: 37 }] },
+    { label: "Brave", note: "browser", cells: [{ k: 4, n: 40 }, { k: 0, n: 38 }, { k: 0, n: 37 }] },
+    { label: "Pi-hole", note: "network", cells: [{ k: 31, n: 38 }, { k: 0, n: 36 }, { k: 24, n: 38 }] },
+    { label: "VPN block list", note: "network", cells: [{ k: 42, n: 47 }, { k: 0, n: 39 }, { k: 12, n: 39 }] },
+  ]}
+  total={{ label: "Average", values: ["47%", "11%", "39%"] }}
+>
+And/or Labs, 21 to 22 December 2026. Counts are page loads. The average gives each blocker equal weight.
+</MatrixTable>
+
+Ad-Shield's 8-point lead over Admiral is not conclusive. The 95% range runs from 1 point behind to 17 points ahead. Its lead over Blockthrough is conclusive. Blocker by blocker, Ad-Shield's leads over Admiral on Ghostery and the VPN list hold up, and so do Admiral's on Adblock Plus and AdGuard. The Pi-hole gap could be chance.
+
+When a vendor missed, the blocker had almost always stopped its script from running at all. That was the case in 632 of 637 misses.
+
+### The average hides something
+
+Equal weights are unkind to Blockthrough and Admiral, because blockers aren't equally popular. Weight the four extensions still in the Chrome store by their users, and the order flips. Admiral comes out near 77%, Blockthrough 64% and Ad-Shield 46%.
+
+That sum is rough. It assumes AdBlock behaves like Adblock Plus, which we didn't test here, and it leaves out Brave, Pi-hole, VPNs and phones because there is no comparable count. If your blocked readers are mostly on desktop Chrome, though, it's closer to your situation than the average is.
+
+### Why Ad-Shield still comes first
+
+Detection is the first step, and what follows matters as much. In a [separate test](#how-we-tested) with AdBlock and Adblock Plus, ads came back with no wall on 26 of 72 Ad-Shield loads and 16 of 72 Admiral loads. Sites with neither vendor managed 8 of 36, because those blockers let some ads through anyway. The gap is too small to settle the argument.
+
+So the ranking rests on three things: no message to the reader, the widest average reach, and a big lead on Pi-hole and VPN blocking combined. If you'd trade any of those for reader consent or finer control, your order should differ from mine.
+
+## Who uses what
+
+We scan 71,655 publisher sites for the tags they run. Ad-Shield is on the most sites overall. Blockthrough leads in every band down to rank 25,000.
+
+<GuideChart id="chart-adoption" spec={{ type: "grouped", title: "Blockthrough leads the top 25,000, Ad-Shield leads below it", subtitle: "Sites running each vendor, by traffic rank", categories: ADOPTION.map(r => r[0]), series: [{ name: "Ad-Shield", values: ADOPTION.map(r => r[1]) }, { name: "Blockthrough", values: ADOPTION.map(r => r[2]) }, { name: "Admiral", values: ADOPTION.map(r => r[3]) }] }} head={["Traffic rank", "Ad-Shield", "Blockthrough", "Admiral"]} rows={ADOPTION}>
+Source: MediaContext scan, 17 December 2026. Our own product. A site can run more than one vendor. 38 unranked sites are left out.
+</GuideChart>
+
+Vendors quote bigger numbers. Ad-Shield says 11,000 and Blockthrough says 13,000. We only count a site when we see the tag on its homepage, inside our own list, so the figures aren't measuring the same thing.
+
+## How to choose
+
+1. **Measure your mix.** Find out what share of your readers block ads and which blockers they use. Ad-Shield and Admiral both offer free measurement, so run both and compare the answers.
+2. **Match the tool.** Mostly AdBlock and Adblock Plus on desktop points to Blockthrough or Admiral. Network, VPN and mixed blocking points to Ad-Shield.
+3. **Decide what you'll ask of readers.** If you sell subscriptions, a message can do two jobs. If most visitors read one page and leave, it mostly does one, badly.
+4. **Hold some readers back.** Give a random 10% of blocked readers no recovery at all. Compare total revenue per session, pages per session and return visits over four weeks.
+5. **Pay on the difference.** Vendors report recovered revenue. You want added revenue, after their share, against the group you held back.
+
+<h2 id="how-we-tested">How we tested, and what we can't tell you</h2>
+
+- **Detection.** 1,089 page loads attempted and 1,043 scored, on up to 86 sites per vendor. We read each vendor's own verdict from the page. With no blocker installed there were no false alarms in 110 loads.
+- **It ran in two rounds.** We stopped the second round early to save time, before reading its results. Ad-Shield led Admiral by 5 points in round one and 19 in round two.
+- **The sample.** Home pages, on desktop, from one location. Raptive, which manages more than half of the single-vendor Ad-Shield sites we started from, is barely represented. We left out 12 Admiral sites because their settings hide the verdict.
+- **Paid extras.** Admiral sells [stronger protection](https://www.getadmiral.com/adblock-recovery) for tougher blockers. We tested each site as its publisher had set it up, and couldn't see who had bought what.
+- **An earlier pass.** A first version of the ads test showed Admiral ahead with Adblock Plus. We replaced it after finding that it missed some ads, and we don't use its numbers.
+- **Long-term effects.** We compared three years of estimated search traffic for 1,475 Ad-Shield sites and 603 Admiral sites. We found no statistically significant difference.
+- **Detection isn't revenue.** None of this tells you what a vendor will earn you. Only your own held-back group can.
+
+Our other lab work is on the [experiments page](/experiments/).

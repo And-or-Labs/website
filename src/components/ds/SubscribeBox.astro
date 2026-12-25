@@ -1,0 +1,31 @@
+---
+// DS SubscribeBox. One per page. Posts to the existing Loops endpoint (/api/subscribe).
+// The promise line is the site's existing subscribe copy (components/Subscribe.astro), verbatim.
+interface Props { source: "homepage" | "blog-post" | "blog-index"; }
+const { source } = Astro.props;
+const id = `sub-${source}`;
+---
+<div class="f-card f-subscribe ds-sub">
+  <div>
+    <p class="f-eb">Newsletter</p>
+    <h3 class="f-h3" style="margin-top:8px">Get new notes by email.</h3>
+  </div>
+  <div>
+    <form data-subscribe={source}>
+      <label class="sr-only" for={id}>Email</label>
+      <input id={id} class="f-input" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@startup.com" />
+      <button class="f-btn" type="submit">Subscribe</button>
+    </form>
+    <p class="f-msg" data-sub-msg role="status" aria-live="polite" hidden style="margin-top:12px"></p>
+    <p class="f-small" style="margin-top:10px">Weekly at most, unsubscribe in one click.</p>
+  </div>
+</div>
+<style>
+  .ds-sub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-10); align-items: center; padding: var(--space-8); }
+  .ds-sub form { margin-top: 0; }
+  .ds-sub .f-btn { min-height: 44px; }
+  @media (max-width: 860px) {
+    .ds-sub { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-6); }
+    .ds-sub form { flex-direction: column; }
+  }
+</style>

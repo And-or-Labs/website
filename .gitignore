@@ -37,3 +37,6 @@ public/megafly/
 megafly/node_modules/
 megafly/dist/
 .routingcat/
+
+# rank-and-cite run state (sources, extracts, audits)
+.rank-and-cite/
