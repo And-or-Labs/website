@@ -866,17 +866,17 @@ body { background: var(--paper); }
   .commercial-menu .t { font-size: 17px; }
   .commercial-menu .hint { grid-column: 2 / -1; line-height: 1.5; }
 
-  /* The computer sits after the pitch, not after everything. It lives outside <main> (it persists across
+  /* The computer sits after the pitch and its logos, and divides them from the menu. It lives outside <main> (it persists across
      navigation), so main shares the frame's rows via subgrid and leaves one open for it. main stays a real
      box, which display: contents would not: the skip link has to be able to focus it. */
   @supports (grid-template-rows: subgrid) {
-    .index .frame { grid-template-rows: auto auto minmax(232px, 1fr) auto auto auto; }
+    .index .frame { grid-template-rows: auto auto auto minmax(232px, 1fr) auto auto; }
     .index .pane { grid-row: 1 / 6; grid-column: 1; display: grid; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
     .index .pane > .display { grid-row: 1; }
     .index .pane > .founder { grid-row: 2; }
-    .index .pane > .proof { grid-row: 4; }
+    .index .pane > .proof { grid-row: 3; }
     .index .pane > .home-menu { grid-row: 5; }
-    .index .viz { grid-row: 3; grid-column: 1; margin-top: 28px; border-bottom: 1px solid var(--guide-2); }
+    .index .viz { grid-row: 4; grid-column: 1; margin-top: 28px; border-bottom: 1px solid var(--guide-2); }
   }
 }
 @media (max-width: 520px) {
