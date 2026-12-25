@@ -1023,16 +1023,13 @@ body { background: var(--paper); }
 .index .foot-base .label { font-size: var(--text-caption); }
 
 /* ---------- Home menu (2026-12-24, /arrange, /adapt, /colorize) ----------
-   Every rule for the row lives here. Two products, then the service, set apart by space and an ink rule. */
+   Every rule for the row lives here. Rows are identical; "Book a call." in blue is what marks the service. */
 .home-menu { container-type: inline-size; }
 .index .commercial-menu a { --tint: transparent; grid-template-columns: 36px minmax(0, 1fr) 2ch; gap: var(--space-2xs) var(--space-md); padding: var(--space-md) 0; transition: background-color .15s var(--ease), box-shadow .15s var(--ease); }
 .index .commercial-menu .br { font-size: var(--text-caption); font-variant-numeric: tabular-nums; }
 .index .commercial-menu .t { font-size: var(--text-title); line-height: var(--leading-title); letter-spacing: -.035em; }
 .index .commercial-menu .hint { grid-column: 2; font-size: var(--text-body); line-height: var(--leading-body); letter-spacing: -.02em; }
 .index .commercial-menu .go { font-size: var(--text-body); }
-.index .commercial-menu .service { margin-top: var(--space-lg); border-top: 1px solid var(--ink); }
-/* The gap closes the products; a second hairline there would read as an empty row. */
-.index .commercial-menu li:has(+ .service) a { border-bottom-color: transparent; }
 /* Tall desktops spend spare height inside the rows, not in one band above them. */
 @media (min-width: 861px) and (min-height: 861px) { .index .commercial-menu a { padding-block: var(--space-lg); } }
 /* Room for one line of columns: name on the left, what it is beside it. Under this the row stacks. */
@@ -1052,7 +1049,6 @@ body { background: var(--paper); }
 /* Short laptops: one step down the scale keeps the page to one fold. */
 @media (min-width: 861px) and (max-height: 820px) {
   .index .commercial-menu a { padding-block: var(--space-sm); }
-  .index .commercial-menu .service { margin-top: var(--space-md); }
 }
 /* Blue is what you can press: the arrows, and the one row that books something. */
 .index .commercial-menu li a .go { color: var(--blue); }
