@@ -24,15 +24,16 @@ const BOOK = "Book a call.";
 
   <nav class="home-menu" aria-label="Products and services">
     <ol class="menu commercial-menu">
-      {OFFERINGS.map((o, i) => (
-        <li><a href={o.href} target="_blank" rel="noopener" data-n={i + 1}>
+      {OFFERINGS.map((o, i) => {
+        const out = o.href.startsWith("http");
+        return <li class={out ? undefined : "lab"}><a href={o.href} {...(out ? { target: "_blank", rel: "noopener" } : {})} data-n={i + 1}>
           <span class="well" aria-hidden="true"><img src={`/fig/menu/${o.id}.svg`} alt="" width="80" height="64" /></span>
           <span class="br" aria-hidden="true">[{i + 1}]</span>
           <span class="t">{o.name}</span><span class="hint">{o.lines.map(l => <span>{l.replace(BOOK, "")}{l.endsWith(BOOK) && <b class="act">{BOOK}</b>} </span>)}</span>
           <span class="tags">{o.tags.map(t => <span>#{t} </span>)}</span>
-          <span class="kind">{o.kind} </span><span class="go" aria-hidden="true">↗</span><span class="new-tab">(opens in a new tab)</span>
-        </a></li>
-      ))}
+          <span class="kind">{o.kind} </span><span class="go" aria-hidden="true">{out ? "↗" : "→"}</span>{out && <span class="new-tab">(opens in a new tab)</span>}
+        </a></li>;
+      })}
     </ol>
   </nav>
 

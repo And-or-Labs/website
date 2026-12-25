@@ -1083,7 +1083,7 @@ body { background: var(--paper); }
   .index .commercial-menu .tags { margin-top: 10px; }
 }
 /* Tall desktops: bigger drawings and copy. */
-@media (min-width: 861px) and (min-height: 861px) {
+@media (min-width: 861px) and (min-height: 1080px) {
   .index .commercial-menu li a { grid-template-columns: 136px minmax(0, 1fr) auto auto; column-gap: var(--space-md); padding: var(--space-sm) 20px var(--space-sm) var(--space-sm); }
   .index .commercial-menu .well { height: 98px; margin-right: var(--space-xs); } .index .commercial-menu .well img { width: 108px; height: 86px; }
   .index .commercial-menu .hint { margin-top: 2px; font-size: var(--text-body); line-height: 1.45; }
@@ -1094,14 +1094,85 @@ body { background: var(--paper); }
   .index .commercial-menu .well { height: 56px; } .index .commercial-menu .well img { width: 50px; height: 40px; }
 }
 /* Short laptops: the same card with less air, and the hashtags beside the copy where there is width for them. */
-@media (min-width: 861px) and (max-height: 860px) {
+@media (min-width: 861px) and (max-height: 1079px) {
   .index .commercial-menu { gap: var(--space-xs); }
   .index .commercial-menu li a { padding-block: var(--space-xs); }
   .index .commercial-menu .tags { margin-top: 0; }
 }
-@media (min-width: 1200px) and (max-height: 860px) {
+@media (min-width: 1200px) and (max-height: 1079px) {
   .index .commercial-menu li a { grid-template: "well name kind go" auto "well hint tags tags" auto / 104px minmax(0, 1fr) auto 18px; row-gap: 2px; }
   .index .commercial-menu .well { min-height: 74px; } .index .commercial-menu .well img { width: 84px; height: 67px; }
   .index .commercial-menu .tags { align-self: end; justify-self: end; flex-wrap: nowrap; white-space: nowrap; }
 }
 @media (min-width: 861px) and (min-height: 861px) and (max-height: 960px) { .index .home-menu { padding-top: var(--space-lg); } }
+
+/* ---------- Experiments (2026-12-25) ----------
+   The fourth home card is a drawer under the three offers: same tray and ledge, half the height on one-fold desktops. */
+@media (min-width: 861px) and (max-height: 1079px) {
+  .index .commercial-menu li.lab a { grid-template: "well name kind go" auto "well hint hint hint" auto / 104px minmax(0, 1fr) auto 18px; row-gap: 0; padding-block: 6px; }
+  .index .commercial-menu li.lab .well { height: 48px; min-height: 0; margin-right: 0; } .index .commercial-menu li.lab .well img { width: 56px; height: 45px; }
+  .index .commercial-menu li.lab .hint { margin-top: 0; font-size: .875rem; } .index .commercial-menu li.lab .hint > span { display: inline; white-space: nowrap; }
+  .index .commercial-menu li.lab .tags { display: none; }
+}
+
+/* Four cards on a short laptop: same card, less air. The narrow split pane has no room beside the copy, so it drops the hashtags. */
+@media (min-width: 861px) and (max-height: 820px) {
+  .index .pane { padding-block: 32px var(--space-md); }
+  .index .commercial-menu li a { padding-block: 5px; }
+  .index .commercial-menu .well { min-height: 64px; } .index .commercial-menu .well img { width: 75px; height: 60px; }
+}
+@media (min-width: 861px) and (max-width: 1199px) and (max-height: 820px) {
+  .index .commercial-menu .tags { display: none; }
+  .index .home-menu { padding-top: var(--space-sm); }
+}
+
+@media (min-width: 861px) and (max-height: 760px) { .index .home-menu { padding-top: var(--space-xs); } }
+@media (min-width: 861px) and (min-height: 821px) and (max-height: 899px) { .index .pane { padding-block: var(--space-xl) var(--space-lg); } }
+
+/* The page: one long sheet of lab notes. Drawing and facts stay beside the copy while it scrolls. */
+.document:has(.lab-notes) .ruler { display: none; }
+.document .pane:has(.lab-notes) { padding-top: 0; background: none; }
+.pane-head:has(.back) { position: sticky; top: 60px; z-index: 6; margin: 0; padding-block: var(--space-sm); background: var(--paper); }
+.back { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: 1px solid #d8d2c4; border-radius: 8px; background: #fbfaf6; box-shadow: 0 3px 0 #d8d2c4; color: var(--blue); font: 1rem/1 var(--mono); letter-spacing: -.02em; text-decoration: none; transition: transform .15s var(--ease), box-shadow .15s var(--ease), border-color .15s var(--ease); }
+.back:active { transform: translateY(2px); border-color: var(--blue); box-shadow: 0 1px 0 var(--blue); }
+.back:focus-visible, .note-links a:focus-visible { outline-offset: 4px; }
+.document .foot-back.foot-back { margin: var(--space-xl) 0 var(--space-lg); }
+.lab-head { padding-block: var(--space-lg) var(--space-2xl); }
+.document .lab-head .title { font-size: var(--text-display); letter-spacing: -.045em; }
+.document .lab-head .lede { max-width: 58ch; margin-top: var(--space-md); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); color: var(--dim); }
+.note { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); padding-block: var(--space-2xl); border-top: 1px solid var(--rule); scroll-margin-top: 130px; }
+.note-side { position: sticky; top: 140px; align-self: start; }
+.tray { display: grid; place-items: center; padding: var(--space-sm); border-radius: 8px; background: #ecebe4; box-shadow: inset 2px 2px 0 #d8d2c4, inset -1px -1px 0 #fff; }
+.tray img { width: 100%; border-radius: 4px; background: #fff; }
+.note figcaption { margin-top: var(--space-sm); font-size: var(--text-caption); line-height: 1.5; color: var(--dim); }
+.note-facts { margin-top: var(--space-lg); font-size: .875rem; line-height: 1.5; letter-spacing: -.02em; }
+.note-facts > div { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: var(--space-md); padding-block: 10px; border-top: 1px solid var(--rule); }
+.note-facts dt { font-size: var(--text-caption); line-height: 1.6; color: var(--dim); }
+.note-main { max-width: 40rem; }
+.note-no { font-size: var(--text-caption); color: var(--dim); }
+.note-main h2 { margin-top: var(--space-xs); font: 400 1.5625rem/1.2 var(--mono); letter-spacing: -.04em; text-wrap: balance; }
+.note-main .question { margin-top: var(--space-xs); font: 300 var(--text-body)/1.5 var(--mono); letter-spacing: -.02em; color: var(--dim); }
+.note-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-lg); font: .875rem/1 var(--mono); letter-spacing: -.02em; }
+.note-links a { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; }
+.note-links .key { padding: 0 var(--space-md); border: 1px solid var(--ink); border-radius: 4px; background: var(--blue); box-shadow: 2px 2px 0 var(--ink); color: #fff; text-decoration: none; transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.note-links .key:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+.note-links .text { color: var(--blue); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.note-main > p:not([class]), .explain p { font: 1.0625rem/1.65 "Geist", ui-sans-serif, system-ui, sans-serif; letter-spacing: -.005em; color: #1c2442; text-wrap: pretty; }
+.note-main h3 { margin-top: var(--space-xl); font: 500 1rem/1.4 var(--mono); letter-spacing: -.02em; }
+.note-main h3 + p { margin-top: var(--space-xs); }
+.note-main p:not([class]) + p:not([class]) { margin-top: var(--space-md); }
+.explain { margin-top: var(--space-xl); padding: var(--space-lg); border: 1px solid #d8d2c4; border-radius: 8px; background: #fbfaf6; box-shadow: 0 3px 0 #d8d2c4; }
+.explain h3 { margin-top: 0; }
+.note-main .credit { margin-top: var(--space-lg); font: var(--text-caption)/1.6 var(--mono); color: var(--dim); }
+.note .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .back:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: 0 5px 0 var(--blue); }
+  .note-links .key:hover { background: var(--blue-ink); } .note-links .text:hover { color: var(--blue-ink); text-decoration-thickness: 2px; }
+}
+@media (max-width: 860px) {
+  .pane-head:has(.back) { top: 56px; }
+  .lab-head { padding-block: var(--space-md) var(--space-xl); }
+  .note { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-xl); }
+  .note-side { display: contents; } .note figure { order: 1; } .note-main { order: 2; max-width: none; } .note-facts { order: 3; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .back, .note-links a { transition: none; } .back:is(:hover, :active) { transform: none; } }
