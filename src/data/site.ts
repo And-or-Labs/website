@@ -172,7 +172,7 @@ export interface Experiment {
   credit?: string;
 }
 
-export const EXPERIMENTS: Experiment[] = [
+export const LAB_NOTES: Experiment[] = [
   {
     id: "megafly",
     name: "MegaFly",
@@ -257,5 +257,25 @@ export const EXPERIMENTS: Experiment[] = [
     ] },
     made: "We wrote the rules that produced the right answers, for training and for the test. So the score shows it learned our rules, not that it catches real fraud. Don't let it be the only thing between an agent and your credit card.",
     links: [{ label: "Open Babel-1", href: "https://babel-1-halo.lovable.app" }, { label: "Model on Hugging Face", href: "https://huggingface.co/andorlabs/babel-1-v5" }, { label: "Code", href: "https://github.com/eclecticv/halo/tree/babel-1" }],
+  },
+];
+
+// Short cards for the December redesign's homepage.
+export const EXPERIMENTS = [
+  {
+    name: "Megafly",
+    file: "MEGAFLY.EXE",
+    body: "A Three.js fly at a laptop, driven by a computed replay of 1,045 real neurons from the MaleCNS connectome. It moves a paper ad budget between display, video and native. No returns are fabricated.",
+    cta: "Open Megafly",
+    href: "/megafly/",
+    external: false,
+  },
+  {
+    name: "Zero-click doomsday clock",
+    file: "DOOMSDAY.CLK",
+    body: "A TimesFM forecast of search-referral decay to publishers, 2015 to 2034, across all 29 IAB categories. A frozen artifact, not a curve fit.",
+    cta: "Open the clock",
+    href: "https://zeroclick.grok.me",
+    external: true,
   },
 ];

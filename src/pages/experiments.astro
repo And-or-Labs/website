@@ -1,5 +1,5 @@
 ---
-import { EXPERIMENTS, EXPERIMENTS_PAGE } from "../data/site";
+import { EXPERIMENTS_PAGE, LAB_NOTES } from "../data/site";
 import Sheet from "../layouts/Sheet.astro";
 
 const no = (i: number) => String(i + 1).padStart(3, "0");
@@ -13,7 +13,7 @@ const out = (href: string) => (href.startsWith("http") ? { target: "_blank", rel
   </header>
 
   <div class="lab-notes">
-    {EXPERIMENTS.map((x, i) => (
+    {LAB_NOTES.map((x, i) => (
       <article class="note" id={x.id} aria-labelledby={`${x.id}-name`}>
         <div class="note-side">
           <figure>
