@@ -148,7 +148,7 @@ document.addEventListener("keydown", e => {
   }
   // Holding a key must not open a tab per repeat.
   if (/^[1-9]$/.test(e.key) && !e.repeat) {
-    const target = document.querySelector<HTMLAnchorElement>(`.menu a[data-n="${e.key}"]`) ?? document.querySelector<HTMLAnchorElement>(`[data-menu-key="${e.key}"]`);
+    const target = document.querySelector<HTMLAnchorElement>(`.menu a[data-n="${e.key}"]`);
     if (!target) return;
     rememberOrigin(target);
     // An outside link goes through its own click, so it opens a new tab and counts as a booking like a press does.

@@ -2,7 +2,6 @@
 import Sheet from "./Sheet.astro";
 import Crumb from "../components/Crumb.astro";
 import Cta from "../components/Cta.astro";
-import ItemNav from "../components/ItemNav.astro";
 import Section from "../components/Section.astro";
 import { MENU, type Color, type Fig } from "../data/site";
 
@@ -64,7 +63,6 @@ const arrow = (c: { href: string; external?: boolean }) => (c.external || c.href
     <slot />
     {Astro.slots.has("next") && <Section id="next" label="Next step"><slot name="next" /></Section>}
   </div>
-  <ItemNav current={n} />
 </Sheet>
 
 <style>

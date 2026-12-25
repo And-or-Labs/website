@@ -557,7 +557,6 @@ body { background: var(--paper); }
   .partners { gap: 14px 24px; }
   .document .body { margin-top: 44px; }
 }
-@media (min-width: 861px) { .document:not(.reading) .pane > .itemnav { margin-left: -10px; } }
 @media (max-width: 1180px) { .index .proof > div { grid-template-columns: 1fr; gap: 8px; } }
 
 /* ---------- System pass (inside pages): one CTA, one link, one type scale ----------
