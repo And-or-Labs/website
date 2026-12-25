@@ -22,11 +22,13 @@ const out = (href: string) => (href.startsWith("http") ? { target: "_blank", rel
           <p>{x.what}</p>
           <h3>How it works</h3>
           <p>{x.how}</p>
-          <h3>Underlying tech</h3>
-          <dl class="note-tech">{x.tech.map(t => <div><dt>{t.k}</dt><dd>{t.v}</dd></div>)}</dl>
           <div class="note-links">
             {x.links.map((l, n) => <a class={n ? "text" : "key"} href={l.href} {...out(l.href)}>{l.label} <span aria-hidden="true">{l.href.startsWith("http") ? "↗" : "→"}</span>{l.href.startsWith("http") && <span class="sr">(opens in a new tab)</span>}</a>)}
           </div>
+        </div>
+        <div class="note-under">
+          <h3>Underlying tech</h3>
+          <dl class="note-tech">{x.tech.map(t => <div><dt>{t.k}</dt><dd>{t.v}</dd></div>)}</dl>
           {x.credit && <p class="credit">{x.credit}</p>}
         </div>
       </article>

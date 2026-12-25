@@ -174,7 +174,7 @@ export const LAB_NOTES: Experiment[] = [
     name: "MegaFly",
     what: "A fruit fly that trades media. It pairs Jev, a decision model, with the mapped wiring of a real fly, and hands them a $10,000 paper ad budget.",
     how: "Ad prices go in as a stimulus and set off the fly's neurons, simulated in your browser. A summary of that activity goes to Jev with the state of the market. Jev picks a channel, and the budget moves.",
-    img: { src: "/experiments/megafly.webp", w: 1290, h: 574, alt: "A 3D fruit fly typing on a laptop at a small white desk." },
+    img: { src: "/experiments/megafly.webp", w: 764, h: 430, alt: "A 3D fruit fly typing on a laptop at a small white desk." },
     tech: [
       { k: "Jev", v: "A System One model, from TypeSafe. System One is psychology's name for fast, instinctive judgement. Jev takes a situation and a set of questions, and returns typed answers with probabilities. It writes no text, so there is nothing to parse." },
       { k: "Fly connectome", v: "A map of which neurons connect to which. This is the movement circuit from MaleCNS v1.0: 1,045 neurons and 17,224 connections." },
