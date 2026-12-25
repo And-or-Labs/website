@@ -1,13 +1,14 @@
 ---
 import { ClientRouter } from "astro:transitions";
-
 import "../styles/site.css";
 import "../styles/consent.css";
-import Cta from "../components/Cta.astro";
-import CopyDiffer from "../components/CopyDiffer.astro";
-import Icon from "../components/Icon.astro";
-import { book, HOME, SITE, SOCIALS, tone, type Color, type Fig } from "../data/site";
 import { RoutingCat } from "routingcat/astro/components";
+
+import CopyDiffer from "../components/CopyDiffer.astro";
+import SiteFooter from "../components/ds/SiteFooter.astro";
+import SiteHeader from "../components/ds/SiteHeader.astro";
+import { SITE, tone, type Color, type Fig } from "../data/site";
+import { chromeCss, chromeFonts } from "../lib/chrome-css";
 
 interface Props {
   title?: string;
@@ -33,7 +34,7 @@ const notFound = title === "404";
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <RoutingCat />
-  <meta name="theme-color" content="#1b4dff" />
+  <meta name="theme-color" content="#f5f5ee" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -50,20 +51,17 @@ const notFound = title === "404";
   {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:creator" content="@eclecticV" />
+  <link rel="stylesheet" href={chromeFonts} />
+  <style is:inline set:html={chromeCss}></style>
+  <script is:inline src="/ds/foundation.js"></script>
   <slot name="head" />
   <ClientRouter fallback="swap" />
 </head>
 <body>
   <nav aria-label="Skip links"><a class="skip" href="#main">Skip to content</a></nav>
+  <SiteHeader placement={isHome ? "home" : Astro.url.pathname.replace(/\/|\.html/g, "")} />
   <div class:list={["sheet", variant, { reading: type === "article" }]}>
     <div class="frame">
-      <header class="topbar" transition:persist="topbar">
-        <a class="brand" href="/" aria-label={`${SITE.name}, home`}>
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" /><path d="M20.75 8 L11.25 24" stroke="#fff" stroke-width="3.25" stroke-linecap="round" /></svg>
-          <span class="brand-name">And/or Labs</span>
-        </a>
-        <Cta href={book("top-bar")} label="Book a call" external />
-      </header>
       <main id="main" class="pane" tabindex="-1" data-fig={fig} style={tone(color)}>
         <div class="ruler" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span>{notFound ? 404 : i * 120}</span>)}</div>
         <header class="pane-head"><slot name="crumb" /></header>
@@ -75,18 +73,9 @@ const notFound = title === "404";
         <div class="pc"><iframe src="/fig/computer.html" title="An old desk computer with a deep screen and a keyboard on a coiled cable. Type on it and the keys go down." loading="lazy"></iframe></div>
       </aside>
       <div class="after"><slot name="after" /></div>
-      <footer class="site-footer">
-        <div class="foot-base">
-          <span class="label">© {new Date().getFullYear()} And/or Labs Inc. <span class="foot-hq">HQ, Calgary, AB.</span></span>
-          <nav class="elsewhere" aria-label="Elsewhere">
-            {SOCIALS.map(s => (
-              <a href={s.href} {...(s.id === "email" ? {} : { target: "_blank", rel: "noopener" })} aria-label={s.label}><Icon name={s.id} /></a>
-            ))}
-          </nav>
-        </div>
-      </footer>
     </div>
   </div>
+  <SiteFooter />
   {import.meta.env.DEV && <CopyDiffer />}
   <script>
     import "../scripts/site.ts";

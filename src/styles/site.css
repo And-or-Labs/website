@@ -236,17 +236,11 @@ button, input { font: inherit; color: inherit; }
 .bar .book { justify-content: space-between; }
 .bar .bar-email { flex: 0 0 auto; gap: 10px; min-width: 112px; padding: 0 24px; font: 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 .bar-email svg { width: 20px; height: 20px; }
-.site-footer { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px var(--pad); border-top: 1px solid var(--rule); }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.site-footer a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--dim); text-decoration: none; }
-.site-footer svg { width: 18px; height: 18px; }
-.site-footer a:hover { color: var(--blue-ink); }
 .btn.primary { background: var(--blue); box-shadow: inset 0 1px 0 #ffffff26, 0 0 0 1px var(--blue-ink), 0 2px 4px #0b153314; }
 .card { background: var(--white); }
 
 @media (max-width: 860px) {
   body { overflow: auto; }
-  .sheet { height: auto; min-height: 100svh; }
   .frame { min-height: calc(100svh - 2 * clamp(10px, 2vw, 24px)); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 180px auto auto; }
   .pane { overflow: visible; padding: 20px 18px 24px; }
   .pane-head { margin-bottom: 22px; }
@@ -270,8 +264,6 @@ button, input { font: inherit; color: inherit; }
   .index .proof > div { grid-template-columns: 1fr; gap: 8px; }
   .display { font-size: clamp(36px, 6vw, 48px); }
   .title { font-size: clamp(36px, 6vw, 48px); }
-  .site-footer { flex-direction: column; align-items: flex-start; padding: 16px 24px; gap: 4px; }
-  .site-footer nav { gap: 4px 16px; }
   .bar .bar-email { min-width: 88px; padding-inline: 16px; }
   .product-shot { padding: 8px; }
   .product-shot figcaption { flex-wrap: wrap; gap: 4px; }
@@ -363,7 +355,6 @@ html:not([data-home]) .ao { transform: translateX(140%); opacity: 0; }
 .pc iframe { color-scheme: light; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 html[data-home] .viz .pc { display: block; }
 html[data-home] .viz .ao { visibility: hidden; }
-.site-footer nav { align-items: center; }
 /* Inner pages: mono runs wide, so the scale steps down. */
 .document .title { font-size: clamp(24px, 2.2vw, 34px); max-width: 26ch; }
 .document .lede, .document .body > .sec > p, .prose, .quote p, .posts span, .menu-description { font-size: 14px; }
@@ -389,7 +380,7 @@ html[data-home] .viz .ao { visibility: hidden; }
 .partner-names .dot { color: var(--faint); }
 .viz { display: block; place-items: initial; }
 /* Round 4 */
-.frame { grid-template-rows: auto 1fr auto; }
+.frame { grid-template-rows: 1fr auto; }
 .pane-head:not(:has(*)) { display: none; }
 .pane-head { position: static; margin: 0 0 24px; padding: 0; background: none; }
 .index .pane-head { margin: 0 0 24px; padding: 0; }
@@ -397,14 +388,15 @@ html[data-home] .viz .ao { visibility: hidden; }
 .display em { color: inherit; }
 .commercial-menu .t { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; }
 .commercial-menu .hint { font-size: 13px; opacity: .55; }
-@media (max-width: 860px) { .frame { grid-template-rows: auto auto 220px auto; } }
+@media (max-width: 860px) { .frame { grid-template-rows: auto 220px auto; } }
 .commercial-menu .t { flex-wrap: nowrap; white-space: nowrap; } .commercial-menu .hint { font-size: 12px; overflow: hidden; text-overflow: ellipsis; } @media (max-width: 860px) { .commercial-menu .t { flex-wrap: wrap; white-space: normal; } }
 /* Round 5: closer to the Paper specimen. Quiet chrome, blueprint guides, tabular menu. */
 /* --label and --faint colour small mono text (10-13px), so both hold 4.5:1 on every paper surface. */
 :root { --guide: #1b4dff1f; --guide-2: #1b4dff38; --label: #4466d0; }
 body { background: var(--paper); }
-.sheet { padding: 0; max-width: none; }
-.frame { min-height: 100svh; border: 0; border-inline: 1px solid var(--guide-2); max-width: 1320px; margin-inline: auto; background: var(--paper); }
+.sheet { padding: 0; max-width: none; min-height: 0; }
+/* --chrome is the shared header (components/ds/SiteHeader.astro): 68px bar plus 52px of binary rain. */
+.frame { --chrome: 120px; min-height: calc(100svh - var(--chrome)); border: 0; border-inline: 1px solid var(--guide-2); max-width: 1320px; margin-inline: auto; background: var(--paper); }
 
 .pane { background: linear-gradient(90deg, var(--guide) 1px, transparent 1px) 0 0 / 120px 100%; }
 .index .display { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.2; letter-spacing: -.035em; padding-block: 2px;
@@ -419,7 +411,6 @@ body { background: var(--paper); }
 .commercial-menu .br { color: var(--label); font-size: 12px; padding: 0; }
 .commercial-menu .go { padding: 0; justify-self: end; }
 .menu .lead { display: none; }
-.site-footer { border-top: 1px solid var(--guide-2); }
 .viz { border-left: 1px solid var(--guide-2); background:
   linear-gradient(var(--guide) 1px, transparent 1px) 0 0 / 16px 16px,
   linear-gradient(90deg, var(--guide) 1px, transparent 1px) 0 0 / 16px 16px, var(--paper); }
@@ -504,24 +495,11 @@ body { background: var(--paper); }
   .offer-row .facts div + div { margin-top: 2px; }
 }
 
-
 /* ---------- Final QA (Oct 2026): Paper header, rulers, one left edge ---------- */
 @media (max-width: 860px) { :root { --pad: 24px; } }
 @media (max-width: 480px) { :root { --pad: 20px; } }
 
 /* Header: quiet paper bar like the specimen. Wordmark left, one action right. */
-.topbar {
-  position: sticky; top: 0; z-index: 20; grid-column: 1 / -1;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  min-height: 60px; padding: 0 var(--pad);
-  background: color-mix(in oklab, var(--paper) 90%, transparent);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--guide-2);
-}
-.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; font: 500 18px/1 var(--mono); letter-spacing: -.035em; white-space: nowrap; }
-.brand-mark { flex: none; width: 22px; height: 22px; color: var(--blue); }
-.brand-mark path { transform-box: view-box; transform-origin: 16px 16px; transition: transform .35s var(--ease); }
-.brand:focus-visible { outline-offset: 4px; }
 .cta {
   display: inline-flex; align-items: stretch; min-height: 40px; overflow: hidden;
   border: 1px solid var(--ink); border-radius: 4px; background: var(--blue); color: #fff;
@@ -542,10 +520,6 @@ body { background: var(--paper); }
 }
 
 /* Footer: imprint left, elsewhere right. */
-.site-footer { min-height: 56px; padding: 6px var(--pad); }
-.site-footer .elsewhere { display: flex; align-items: center; margin-right: -12px; }
-.site-footer .elsewhere a { color: var(--dim); transition: color .15s var(--ease), background-color .15s var(--ease); }
-.site-footer .elsewhere a:focus-visible { outline-offset: -4px; }
 
 /* One left edge: home, listings and documents all start at --pad. */
 .pane, .index .pane { padding: 24px var(--pad) 40px; }
@@ -569,27 +543,19 @@ body { background: var(--paper); }
 .menu.commercial-menu li a .go { color: var(--faint); transition: color .15s var(--ease), transform .2s var(--ease); }
 .menu.commercial-menu li a:is(:hover, :focus-visible, .on) .go { color: var(--ct, var(--c)); transform: translateX(3px); }
 
-
 @media (hover: hover) and (pointer: fine) {
-  .brand:hover .brand-mark path { transform: scaleX(-1); }
   .cta:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
   .cta:hover .arr { transform: translate(2px, -2px); }
   .cta:hover:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
-  .site-footer .elsewhere a:hover { color: var(--blue); background: color-mix(in oklab, var(--blue) 8%, transparent); }
 }
 
 @media (max-width: 860px) {
-  .topbar { min-height: 56px; }
-  .brand { font-size: 16px; gap: 8px; }
-  .brand-mark { width: 20px; height: 20px; }
   .cta { min-height: 44px; }
   .pane, .index .pane { padding: 28px var(--pad) 36px; }
   .index .home-menu { padding-top: 28px; }
   .index .proof > div { grid-template-columns: 1fr; gap: 10px; }
   .partners { gap: 14px 24px; }
   .document .body { margin-top: 44px; }
-  .site-footer { padding: 16px var(--pad) max(16px, env(safe-area-inset-bottom)); gap: 8px; }
-  .site-footer .elsewhere { margin: 0 0 0 -12px; }
 }
 @media (min-width: 861px) { .document:not(.reading) .pane > .itemnav { margin-left: -10px; } }
 @media (max-width: 1180px) { .index .proof > div { grid-template-columns: 1fr; gap: 8px; } }
@@ -636,13 +602,6 @@ body { background: var(--paper); }
 .pane-head { margin-bottom: 16px; }
 
 /* Lines of work live in the header on inner pages (desktop); phones get the foot index. */
-.topnav { display: none; }
-@media (min-width: 1100px) {
-  .topnav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
-  .topnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px; font: 13px/1 var(--mono); letter-spacing: -.01em; color: var(--dim); text-decoration: none; transition: color .15s var(--ease); }
-  .topnav a[aria-current] { color: var(--ink); text-decoration: underline 2px var(--blue); text-underline-offset: 8px; }
-  .topnav + .cta { margin-left: 12px; }
-}
 
 /* Compact price card, CTA identical to the header's. */
 .price-card { padding: 14px 16px; }
@@ -653,7 +612,7 @@ body { background: var(--paper); }
 .fact-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-block: -10px; color: var(--ink); text-decoration: underline 1px var(--guide-2); text-underline-offset: 4px; transition: color .15s var(--ease); }
 
 @media (hover: hover) and (pointer: fine) {
-  .crumbs .crumb:hover, .topnav a:hover, .fact-link:hover { color: var(--blue); }
+  .crumbs .crumb:hover, .fact-link:hover { color: var(--blue); }
 }
 
 /* FDM track record: a ledger, one row per company, result first. */
@@ -757,14 +716,14 @@ body { background: var(--paper); }
    computer form a first-screen hero band; everything in the `after` slot runs
    full width below it and the page scrolls normally. Inner pages already flowed. */
 /* One fold (2026-12-01): the home frame is exactly one screen; the pane takes what is left after the top bar and footer. */
-.index .frame { grid-template-rows: auto 1fr auto auto; }
+.index .frame { grid-template-rows: 1fr auto; }
 @media (min-width: 1024px) and (max-height: 860px) { .index .pane { padding-block: 20px; } .index .home-menu { margin-top: 20px; } .index .proof { margin-top: 20px; } .index .commercial-menu a { padding-block: 14px; } }
 .after { grid-column: 1 / -1; min-width: 0; border-top: 1px solid var(--guide-2); }
 .after:empty { display: none; }
 .document .after { border-top: 0; }
 @media (max-width: 860px) {
   /* Stacked: pane, figure, footer. The after slot is empty on the one-fold home, so no fifth row; the figure takes any spare height so the copy stays packed. */
-  .index .frame { grid-template-rows: auto auto minmax(220px, 1fr) auto; }
+  .index .frame { grid-template-rows: auto minmax(220px, 1fr) auto; }
 }
 
 /* Consulting (/fdm/): offer beside its spec sheet, then the pillars. */
@@ -801,31 +760,7 @@ body { background: var(--paper); }
 @media (max-width: 640px) { .note-grid { grid-template-columns: 1fr; } .home-more { padding-block: 40px 56px; } }
 
 /* ---------- Footer (Nov 2026): brand, sitemap, newsletter, imprint ---------- */
-.site-footer { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: "brand cols sub" "base base base"; gap: 40px 48px; align-items: start; min-height: 0; padding: 56px var(--pad) 0; background: var(--paper); }
-.foot-brand { grid-area: brand; display: grid; gap: 14px; justify-items: start; }
-.foot-line { font-size: 14px; line-height: 1.55; color: var(--dim); max-width: 30ch; text-wrap: pretty; }
-.foot-cols { grid-area: cols; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.foot-cols .label { color: var(--label); margin-bottom: 6px; }
-.foot-cols ul { list-style: none; }
-.foot-cols a { display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; color: var(--ink); text-decoration: none; transition: color .15s var(--ease); }
-.foot-sub { grid-area: sub; }
-.foot-base { grid-area: base; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 6px 0; border-top: 1px solid var(--guide-2); }
-.site-footer .foot-base .elsewhere { margin-right: -12px; }
-@media (hover: hover) and (pointer: fine) { .foot-cols a:hover { color: var(--blue); } }
-@media (max-width: 1023px) {
-  .site-footer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "brand sub" "cols cols" "base base"; }
-}
-@media (max-width: 640px) {
-  .site-footer { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "cols" "sub" "base"; gap: 32px; padding-top: 40px; }
-  .foot-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .foot-base { flex-direction: column-reverse; align-items: flex-start; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
-  .site-footer .foot-base .elsewhere { margin: 0 0 0 -12px; }
-}
 /* The old one-line footer sized every link as a 44px icon box; keep that for the icons only. */
-.site-footer .foot-cols a, .site-footer .foot-brand a { width: auto; height: auto; justify-content: flex-start; }
-.site-footer .foot-brand .brand { color: var(--ink); min-height: 44px; }
-.site-footer .foot-brand .cta { color: #fff; min-height: 40px; }
-.site-footer .foot-cols a { min-height: 40px; color: var(--ink); }
 
 /* Transmissions index: the newest post runs wide, the rest sit in the card grid. */
 .note-feature { margin-bottom: 16px; }
@@ -848,25 +783,19 @@ body { background: var(--paper); }
 }
 
 /* Harden (Nov 2026): long words must wrap inside cards, empty lists say so, no motion when asked. */
-.pillar, .home-close, .ledger li > div, .foot-line { overflow-wrap: anywhere; }
+.pillar, .home-close, .ledger li > div { overflow-wrap: anywhere; }
 .empty { padding: 20px; border: 1px dashed var(--ink); background: var(--white); font: 13px/1.5 var(--mono); color: var(--dim); }
 .note-grid[hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .foot-cols a, .site-footer * { transition: none; }
-}
 
 /* Delight (Nov 2026): linked cards behave like a keycap on the sheet. Lift on hover, press flat on click.
    Hard offset only, transform and shadow only, and none of it under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   .note-preview { transition: transform .16s var(--ease), box-shadow .16s var(--ease); }
   .note-preview:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--blue); }
-  .foot-cols a { background: linear-gradient(currentColor, currentColor) 0 calc(50% + 11px) / 0 1px no-repeat; transition: background-size .2s var(--ease), color .15s var(--ease); }
-  .foot-cols a:focus-visible { background-size: 100% 1px; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .note-preview:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--blue); }
   .note-preview:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--blue); }
-  .foot-cols a:hover { background-size: 100% 1px; }
 }
 
 /* WebKit (every iOS browser) applies text-wrap: pretty to the whole paragraph
@@ -907,8 +836,6 @@ body { background: var(--paper); }
 .price-card .price-note { margin-top: 0; }
 .home-close .process { font-size: 15px; line-height: 1.55; color: var(--dim); }
 /* One fold: brand, site-map and newsletter columns are gone, so the footer is just the base bar. */
-.site-footer, .site-footer:is(*) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "base"; gap: 0; padding-top: 0; }
-.site-footer .foot-base { border-top: 0; }
 /* VJ 2026-12-01: services sit at the bottom of the fold, just above the footer; Supported by reads as one tight row from the left. */
 @media (min-width: 1024px) { .index .home-menu { margin-top: auto; padding-top: 24px; } }
 .index .proof-top > .proof-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
@@ -921,15 +848,11 @@ body { background: var(--paper); }
 
 /* ---------- Mobile polish (2026-12-24) ---------- */
 /* Header action: 36px key, 44px target. The pseudo-element carries the extra reach, so overflow has to stay visible. */
-.topbar .cta { position: relative; min-height: 36px; overflow: visible; }
-.topbar .cta::before { content: ""; position: absolute; inset: -5px 0; }
-.topbar .cta-t { padding-inline: 12px; }
 /* Two set lines per offering, never a reflowed paragraph. --dim holds AA at this size; the old 55% opacity did not. */
 .commercial-menu .hint { color: var(--dim); opacity: 1; font-size: 14px; letter-spacing: -.02em; }
 .commercial-menu .hint > span { display: block; }
 .index .founder { color: var(--dim); }
 /* The address wraps as one unit, never after "HQ,". */
-.foot-hq { display: inline-block; }
 
 @media (max-width: 860px) {
   /* The guides ran through the copy at this width; the grid now belongs to the figure alone. */
@@ -947,14 +870,13 @@ body { background: var(--paper); }
      navigation), so main shares the frame's rows via subgrid and leaves one open for it. main stays a real
      box, which display: contents would not: the skip link has to be able to focus it. */
   @supports (grid-template-rows: subgrid) {
-    .index .frame { grid-template-rows: auto auto auto minmax(232px, 1fr) auto auto auto; }
-    .index .pane { grid-row: 2 / 7; grid-column: 1; display: grid; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
+    .index .frame { grid-template-rows: auto auto minmax(232px, 1fr) auto auto auto; }
+    .index .pane { grid-row: 1 / 6; grid-column: 1; display: grid; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
     .index .pane > .display { grid-row: 1; }
     .index .pane > .founder { grid-row: 2; }
     .index .pane > .proof { grid-row: 4; }
     .index .pane > .home-menu { grid-row: 5; }
-    .index .viz { grid-row: 4; grid-column: 1; margin-top: 28px; border-bottom: 1px solid var(--guide-2); }
-    .index .site-footer { grid-row: 7; }
+    .index .viz { grid-row: 3; grid-column: 1; margin-top: 28px; border-bottom: 1px solid var(--guide-2); }
   }
 }
 @media (max-width: 520px) {
@@ -1020,7 +942,6 @@ body { background: var(--paper); }
 @media (min-width: 1024px) { .index .pane { background: linear-gradient(90deg, var(--guide-2) 1px, transparent 1px) 0 0 / 120px 22px repeat-x; } }
 
 /* ---------- Home states (2026-12-24, /polish) ---------- */
-.index .foot-base .label { font-size: var(--text-caption); }
 
 /* ---------- Home menu (2026-12-24, /arrange, /adapt, /colorize) ----------
    Every rule for the row lives here. Rows are identical; "Book a call." in blue is what marks the service. */

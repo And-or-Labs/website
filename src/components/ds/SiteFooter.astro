@@ -1,0 +1,48 @@
+---
+// The site footer, on every page. Also starts both ambient binary fields (header rain, footer slash).
+import { FDM, SITE, SOCIALS } from "../../data/site";
+import { nav, scrollSite } from "../../lib/site-nav";
+---
+<footer class="ds-chrome f-footer ds-footer">
+  <div class="f-container">
+    <div class="ds-foot-top">
+      <div>
+        <p class="ds-foot-line">{SITE.description.split(".")[0]}.</p>
+      </div>
+      <div class="ds-foot-cols">
+        {scrollSite && <div><h4>Services</h4>{FDM.pillars.map(p => <a href="/#services">{p.name}</a>)}</div>}
+        <div><h4>Lab</h4>{scrollSite ? <><a href="/#work">Work</a><a href="/blog/">Writing</a><a href="/#about">About</a></> : nav.map(n => <a href={n.href}>{n.label}</a>)}</div>
+        <div><h4>Elsewhere</h4>{SOCIALS.map(s => <a href={s.href} target={s.id === "email" ? undefined : "_blank"} rel={s.id === "email" ? undefined : "noopener"}>{s.label}</a>)}</div>
+      </div>
+    </div>
+    <div id="ds-field" class="ds-field" aria-hidden="true"></div>
+    <div class="bottom">© {new Date().getFullYear()} And/or Labs Inc. HQ, Calgary, AB.</div>
+  </div>
+</footer>
+<script is:inline>
+  // Sheet.astro pages swap the body without a reload, so this also runs on astro:page-load.
+  (() => {
+    const start = () => {
+      for (const [sel, opts] of [["#ds-rain", { mode: "rain", from: 0.2 }], ["#ds-field", { mode: "symbol", ground: "deep", symbol: "slash" }]]) {
+        const el = document.querySelector(sel);
+        if (!window.Foundation || !el || el.dataset.on) continue;
+        el.dataset.on = "1";
+        window.Foundation.binary(sel, opts);
+      }
+    };
+    start();
+    if (!window.__dsFields) { window.__dsFields = true; document.addEventListener("astro:page-load", start); }
+  })();
+</script>
+
+<style is:global>
+  .ds-footer { padding-top: var(--space-15); }
+  .ds-foot-top { display: flex; justify-content: space-between; gap: var(--space-12); flex-wrap: wrap; }
+  .ds-foot-line { font-family: var(--font-serif); font-size: 22px; line-height: 1.3; margin: 0; max-width: 24ch; }
+  .ds-foot-cols { display: grid; grid-template-columns: repeat(3, auto); gap: var(--space-15); }
+  .ds-foot-cols a { min-height: 32px; display: flex; align-items: center; }
+  .ds-field { height: 120px; margin-top: var(--space-8); border-radius: var(--radius-xl); cursor: crosshair; }
+  @media (max-width: 860px) {
+    .ds-foot-cols { grid-template-columns: repeat(2, auto); gap: var(--space-8); }
+  }
+</style>

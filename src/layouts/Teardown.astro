@@ -5,9 +5,12 @@
 import "../styles/ds/tokens.css";
 import "../styles/ds/bundle.css";
 import "../styles/consent.css";
-import CopyDiffer from "../components/CopyDiffer.astro";
-import { book, SITE } from "../data/site";
 import { RoutingCat } from "routingcat/astro/components";
+
+import CopyDiffer from "../components/CopyDiffer.astro";
+import SiteFooter from "../components/ds/SiteFooter.astro";
+import SiteHeader from "../components/ds/SiteHeader.astro";
+import { SITE } from "../data/site";
 
 interface Props {
   title: string;
@@ -50,27 +53,12 @@ const ogImage = new URL("/og-image.jpg", Astro.site);
 </head>
 <body class="td">
   <a class="td-skip" href="#main">Skip to content</a>
-  <header class="f-header td-header">
-    <a class="td-brand" href="/" aria-label={`${SITE.name}, home`}>
-      <svg viewBox="0 0 217 140" aria-hidden="true"><circle cx="70" cy="70" r="70" fill="#1B4DFF" /><circle cx="147" cy="70" r="70" fill="#FF4FA3" /><path fill="#B0145F" d="M108.5,11.3A70,70 0 0,1 108.5,128.7A70,70 0 0,1 108.5,11.3Z" /></svg>
-      <span>And/or Labs</span>
-    </a>
-    <nav aria-label="Site" class="f-nav"><a href="/teardowns/" aria-current={Astro.url.pathname === "/teardowns/" ? "page" : undefined}>Teardowns</a></nav>
-    <a class="f-btn f-btn-sm" href={book("teardowns-header")} target="_blank" rel="noopener">Book a call</a>
-  </header>
+  <SiteHeader placement="teardowns" />
   <main id="main" tabindex="-1">
     <slot />
   </main>
-  <footer class="f-footer td-footer">
-    <div class="f-container">
-      <p class="td-foot-line">Growth engineering for adtech.</p>
-      <!-- The one ambient field on the page: binary rain that resolves into the And/or slash. Decorative only; still under reduced motion (handled by Foundation.binary). -->
-      <div id="td-field" class="td-field" aria-hidden="true"></div>
-      <div class="bottom">© {new Date().getFullYear()} And/or Labs Inc. HQ, Calgary, AB.</div>
-    </div>
-  </footer>
+  <SiteFooter />
   <p class="td-colophon">Printed from {canonical.href}. Paper keeps longer than the numbers on it; check the date before you quote them.</p>
-  <script is:inline>window.Foundation && window.Foundation.binary("#td-field", { mode: "symbol", ground: "deep", symbol: "slash" });</script>
   {import.meta.env.DEV && <CopyDiffer />}
   <script>
     import "../scripts/consent";
@@ -86,27 +74,14 @@ const ogImage = new URL("/og-image.jpg", Astro.site);
   .td > main { flex: 1; }
   .td :is(.f-h1, .f-h2, .f-h3) { text-wrap: balance; overflow-wrap: break-word; }
   .td :is(.f-body, .f-lead) { text-wrap: pretty; }
-  .td-header .f-btn { min-height: 44px; box-sizing: border-box; }
   .td-skip { position: absolute; left: -9999px; }
   .td-skip:focus { left: var(--space-4); top: var(--space-4); z-index: 10; background: var(--paper-raised); padding: var(--space-2) var(--space-3); outline: 2px solid var(--focus); }
-  .td-header { margin: 0 auto; width: 100%; box-sizing: border-box; }
-  .td-brand { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 20px; color: var(--ink); text-decoration: none; min-height: 44px; }
-  .td-brand svg { width: 30px; height: auto; }
-  .f-nav a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
-  .f-nav a[aria-current="page"] { background: var(--blue-tint); color: var(--blue-deep); }
   .td :is(a, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-  .td-foot-line { font-family: var(--font-serif); font-size: 20px; margin: 0; max-width: 40ch; }
   main:focus { outline: none; }
   @media (max-width: 700px) { .td :is(.f-body, .f-lead) { text-wrap-style: auto; } }
-  @media (max-width: 480px) {
-    .td-header { gap: var(--space-3); padding-inline: var(--space-4); }
-    .td-brand { font-size: 18px; gap: 8px; }
-    .td-brand svg { width: 26px; }
-  }
-  .td-field { height: 120px; margin-top: var(--space-8); border-radius: var(--radius-xl); }
   .td-colophon { display: none; }
   @media print {
-    .td-header .f-nav, .td-header .f-btn, .td-footer, .td-skip { display: none; }
+    .ds-nav, .ds-top .f-btn, .ds-rain, .ds-footer, .td-skip { display: none; }
     .td-colophon { display: block; font-size: 11px; color: var(--text-secondary); border-top: 1px solid var(--rule); padding-top: var(--space-3); margin: var(--space-8) 0 0; }
   }
 </style>
