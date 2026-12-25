@@ -77,7 +77,7 @@ const notFound = title === "404";
       <div class="after"><slot name="after" /></div>
       <footer class="site-footer">
         <div class="foot-base">
-          <span class="label">© {new Date().getFullYear()} And/or Labs Inc. HQ, Calgary, AB.</span>
+          <span class="label">© {new Date().getFullYear()} And/or Labs Inc. <span class="foot-hq">HQ, Calgary, AB.</span></span>
           <nav class="elsewhere" aria-label="Elsewhere">
             {SOCIALS.map(s => (
               <a href={s.href} {...(s.id === "email" ? {} : { target: "_blank", rel: "noopener" })} aria-label={s.label}><Icon name={s.id} /></a>

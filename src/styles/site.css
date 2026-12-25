@@ -925,9 +925,11 @@ body { background: var(--paper); }
 .topbar .cta::before { content: ""; position: absolute; inset: -5px 0; }
 .topbar .cta-t { padding-inline: 12px; }
 /* Two set lines per offering, never a reflowed paragraph. --dim holds AA at this size; the old 55% opacity did not. */
-.commercial-menu .hint { color: var(--dim); opacity: 1; }
+.commercial-menu .hint { color: var(--dim); opacity: 1; font-size: 14px; letter-spacing: -.02em; }
 .commercial-menu .hint > span { display: block; }
 .index .founder { color: var(--dim); }
+/* The address wraps as one unit, never after "HQ,". */
+.foot-hq { display: inline-block; }
 
 @media (max-width: 860px) {
   /* The guides ran through the copy at this width; the grid now belongs to the figure alone. */
@@ -939,7 +941,7 @@ body { background: var(--paper); }
   .index .proof.proof-top { margin-top: 0; padding-top: 24px; }
   .commercial-menu a { grid-template-columns: 3ch minmax(0, 1fr) 2ch; column-gap: 12px; padding: 14px 0; }
   .commercial-menu .t { font-size: 17px; }
-  .commercial-menu .hint { grid-column: 2 / -1; font-size: 14px; line-height: 1.5; letter-spacing: -.02em; }
+  .commercial-menu .hint { grid-column: 2 / -1; line-height: 1.5; }
 
   /* The computer sits after the pitch, not after everything. It lives outside <main> (it persists across
      navigation), so main shares the frame's rows via subgrid and leaves one open for it. main stays a real
