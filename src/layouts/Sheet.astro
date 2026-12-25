@@ -62,7 +62,7 @@ const notFound = title === "404";
           <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" /><path d="M20.75 8 L11.25 24" stroke="#fff" stroke-width="3.25" stroke-linecap="round" /></svg>
           <span class="brand-name">And/or Labs</span>
         </a>
-        <Cta href={book("top-bar")} label="Book a call" meta="30 min" external />
+        <Cta href={book("top-bar")} label="Book a call" external />
       </header>
       <main id="main" class="pane" tabindex="-1" data-fig={fig} style={tone(color)}>
         <div class="ruler" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span>{notFound ? 404 : i * 120}</span>)}</div>

@@ -530,7 +530,6 @@ body { background: var(--paper); }
   transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .15s var(--ease);
 }
 .cta-t { display: inline-flex; align-items: center; padding: 0 14px; }
-.cta-m { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border-left: 1px solid #ffffff4d; background: #0b153326; color: #ffffffd9; font-size: 12px; font-variant-numeric: tabular-nums; }
 .cta .arr { display: inline-block; transition: transform .2s var(--ease); }
 .cta:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
 .cta:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
@@ -592,7 +591,6 @@ body { background: var(--paper); }
   .site-footer { padding: 16px var(--pad) max(16px, env(safe-area-inset-bottom)); gap: 8px; }
   .site-footer .elsewhere { margin: 0 0 0 -12px; }
 }
-@media (max-width: 380px) { .cta-m { display: none; } }
 @media (min-width: 861px) { .document:not(.reading) .pane > .itemnav { margin-left: -10px; } }
 @media (max-width: 1180px) { .index .proof > div { grid-template-columns: 1fr; gap: 8px; } }
 
@@ -920,3 +918,55 @@ body { background: var(--paper); }
 @media (min-width: 1024px) and (min-height: 1000px) { .index .pane > .display { margin-top: auto; } }
 /* Touch: no sticky hover tint on a service row after a tap (the booking link opens in a new tab, so the tapped row stayed lit on return). */
 @media (hover: none) { .menu a:hover:not(:focus-visible) { background: none; } }
+
+/* ---------- Mobile polish (2026-12-24) ---------- */
+/* Header action: 36px key, 44px target. The pseudo-element carries the extra reach, so overflow has to stay visible. */
+.topbar .cta { position: relative; min-height: 36px; overflow: visible; }
+.topbar .cta::before { content: ""; position: absolute; inset: -5px 0; }
+.topbar .cta-t { padding-inline: 12px; }
+/* Two set lines per offering, never a reflowed paragraph. --dim holds AA at this size; the old 55% opacity did not. */
+.commercial-menu .hint { color: var(--dim); opacity: 1; }
+.commercial-menu .hint > span { display: block; }
+.index .founder { color: var(--dim); }
+
+@media (max-width: 860px) {
+  /* The guides ran through the copy at this width; the grid now belongs to the figure alone. */
+  .index .pane { background: none; padding-block: 32px; }
+  .index .display { margin-top: 0; font-size: 32px; }
+  .index .proof > div.proof-inline { padding-inline: 0; }
+  .index .founder { margin-top: 16px; font-size: 15px; line-height: 1.6; }
+  .index .home-menu { margin-top: 0; padding-top: 24px; }
+  .index .proof.proof-top { margin-top: 0; padding-top: 24px; }
+  .commercial-menu a { grid-template-columns: 3ch minmax(0, 1fr) 2ch; column-gap: 12px; padding: 14px 0; }
+  .commercial-menu .t { font-size: 17px; }
+  .commercial-menu .hint { grid-column: 2 / -1; font-size: 14px; line-height: 1.5; letter-spacing: -.02em; }
+
+  /* The computer sits after the pitch, not after everything. It lives outside <main> (it persists across
+     navigation), so main shares the frame's rows via subgrid and leaves one open for it. main stays a real
+     box, which display: contents would not: the skip link has to be able to focus it. */
+  @supports (grid-template-rows: subgrid) {
+    .index .frame { grid-template-rows: auto auto auto minmax(232px, 1fr) auto auto auto; }
+    .index .pane { grid-row: 2 / 7; grid-column: 1; display: grid; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
+    .index .pane > .display { grid-row: 1; }
+    .index .pane > .founder { grid-row: 2; }
+    .index .pane > .proof { grid-row: 4; }
+    .index .pane > .home-menu { grid-row: 5; }
+    .index .viz { grid-row: 4; grid-column: 1; margin-top: 28px; border-bottom: 1px solid var(--guide-2); }
+    .index .site-footer { grid-row: 7; }
+  }
+}
+@media (max-width: 520px) {
+  /* The longest headline line is 22 characters of monospace, so the size comes from the width: three lines on every phone. */
+  .index .display { font-size: clamp(20px, calc((100vw - 44px) / 12.6), 34px); line-height: 1.22; }
+  /* Label plus five logos make six cells: a full 3 x 2 grid instead of one 21px-high strip. */
+  .index .proof.proof-top > div.proof-inline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; padding: 0; }
+  .index .proof-top dd, .index .proof-top .grants { display: contents; }
+  .index .proof-top .grants li { min-height: 36px; place-items: center start; }
+  .index .proof-top .grants img { height: var(--h); max-width: 100%; object-fit: contain; object-position: left center; }
+}
+/* Smallest phones: the row number gives its gutter to the copy so each line stays on one line. */
+@media (max-width: 350px) {
+  .commercial-menu a { grid-template-columns: 0 minmax(0, 1fr) 2ch; column-gap: 0; }
+  .commercial-menu .br { visibility: hidden; }
+  .index .proof-top dt { font-size: 11px; letter-spacing: 0; white-space: nowrap; }
+}

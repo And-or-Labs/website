@@ -1,0 +1,4 @@
+# The figures are self-contained iframes with inline scripts only. The edge injects the tag manager into
+# every HTML response, which put a second cookie banner over the computer and counted each iframe as a page.
+/fig/*
+  Content-Security-Policy: script-src 'unsafe-inline'

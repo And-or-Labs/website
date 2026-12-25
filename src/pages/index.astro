@@ -1,5 +1,5 @@
 ---
-import { book, FDM, GRANTS, HOME } from "../data/site";
+import { GRANTS, HOME, OFFERINGS } from "../data/site";
 import Sheet from "../layouts/Sheet.astro";
 
 const [before, after] = HOME.title.split(HOME.emphasis);
@@ -18,13 +18,13 @@ const [before, after] = HOME.title.split(HOME.emphasis);
     </div>
   </dl>
 
-  <nav class="home-menu" aria-label="Consulting pillars">
+  <nav class="home-menu" aria-label="Products and services">
     <ol class="menu commercial-menu">
-      {FDM.pillars.map((p, i) => (
-        <li><a href={book(`service-${p.id}`)} target="_blank" rel="noopener" data-n={i + 1}>
+      {OFFERINGS.map((o, i) => (
+        <li><a href={o.href} target="_blank" rel="noopener" data-n={i + 1}>
           <span class="br" aria-hidden="true">[{i + 1}]</span>
-          <span class="t">{p.name}</span><span class="hint">{p.work}</span>
-          <span class="go" aria-hidden="true">→</span>
+          <span class="t">{o.name}</span><span class="hint">{o.lines.map(l => <span>{l} </span>)}</span>
+          <span class="go" aria-hidden="true">↗</span>
         </a></li>
       ))}
     </ol>
