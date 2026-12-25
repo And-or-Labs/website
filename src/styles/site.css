@@ -1044,9 +1044,9 @@ body { background: var(--paper); }
   .index .commercial-menu li a:hover .go { transform: none; }
 }
 
-/* ---------- Menu cards and the figure's caption (2026-12-24) ----------
+/* ---------- Menu cards (2026-12-24) ----------
    The desk computer is the only retro object on the page. Everything else is its paper: cards on a hard ledge, a
-   pressed-in tray for each drawing (same projection and palette as the computer, one blue part each), a plain caption.
+   pressed-in tray for each drawing (same projection and palette as the computer, one blue part each).
    The machine shows itself on contact: a selected card inverts its name and the computer types it. */
 .index .commercial-menu { display: grid; gap: var(--space-sm); border-top: 0; }
 .index .commercial-menu li a { --groove: #d8d2c4; display: grid; min-height: 0;
@@ -1061,7 +1061,7 @@ body { background: var(--paper); }
 .index .commercial-menu .t { grid-area: name; justify-self: start; margin-left: -5px; padding: 0 5px; }
 .index .commercial-menu .hint { grid-area: hint; font-size: .9375rem; line-height: 1.4; }
 .index .commercial-menu .tags { grid-area: tags; display: flex; flex-wrap: wrap; gap: 0 var(--space-sm); margin-top: 6px; font-size: var(--text-caption); line-height: 1.4; color: var(--dim); }
-.index .commercial-menu .kind { grid-area: kind; padding: 2px 8px; border: 1px solid var(--groove); border-radius: 99px; font-size: .75rem; line-height: 1.4; color: var(--dim); }
+.index .commercial-menu .kind { grid-area: kind; justify-self: end; padding: 2px 8px; border: 1px solid var(--groove); border-radius: 99px; font-size: .75rem; line-height: 1.4; color: var(--dim); }
 .index .commercial-menu .go { grid-area: go; }
 .index .commercial-menu li a:is(:focus-visible, :active) .t { background: var(--blue); color: #fff; }
 @media (hover: hover) and (pointer: fine) {
@@ -1072,14 +1072,6 @@ body { background: var(--paper); }
 .index .commercial-menu li a:focus-visible { outline-offset: 4px; border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { .index .commercial-menu li a { transition: none; } .index .commercial-menu li a:is(:hover, :active) { transform: none; } }
 
-/* The grid stops where the caption starts, so no line runs through the text. */
-.index .viz { display: flex; flex-direction: column; min-height: 0; }
-.index .viz .pc { position: relative; inset: auto; flex: 1 1 0; }
-.index .viz .founder { position: relative; margin: 0; max-width: none; padding: var(--space-md) var(--space-lg); background: var(--paper); border-top: 1px solid var(--guide-2); font-size: .875rem; }
-@media (max-width: 860px) {
-  .index .viz .pc { flex: 0 0 200px; }
-  .index .viz .founder { padding: var(--space-md) 20px; }
-}
 @media (max-width: 520px) {
   /* The label moves under the name, beside the tray; the copy keeps the card's full width. */
   .index .commercial-menu li a { grid-template: "well name go" auto "well kind go" auto "hint hint hint" auto "tags tags tags" auto / 88px minmax(0, 1fr) auto; column-gap: var(--space-md); padding: var(--space-sm) var(--space-sm) var(--space-md); }
@@ -1090,11 +1082,10 @@ body { background: var(--paper); }
   .index .commercial-menu .hint { margin-top: var(--space-sm); font-size: clamp(.75rem, calc((100vw - 70px) / 20.8), .9375rem); line-height: 1.5; }
   .index .commercial-menu .tags { margin-top: 10px; }
 }
-/* Tall desktops: the cards take the room the founder line gave back. */
+/* Tall desktops: bigger drawings and copy. */
 @media (min-width: 861px) and (min-height: 861px) {
-  .index .commercial-menu { gap: var(--space-md); }
   .index .commercial-menu li a { grid-template-columns: 136px minmax(0, 1fr) auto auto; column-gap: var(--space-md); padding: var(--space-sm) 20px var(--space-sm) var(--space-sm); }
-  .index .commercial-menu .well { height: 112px; margin-right: var(--space-xs); } .index .commercial-menu .well img { width: 116px; height: 93px; }
+  .index .commercial-menu .well { height: 98px; margin-right: var(--space-xs); } .index .commercial-menu .well img { width: 108px; height: 86px; }
   .index .commercial-menu .hint { margin-top: 2px; font-size: var(--text-body); line-height: 1.45; }
   .index .commercial-menu .tags { margin-top: var(--space-xs); }
 }
@@ -1102,3 +1093,15 @@ body { background: var(--paper); }
   .index .commercial-menu li a { grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 10px; }
   .index .commercial-menu .well { height: 56px; } .index .commercial-menu .well img { width: 50px; height: 40px; }
 }
+/* Short laptops: the same card with less air, and the hashtags beside the copy where there is width for them. */
+@media (min-width: 861px) and (max-height: 860px) {
+  .index .commercial-menu { gap: var(--space-xs); }
+  .index .commercial-menu li a { padding-block: var(--space-xs); }
+  .index .commercial-menu .tags { margin-top: 0; }
+}
+@media (min-width: 1200px) and (max-height: 860px) {
+  .index .commercial-menu li a { grid-template: "well name kind go" auto "well hint tags tags" auto / 104px minmax(0, 1fr) auto 18px; row-gap: 2px; }
+  .index .commercial-menu .well { min-height: 74px; } .index .commercial-menu .well img { width: 84px; height: 67px; }
+  .index .commercial-menu .tags { align-self: end; justify-self: end; flex-wrap: nowrap; white-space: nowrap; }
+}
+@media (min-width: 861px) and (min-height: 861px) and (max-height: 960px) { .index .home-menu { padding-top: var(--space-lg); } }
