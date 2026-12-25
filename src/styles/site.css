@@ -1044,28 +1044,39 @@ body { background: var(--paper); }
   .index .commercial-menu li a:hover .go { transform: none; }
 }
 
-/* ---------- Menu trays and the figure's title block (2026-12-24) ----------
-   Each offering sits in a light box with a pressed-in tray for its drawing. The drawings share the desk computer's
-   projection and palette, one blue part each. The founder line is the drawing's title block. */
-.index .commercial-menu { display: grid; gap: var(--space-xs); border-top: 0; }
-.index .commercial-menu li a { --face: #fbfaf6; --groove: #d8d2c4; grid-template-columns: 88px minmax(0, 1fr) 2ch; grid-template-rows: auto auto; align-content: center; align-items: center; gap: 2px var(--space-md); padding: var(--space-xs); padding-right: var(--space-md); min-height: 0;
-  background: var(--face); border: 1px solid var(--guide-2); border-radius: 6px; box-shadow: none; }
+/* ---------- The desk computer's windows (2026-12-24) ----------
+   The menu and the founder line are windows from the machine on the right: a ruled title bar, a hard ink frame
+   and ledge, and a selection that inverts the name. Drawings share the computer's projection and palette. */
+.index .window { --face: #fbfaf6; --groove: #d8d2c4; background: var(--face); border: 1px solid var(--ink); border-radius: 4px; box-shadow: 3px 3px 0 var(--ink); }
+.window-bar { display: grid; place-items: center; height: 26px; border-bottom: 1px solid var(--ink); border-radius: 3px 3px 0 0; font-size: var(--text-caption); letter-spacing: -.02em; color: var(--ink);
+  background: repeating-linear-gradient(var(--ink) 0 1px, transparent 1px 3px) center / calc(100% - 12px) 13px no-repeat; }
+.window-bar span { padding: 0 var(--space-sm); background: var(--face); }
+
+.index .home-menu.window { padding-top: 0; }
+.index .commercial-menu { border-top: 0; }
+.index .commercial-menu li + li { border-top: 1px solid var(--groove); }
+.index .commercial-menu li a { grid-template-columns: 88px minmax(0, 1fr) 2ch; grid-template-rows: auto auto; align-content: center; align-items: center; gap: 2px var(--space-md); padding: var(--space-xs); padding-right: var(--space-md); min-height: 0; background: none; border: 0; box-shadow: none; }
 .index .commercial-menu .br { display: none; }
 /* Pressed in: a hard shade on the top and left edges, no blur, like the computer's own bezel. */
-.index .commercial-menu .well { grid-column: 1; grid-row: 1 / 3; display: grid; place-items: center; height: 72px; border-radius: 3px; background: #ecebe4; box-shadow: inset 2px 2px 0 var(--groove), inset -1px -1px 0 #fff; }
-.index .commercial-menu .well img { width: 80px; height: 64px; transition: transform .15s var(--ease); }
-.index .commercial-menu .t { grid-column: 2; grid-row: 1; align-self: end; }
+.index .commercial-menu .well { grid-column: 1; grid-row: 1 / 3; display: grid; place-items: center; height: 68px; border-radius: 2px; background: #ecebe4; box-shadow: inset 2px 2px 0 var(--groove), inset -1px -1px 0 #fff; }
+.index .commercial-menu .well img { width: 76px; height: 61px; }
+.index .commercial-menu .t { grid-column: 2; grid-row: 1; align-self: end; justify-self: start; margin-left: -5px; padding: 0 5px; }
 .index .commercial-menu .hint { grid-column: 2; grid-row: 2; align-self: start; font-size: .9375rem; line-height: 1.4; }
 .index .commercial-menu .go { grid-column: 3; grid-row: 1; }
-@media (hover: hover) and (pointer: fine) { .index .commercial-menu li a:hover { background: var(--face); border-color: var(--blue); } .index .commercial-menu a:hover .well img { transform: translateY(-2px); } }
-.index .commercial-menu li a:active { background: var(--sky); }
-.index .viz .founder { position: absolute; left: 32px; bottom: 32px; right: 32px; margin: 0; max-width: none; padding: var(--space-sm) var(--space-md); background: var(--paper); border: 1px solid var(--guide-2); font-size: .875rem; }
-.index .pc iframe { height: calc(100% - 72px); }
+/* Selected, the way the machine would show it. */
+.index .commercial-menu li a:is(:focus-visible, :active) .t { background: var(--blue); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .index .commercial-menu li a:hover .t { background: var(--blue); color: #fff; } }
+.index .commercial-menu li a:focus-visible { outline-offset: -4px; }
+
+.index .viz .about { position: absolute; left: 32px; right: 32px; bottom: 32px; }
+.index .about .founder { margin: 0; max-width: none; padding: var(--space-sm) var(--space-md) 14px; font-size: .875rem; }
+.index .pc iframe { height: calc(100% - 96px); }
 @media (max-width: 860px) {
+  .index .home-menu.window { margin-top: var(--space-lg); }
   .index .viz { display: flex; flex-direction: column; min-height: 0; }
   .index .viz .pc { position: relative; inset: auto; flex: 0 0 200px; }
   .index .pc iframe { height: 100%; }
-  .index .viz .founder { position: static; margin: 0 20px 20px; }
+  .index .viz .about { position: static; margin: 0 20px 24px; }
 }
 @media (max-width: 520px) {
   .index .commercial-menu li a { grid-template-columns: 72px minmax(0, 1fr) 2ch; column-gap: var(--space-sm); padding: 10px; }
@@ -1073,9 +1084,8 @@ body { background: var(--paper); }
   .index .commercial-menu .t { align-self: center; }
   .index .commercial-menu .hint { grid-column: 1 / -1; margin-top: 6px; font-size: clamp(.75rem, calc((100vw - 66px) / 20.8), .9375rem); }
 }
-/* Tall desktops: the trays take the room the founder line gave back. */
+/* Tall desktops: the window takes the room the founder line gave back. */
 @media (min-width: 861px) and (min-height: 861px) {
-  .index .commercial-menu { gap: var(--space-sm); }
   .index .commercial-menu li a { grid-template-columns: 128px minmax(0, 1fr) 2ch; column-gap: var(--space-lg); padding: var(--space-sm); padding-right: var(--space-lg); }
   .index .commercial-menu .well { height: 100px; } .index .commercial-menu .well img { width: 112px; height: 90px; }
   .index .commercial-menu .hint { font-size: var(--text-body); line-height: var(--leading-body); }
@@ -1084,5 +1094,3 @@ body { background: var(--paper); }
   .index .commercial-menu li a { grid-template-columns: 56px minmax(0, 1fr) 2ch; column-gap: var(--space-xs); }
   .index .commercial-menu .well { height: 48px; } .index .commercial-menu .well img { width: 52px; height: 42px; }
 }
-@media (prefers-reduced-motion: reduce) { .index .commercial-menu .well img { transition: none; } .index .commercial-menu a:hover .well img { transform: none; } }
-.index .commercial-menu li a:focus-visible { outline-offset: 2px; border-radius: 6px; }

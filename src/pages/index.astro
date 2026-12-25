@@ -10,7 +10,10 @@ const BOOK = "Book a call.";
 ---
 <Sheet fig="ripple" variant="index">
   <h1 class="display">{before}<em>{HOME.emphasis}</em><span class="rest">{after}</span></h1>
-  <p slot="figure" class="founder">Founded by Vishveshwar Jatain, former marketing head of AdPushup and Blockthrough (both acquired).</p>
+  <section slot="figure" class="window about" aria-label="About And/or Labs">
+    <div class="window-bar" aria-hidden="true"><span>About And/or Labs</span></div>
+    <p class="founder">Founded by Vishveshwar Jatain, former marketing head of AdPushup and Blockthrough (both acquired).</p>
+  </section>
   <dl class="proof proof-top" aria-label="Supported by">
     <div class="proof-inline">
       <dt class="label">Supported by</dt>
@@ -22,7 +25,8 @@ const BOOK = "Book a call.";
     </div>
   </dl>
 
-  <nav class="home-menu" aria-label="Products and services">
+  <nav class="home-menu window" aria-label="Products and services">
+    <div class="window-bar" aria-hidden="true"><span>Products and services</span></div>
     <ol class="menu commercial-menu">
       {OFFERINGS.map((o, i) => (
         <li><a href={o.href} target="_blank" rel="noopener" data-n={i + 1}>
