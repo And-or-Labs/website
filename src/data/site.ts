@@ -44,9 +44,9 @@ export const MENU: { n: number; href: string; label: string; hint: string; fig: 
 // The home menu (VJ, 2026-12-24): two products and one service, all leaving the site.
 // `lines` render one per row, so each has to fit a 390px phone (about 36 characters).
 export const OFFERINGS = [
-  { id: "mediacontext", name: "MediaContext", href: "https://mediacontext.dev", lines: ["Publisher intelligence for adtech.", "Who to call next, and the evidence."] },
-  { id: "local-bench", name: "The Local Bench", href: "https://thelocalbench.com", lines: ["Leaderboards for local AI.", "Open models and what runs them."] },
-  { id: "growth-sprints", name: "Growth sprints", href: book("home-growth-sprints"), lines: ["Positioning, content, GTM systems.", "Built with your team. Book a call."] },
+  { id: "mediacontext", name: "MediaContext", href: "https://mediacontext.dev", kind: "Product", tags: ["adtech", "publishers"], lines: ["Publisher intelligence for adtech.", "Who to call next, and the evidence."] },
+  { id: "local-bench", name: "The Local Bench", href: "https://thelocalbench.com", kind: "Product", tags: ["local-ai", "open-models"], lines: ["Leaderboards for local AI.", "Open models and what runs them."] },
+  { id: "growth-sprints", name: "Growth sprints", href: book("home-growth-sprints"), kind: "Service", tags: ["adtech", "startups"], lines: ["Positioning, content, GTM systems.", "Built with your team. Book a call."] },
 ];
 
 // Startup programs and grants on the home "Supported by" row (2026-11-18). Logos from each brand's

@@ -29,7 +29,8 @@ const BOOK = "Book a call.";
           <span class="well" aria-hidden="true"><img src={`/fig/menu/${o.id}.svg`} alt="" width="80" height="64" /></span>
           <span class="br" aria-hidden="true">[{i + 1}]</span>
           <span class="t">{o.name}</span><span class="hint">{o.lines.map(l => <span>{l.replace(BOOK, "")}{l.endsWith(BOOK) && <b class="act">{BOOK}</b>} </span>)}</span>
-          <span class="go" aria-hidden="true">↗</span><span class="new-tab">(opens in a new tab)</span>
+          <span class="tags">{o.tags.map(t => <span>#{t} </span>)}</span>
+          <span class="kind">{o.kind} </span><span class="go" aria-hidden="true">↗</span><span class="new-tab">(opens in a new tab)</span>
         </a></li>
       ))}
     </ol>

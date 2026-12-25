@@ -1045,25 +1045,32 @@ body { background: var(--paper); }
 }
 
 /* ---------- Menu cards and the figure's caption (2026-12-24) ----------
-   The desk computer is the only retro object on the page. Everything else is its paper: light cards, a pressed-in
-   tray for each drawing (same projection and palette as the computer, one blue part each), a plain caption.
+   The desk computer is the only retro object on the page. Everything else is its paper: cards on a hard ledge, a
+   pressed-in tray for each drawing (same projection and palette as the computer, one blue part each), a plain caption.
    The machine shows itself on contact: a selected card inverts its name and the computer types it. */
-.index .commercial-menu { display: grid; gap: var(--space-xs); border-top: 0; }
-.index .commercial-menu li a { --groove: #d8d2c4; grid-template-columns: 88px minmax(0, 1fr) 2ch; grid-template-rows: auto auto; align-content: center; align-items: center; gap: 2px var(--space-md); padding: var(--space-xs); padding-right: var(--space-md); min-height: 0;
-  background: #fbfaf6; border: 1px solid var(--guide-2); border-radius: 6px; box-shadow: none; transition: border-color .15s var(--ease); }
+.index .commercial-menu { display: grid; gap: var(--space-sm); border-top: 0; }
+.index .commercial-menu li a { --groove: #d8d2c4; display: grid; min-height: 0;
+  grid-template: "well name kind go" auto "well hint hint hint" auto "well tags tags tags" auto / 104px minmax(0, 1fr) auto auto;
+  align-content: center; align-items: center; gap: 0 var(--space-md); padding: 10px var(--space-md) 10px 10px;
+  background: #fbfaf6; border: 1px solid var(--groove); border-radius: 8px; box-shadow: 0 3px 0 var(--groove);
+  transition: transform .15s var(--ease), box-shadow .15s var(--ease), border-color .15s var(--ease); }
 .index .commercial-menu .br { display: none; }
 /* Pressed in: a hard shade on the top and left edges, no blur, like the computer's own bezel. */
-.index .commercial-menu .well { grid-column: 1; grid-row: 1 / 3; display: grid; place-items: center; height: 72px; border-radius: 3px; background: #ecebe4; box-shadow: inset 2px 2px 0 var(--groove), inset -1px -1px 0 #fff; }
-.index .commercial-menu .well img { width: 80px; height: 64px; }
-.index .commercial-menu .t { grid-column: 2; grid-row: 1; align-self: end; justify-self: start; margin-left: -5px; padding: 0 5px; }
-.index .commercial-menu .hint { grid-column: 2; grid-row: 2; align-self: start; font-size: .9375rem; line-height: 1.4; }
-.index .commercial-menu .go { grid-column: 3; grid-row: 1; }
+.index .commercial-menu .well { grid-area: well; align-self: stretch; display: grid; place-items: center; border-radius: 4px; background: #ecebe4; box-shadow: inset 2px 2px 0 var(--groove), inset -1px -1px 0 #fff; }
+.index .commercial-menu .well img { width: 90px; height: 72px; }
+.index .commercial-menu .t { grid-area: name; justify-self: start; margin-left: -5px; padding: 0 5px; }
+.index .commercial-menu .hint { grid-area: hint; font-size: .9375rem; line-height: 1.4; }
+.index .commercial-menu .tags { grid-area: tags; display: flex; flex-wrap: wrap; gap: 0 var(--space-sm); margin-top: 6px; font-size: var(--text-caption); line-height: 1.4; color: var(--dim); }
+.index .commercial-menu .kind { grid-area: kind; padding: 2px 8px; border: 1px solid var(--groove); border-radius: 99px; font-size: .75rem; line-height: 1.4; color: var(--dim); }
+.index .commercial-menu .go { grid-area: go; }
 .index .commercial-menu li a:is(:focus-visible, :active) .t { background: var(--blue); color: #fff; }
 @media (hover: hover) and (pointer: fine) {
-  .index .commercial-menu li a:hover { border-color: var(--blue); }
+  .index .commercial-menu li a:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: 0 5px 0 var(--blue); }
   .index .commercial-menu li a:hover .t { background: var(--blue); color: #fff; }
 }
-.index .commercial-menu li a:focus-visible { outline-offset: 2px; border-radius: 6px; }
+.index .commercial-menu li a:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--blue); border-color: var(--blue); }
+.index .commercial-menu li a:focus-visible { outline-offset: 4px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { .index .commercial-menu li a { transition: none; } .index .commercial-menu li a:is(:hover, :active) { transform: none; } }
 
 /* The grid stops where the caption starts, so no line runs through the text. */
 .index .viz { display: flex; flex-direction: column; min-height: 0; }
@@ -1074,19 +1081,24 @@ body { background: var(--paper); }
   .index .viz .founder { padding: var(--space-md) 20px; }
 }
 @media (max-width: 520px) {
-  .index .commercial-menu li a { grid-template-columns: 72px minmax(0, 1fr) 2ch; column-gap: var(--space-sm); padding: 10px; }
-  .index .commercial-menu .well { grid-row: 1; height: 56px; } .index .commercial-menu .well img { width: 64px; height: 51px; }
-  .index .commercial-menu .t { align-self: center; }
-  .index .commercial-menu .hint { grid-column: 1 / -1; margin-top: 6px; font-size: clamp(.75rem, calc((100vw - 66px) / 20.8), .9375rem); }
+  /* The label moves under the name, beside the tray; the copy keeps the card's full width. */
+  .index .commercial-menu li a { grid-template: "well name go" auto "well kind go" auto "hint hint hint" auto "tags tags tags" auto / 88px minmax(0, 1fr) auto; column-gap: var(--space-md); padding: var(--space-sm) var(--space-sm) var(--space-md); }
+  .index .commercial-menu .well { height: 72px; } .index .commercial-menu .well img { width: 78px; height: 62px; }
+  .index .commercial-menu .t { align-self: end; }
+  .index .commercial-menu .kind { align-self: start; justify-self: start; margin-top: 4px; }
+  .index .commercial-menu .go { align-self: start; padding-top: 2px; }
+  .index .commercial-menu .hint { margin-top: var(--space-sm); font-size: clamp(.75rem, calc((100vw - 70px) / 20.8), .9375rem); line-height: 1.5; }
+  .index .commercial-menu .tags { margin-top: 10px; }
 }
 /* Tall desktops: the cards take the room the founder line gave back. */
 @media (min-width: 861px) and (min-height: 861px) {
-  .index .commercial-menu { gap: var(--space-sm); }
-  .index .commercial-menu li a { grid-template-columns: 128px minmax(0, 1fr) 2ch; column-gap: var(--space-lg); padding: var(--space-sm); padding-right: var(--space-lg); }
-  .index .commercial-menu .well { height: 100px; } .index .commercial-menu .well img { width: 112px; height: 90px; }
-  .index .commercial-menu .hint { font-size: var(--text-body); line-height: var(--leading-body); }
+  .index .commercial-menu { gap: var(--space-md); }
+  .index .commercial-menu li a { grid-template-columns: 136px minmax(0, 1fr) auto auto; column-gap: var(--space-md); padding: var(--space-sm) 20px var(--space-sm) var(--space-sm); }
+  .index .commercial-menu .well { height: 112px; margin-right: var(--space-xs); } .index .commercial-menu .well img { width: 116px; height: 93px; }
+  .index .commercial-menu .hint { margin-top: 2px; font-size: var(--text-body); line-height: 1.45; }
+  .index .commercial-menu .tags { margin-top: var(--space-xs); }
 }
 @media (max-width: 350px) {
-  .index .commercial-menu li a { grid-template-columns: 56px minmax(0, 1fr) 2ch; column-gap: var(--space-xs); }
-  .index .commercial-menu .well { height: 48px; } .index .commercial-menu .well img { width: 52px; height: 42px; }
+  .index .commercial-menu li a { grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 10px; }
+  .index .commercial-menu .well { height: 56px; } .index .commercial-menu .well img { width: 50px; height: 40px; }
 }
