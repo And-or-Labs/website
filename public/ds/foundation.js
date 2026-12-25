@@ -430,7 +430,8 @@
 
 
   /* ---------- Binary: the brand's one ambient motion (see Motion policy) ----------
-     Foundation.binary(el, {mode:'rain'|'symbol'|'still', ground:'paper'|'deep', symbol:'slash'|'venn'|'amp', from:0..1})
+     Foundation.binary(el, {mode:'rain'|'symbol'|'still', ground:'paper'|'deep', symbol:'slash'|'venn'|'amp', from:0..1, rain:true})
+     `rain` lets drops fall through a symbol field too (site footer; added here, not yet in the design system artifact).
      Faint, slow, structured. Pauses off-screen and in hidden tabs; draws one still frame under reduced motion. */
   function binary(el, o) {
     if (typeof el === 'string') el = document.querySelector(el);
@@ -473,7 +474,7 @@
       var s = ms / 1000, dt = Math.min(0.05, s - last || 0); last = s;
       x.clearRect(0, 0, W, H); x.font = '10px ui-monospace,Menlo,monospace';
       var lit = {};
-      if (mode === 'rain') {
+      if (mode === 'rain' || o.rain) {
         if (!reduce && s > next) { drops.push({ k: Math.floor(cols * from + Math.random() * cols * (1 - from)), y: -2, v: 0.7 + Math.random() * 0.5, len: 3 + Math.floor(Math.random() * 3) }); next = s + 1.2 + Math.random() * 2.5; }
         for (var i = drops.length - 1; i >= 0; i--) {
           var d = drops[i]; d.y += d.v * dt * 2.2; var hy = Math.floor(d.y);
