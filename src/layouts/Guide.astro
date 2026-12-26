@@ -1,6 +1,6 @@
 ---
-// Buyer's guide template (/guides/<slug>/). Fixed order, so every guide reads the same way: who paid for what,
-// the short answer, the picks side by side, then the MDX body (one ReviewBox per pick, the data, the method).
+// Buyer's guide template (/guides/<slug>/). Fixed order, so every guide reads the same way: the short answer,
+// the picks side by side, then the MDX body (one ReviewBox per pick, the data, the method), then sources and the disclosure footnote.
 // Everything structured comes from frontmatter; the body is argument and evidence.
 import type { CollectionEntry } from "astro:content";
 
@@ -61,6 +61,10 @@ const jsonLd = {
   <Fragment slot="head">
     <meta name="author" content={FOUNDER.name} />
     <meta property="og:image:alt" content={d.heroAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="article:modified_time" content={updated.toISOString()} />
+    <meta name="twitter:site" content="@eclecticV" />
   </Fragment>
   <article>
     <header class="g-head g-col">
@@ -80,10 +84,6 @@ const jsonLd = {
     <figure class="g-hero"><img src={d.heroImage} alt={d.heroAlt} width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" /></figure>
 
     <div class="g-col">
-      <aside class="f-callout note g-disc" aria-label="Disclosure">
-        <div class="t">Disclosure</div>
-        <p>{d.disclosure} <a class="f-inline-link" href="#how-we-tested">How we tested</a>.</p>
-      </aside>
       <section class="g-tldr" aria-labelledby="tldr">
         <h2 class="f-h2 g-h2" id="tldr">The short answer</h2>
         <p class="g-answer">{d.answer}</p>
@@ -116,7 +116,10 @@ const jsonLd = {
           <ul class="g-src">{d.sources.map(s => <li><a class="f-inline-link" href={s.url} target="_blank" rel="noopener nofollow">{s.title}</a>{s.note && <span> {s.note}</span>}</li>)}</ul>
         </section>
       ) : null}
-      <p class="f-small g-process">{d.process}</p>
+      <div class="g-notes">
+        <p>{d.process}</p>
+        <p id="disclosure">Disclosure: {d.disclosure}</p>
+      </div>
 
       <div class="g-end"><FounderCard compact /><SubscribeBox source="blog-post" /></div>
     </div>
@@ -140,8 +143,6 @@ const jsonLd = {
   .g-copy { margin-left: auto; min-height: 44px; background: none; border: 0; padding: 0; cursor: pointer; }
   .g-hero { max-width: 1000px; margin: var(--space-10) auto 0; padding-inline: var(--space-6); }
   .g-hero img { width: 100%; height: auto; display: block; border-radius: var(--radius-xl); border: 1px solid var(--rule); }
-  .g-disc { margin-top: var(--space-10); }
-  .g-disc p { margin: 0; }
   .g-tldr { margin-top: var(--space-12); }
   .g-h2 { font-size: 32px; margin-bottom: var(--space-4); }
   .g-answer { font-size: 20px; line-height: 1.5; margin: 0; text-wrap: pretty; }
@@ -155,7 +156,9 @@ const jsonLd = {
   .g-block { margin-top: var(--space-15); }
   .g-src { margin: 0; padding-left: 1.2em; font-size: 15px; line-height: 1.5; }
   .g-src li { margin: .45em 0; }
-  .g-process { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--rule); }
+  .g-notes { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+  .g-notes p { margin: 0; }
+  .g-notes p + p { margin-top: var(--space-2); }
   .g-end { display: grid; gap: var(--space-6); margin: var(--space-12) 0 var(--space-30); }
   .g-end > :global(*) { min-width: 0; }
   @media (max-width: 700px) {

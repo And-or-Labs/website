@@ -4,12 +4,13 @@ seoTitle: Best adblock recovery solutions for publishers (2026)
 description: We tested Ad-Shield, Blockthrough and Admiral against 8 ad blockers over 1,043 page loads. Who detects what, what each costs, and who runs them.
 standfirst: Three vendors, eight blockers, 1,043 scored page loads. Each one is good at something, and none of them beats uBlock Origin.
 pubDate: 2026-12-25
+updatedDate: 2026-12-26
 noindex: true
 heroImage: /guides/best-adblock-recovery-solutions/hero.svg
 heroAlt: Paper model of a locked blue gate with no fence on either side, and three different keys lying in front of it.
 shareImage: /guides/best-adblock-recovery-solutions/share.png
 disclosure: Ad-Shield, our first pick, is a paying client of And/or Labs, and the tests on this page were prepared for them. I previously led marketing at Blockthrough, our second pick, and at AdPushup, the company behind AdRecover. Results that go against Ad-Shield are included.
-answer: Ad-Shield is our pick for publishers who want one tag and no message to readers. It had the highest average detection across the eight blockers we tested. Choose Blockthrough if most of your blocked readers use AdBlock or Adblock Plus and you want ads those readers agreed to. Choose Admiral if you want to control what each reader is asked. If you have no budget, start with Google's own message.
+answer: Ad-Shield is our pick for publishers who want one tag and no message to readers. It had the highest average detection across the eight blockers we tested. Choose Blockthrough if most of your blocked readers use AdBlock or Adblock Plus and you want ads those readers agreed to. Choose Admiral if you want to control what each reader is asked.
 compare:
   - { key: method, label: How it works }
   - { key: reach, label: Average detection }
@@ -134,28 +135,6 @@ picks:
         - { name: SFGate, domain: sfgate.com }
         - { name: Rolling Stone, domain: rollingstone.com, also: Ad-Shield }
         - { name: Billboard, domain: billboard.com, also: Ad-Shield }
-  - id: google
-    kind: mention
-    name: Google ad blocking recovery
-    url: https://support.google.com/admanager/answer/10954990?hl=en
-    label: Best place to start
-    verdict: A plain message asking desktop readers to allow ads. It's already inside Ad Manager and AdSense.
-    pros:
-      - Included with Ad Manager and AdSense, so there is no new vendor to approve.
-      - Can measure your ad blocking rate, even on pages where the message is switched off.
-      - Offers a second button, such as Subscribe.
-    cons:
-      - Desktop browsers only.
-      - The reader has to change their own blocker settings. Google ended one-click allowlisting.
-      - In the EEA, UK and Switzerland it needs a certified consent platform and the reader's consent.
-    bestFor: Smaller sites, and anyone who needs a baseline before paying a vendor.
-    skipIf: Most of your traffic is mobile.
-    facts:
-      method: Asks readers to allow ads
-      reach: Not tested
-      reader: A message
-      price: Included in Ad Manager and AdSense
-      seen: Not measured
 faq:
   - question: What is adblock recovery?
     answer: It is any method a publisher uses to earn from readers who block ads. The main ones are asking the reader to allow ads, serving lighter ads the blocker permits, putting ads back on the page, and offering a subscription instead.
@@ -174,7 +153,6 @@ sources:
   - { title: The Acceptable Ads Standard, url: "https://acceptableads.com/standard/" }
   - { title: Admiral pricing, url: "https://www.getadmiral.com/pricing" }
   - { title: Admiral adblock recovery features, url: "https://www.getadmiral.com/adblock-recovery" }
-  - { title: "Google Ad Manager: ad blocking recovery messages", url: "https://support.google.com/admanager/answer/10954990?hl=en" }
   - { title: "Jacob Desforges on ad reinsertion", url: "https://jacobdesforges.com/adshield-ad-reinsertion/", note: "(critical of Ad-Shield)" }
   - { title: "Chrome's Manifest V2 timeline", url: "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline" }
 process: Vishveshwar Jatain set the picks and the order. The tests, the site scan and this draft were produced with AI assistance. Every first-party number comes from a script run on the saved test data.
@@ -256,12 +234,6 @@ Our data doesn't prove it. We compared bounce rates for 33 sites per vendor usin
 Admiral is lighter on a typical page and much heavier on a bad one. We ran this on a simulated mid-range phone with no blocker, and we didn't run it for Blockthrough.
 
 <SeenOn picks={frontmatter.picks} id="admiral" />
-
-<h2 id="google">Special mention: Google's own message</h2>
-
-<ReviewBox picks={frontmatter.picks} id="google" />
-
-Put Google's tag across the site and show the message on a few pages. You'll learn your ad blocking rate, which is the first number you need before talking to any vendor.
 
 ## The detection test
 
