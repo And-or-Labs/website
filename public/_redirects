@@ -43,3 +43,5 @@
 /record       /   301
 /record/      /   301
 /rss.xml      /   301
+# December 2026: new share card; old posts and caches may still ask for the previous file.
+/og-image.jpg /og-home.png 301

@@ -15,6 +15,13 @@ export const SITE = {
   title: "And/or Labs | Intelligence products for media, adtech & emerging tech",
   description:
     "We build intelligence products for media, adtech & emerging tech, and run growth sprints with startup teams.",
+  // Social platforms cache by URL: give a redesigned card a new filename.
+  shareImage: {
+    src: "/og-home.png",
+    width: 1200,
+    height: 630,
+    alt: "And/or Labs: Intelligence products for media, adtech & emerging tech. A blue and a pink circle overlap in raspberry.",
+  },
 };
 
 export const SOCIALS = [
