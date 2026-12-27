@@ -7,6 +7,7 @@ import { RoutingCat } from "routingcat/astro/components";
 import CopyDiffer from "../components/CopyDiffer.astro";
 import SiteFooter from "../components/ds/SiteFooter.astro";
 import SiteHeader from "../components/ds/SiteHeader.astro";
+import ShareImage from "../components/ShareImage.astro";
 import { SITE, tone, type Color, type Fig } from "../data/site";
 import { chromeCss, chromeFonts } from "../lib/chrome-css";
 
@@ -20,10 +21,9 @@ interface Props {
   publishedTime?: Date;
   variant?: "index" | "document";
 }
-const { title, description = SITE.description, fig, color = "blue", image = "/og-image.jpg", type = "website", publishedTime, variant = "document" } = Astro.props;
+const { title, description = SITE.description, fig, color = "blue", image, type = "website", publishedTime, variant = "document" } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image, Astro.site);
 const isHome = Astro.url.pathname === "/";
 // On the missing page the blueprint ruler measures the only thing it can.
 const notFound = title === "404";
@@ -47,9 +47,8 @@ const notFound = title === "404";
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={ogImage} />
+  <ShareImage image={image} />
   {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
-  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:creator" content="@eclecticV" />
   <link rel="stylesheet" href={chromeFonts} />
   <style is:inline set:html={chromeCss}></style>
